@@ -721,15 +721,19 @@ function centerOn(x,y){const z=S.cam.z;S.cam.x=x*T-VW/z/2;S.cam.y=y*T-(VH/z)/2+(
 const toW=(sx,sy)=>({x:(sx/S.cam.z+S.cam.x)/T,y:(sy/S.cam.z+S.cam.y)/T});
 const ptrs=new Map();let drag=null,pinch=null,lastTap={t:0,id:0};
 cv.addEventListener('pointerdown',e=>{if(!S||paused)return;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(ptrs.size===1)drag={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false,box,r:[0,0,0,0]};
+ if(ptrs.size===1){drag={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false,box,r:[0,0,0,0]};
+  if(mode&&mode.x!=null){const w=toW(e.clientX,e.clientY),s=B[mode.t].s,m=Math.max(1,24/(T*S.cam.z));if(w.x>=mode.x-m&&w.x<=mode.x+s+m&&w.y>=mode.y-m-(s>2?1:.5)&&w.y<=mode.y+s+m){drag.gh={ox:w.x-mode.x,oy:w.y-mode.y};fx.push({t:'mk',x:mode.x+s/2,y:mode.y+s/2,l:.4,m:.4,c:'#e9b949'})}}}
  else if(ptrs.size===2){drag=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:S.cam.z,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,w:toW((a.x+b.x)/2,(a.y+b.y)/2)}}});
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;
  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;S.cam.z=clamp(pinch.z*d/pinch.d,.45,2.2);S.cam.x=pinch.w.x*T-mx/S.cam.z;S.cam.y=pinch.w.y*T-my/S.cam.z;return}
  if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>9)drag.moved=true;
+ if(drag.moved&&drag.gh&&mode){const w=toW(e.clientX,e.clientY),nx=Math.floor(w.x-drag.gh.ox+.5),ny=Math.floor(w.y-drag.gh.oy+.5);if(nx!==mode.x||ny!==mode.y){mode.x=nx;mode.y=ny;showPlace(true)}
+  const ed=46,ph=$('panel').offsetHeight,th=$('top').offsetHeight;let px=0,py=0;if(e.clientX<ed)px=-8;else if(e.clientX>VW-ed)px=8;if(e.clientY<th+ed)py=-8;else if(e.clientY>VH-ph-ed)py=8;if(px||py){S.cam.x+=px/S.cam.z;S.cam.y+=py/S.cam.z}
+  drag.lx=e.clientX;drag.ly=e.clientY;return}
  if(drag.moved){if(drag.box){drag.r=[Math.min(drag.sx,e.clientX),Math.min(drag.sy,e.clientY),Math.abs(e.clientX-drag.sx),Math.abs(e.clientY-drag.sy)]}
   else{S.cam.x-=(e.clientX-drag.lx)/S.cam.z;S.cam.y-=(e.clientY-drag.ly)/S.cam.z}}drag.lx=e.clientX;drag.ly=e.clientY});
 const endP=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
- if(drag&&ptrs.size===0){if(!drag.moved&&e.type==='pointerup')tap(drag.sx,drag.sy);else if(drag.box&&drag.moved)boxSel(drag.r);drag=null}
+ if(drag&&ptrs.size===0){if(drag.gh&&!drag.moved){}else if(!drag.moved&&e.type==='pointerup')tap(drag.sx,drag.sy);else if(drag.box&&drag.moved)boxSel(drag.r);drag=null}
  if(ptrs.size<2)pinch=null;if(ptrs.size===0)drag=null};
 cv.addEventListener('pointerup',endP);cv.addEventListener('pointercancel',endP);
 cv.addEventListener('wheel',e=>{if(!S)return;e.preventDefault();const w=toW(e.clientX,e.clientY);S.cam.z=clamp(S.cam.z*(e.deltaY<0?1.1:.9),.45,2.2);S.cam.x=w.x*T-e.clientX/S.cam.z;S.cam.y=w.y*T-e.clientY/S.cam.z},{passive:false});
@@ -749,13 +753,13 @@ function tap(sx,sy){const w=toW(sx,sy);
    mark(e.x,e.y,'#ffd84a');beep('tap');if(n){const h=ents.get(carts.find(c=>c.st==='trd').m);toast(`Route commerciale : ${tradeGain(h,e,0)} or par voyage`)}else toast('Il faut un autre marché de départ',1);panel(true);return}
   if(e.o<0&&e.k==='b'){sel=[e.id];lastTap={t:now,id:e.id};panel(true);return}
   if(e.o===0){
-   if(e.k==='b'&&vils.length&&e.bp<1){vils.forEach(v=>orderBuild(v,e));mil.length&&orderMove(mil,e.x,e.ty+B[e.t].s+.5);mark(e.x,e.y,'#e9b949');panel(true);return}
-   if(e.k==='b'&&vils.length&&e.t==='farm'){const v=vils[0];orderGather(v,e);mark(e.x,e.y,'#e9b949');panel(true);return}
-   if(e.k==='b'&&vils.length&&B[e.t].drop&&vils.some(v=>v.carry>0)){vils.forEach(v=>{if(v.carry>0){clr(v);v.st='ret';v.dp=e.id}});mark(e.x,e.y,'#e9b949');return}
-   if(e.k==='b'&&e.hp<maxHp(e)&&vils.length&&e.bp>=1){toast('Réparation en cours');vils.forEach(v=>{orderBuild(v,e)});mark(e.x,e.y,'#e9b949');return}
+   if(e.k==='b'&&vils.length&&e.bp<1){vils.forEach(v=>orderBuild(v,e));mil.length?orderMove(mil,e.x,e.ty+B[e.t].s+.5):(sel=[]);mark(e.x,e.y,'#e9b949');panel(true);return}
+   if(e.k==='b'&&vils.length&&e.t==='farm'){const v=vils[0];orderGather(v,e);if(!mil.length)sel=sel.filter(i=>i!==v.id);mark(e.x,e.y,'#e9b949');panel(true);return}
+   if(e.k==='b'&&vils.length&&B[e.t].drop&&vils.some(v=>v.carry>0)){vils.forEach(v=>{if(v.carry>0){clr(v);v.st='ret';v.dp=e.id}});if(!mil.length)sel=[];mark(e.x,e.y,'#e9b949');panel(true);return}
+   if(e.k==='b'&&e.hp<maxHp(e)&&vils.length&&e.bp>=1){toast('Réparation en cours');vils.forEach(v=>{orderBuild(v,e)});if(!mil.length)sel=[];mark(e.x,e.y,'#e9b949');panel(true);return}
    if(e.k==='u'&&now-lastTap.t<380&&lastTap.id===e.id){sel=live.filter(u=>u.o===0&&u.k==='u'&&u.t===e.t&&onScreen(u)).map(u=>u.id)}else sel=[e.id];
   }else if(e.o===1){if(mine.length){orderAttack(mine,e);mark(e.x,e.y,'#ff4a3a');beep('tap')}else sel=[e.id]}
-  else{if(vils.length){vils.forEach(v=>orderGather(v,e));if(mil.length)orderMove(mil,e.x,e.y+1);mark(e.x,e.y,'#e9b949')}else if(mil.length){orderMove(mil,e.x,e.y+1);mark(e.x,e.y+1,'#fff')}else sel=[e.id]}
+  else{if(vils.length){vils.forEach(v=>orderGather(v,e));if(mil.length)orderMove(mil,e.x,e.y+1);else sel=[];mark(e.x,e.y,'#e9b949');beep('tap')}else if(mil.length){orderMove(mil,e.x,e.y+1);mark(e.x,e.y+1,'#fff')}else sel=[e.id]}
  }else{
   if(mine.length){orderMove(mine,w.x,w.y);mark(w.x,w.y,'#ffffff');beep('tap')}
   else{const b=sel.length===1&&ents.get(sel[0]);if(b&&b.k==='b'&&b.o===0&&B[b.t].train&&b.bp>=1){b.rally={x:w.x,y:w.y};mark(w.x,w.y,'#5aa0ff');toast('Point de ralliement placé')}else sel=[]}}
@@ -808,7 +812,7 @@ function dyn(es){if(es.length!==1)return;const e=es[0],el=$('dyn'),hp=$('hpi');i
  if(e.k==='b'){const qs=document.querySelectorAll('.qi i');qs.forEach((q,i)=>{if(e.q[i])q.style.width=(e.q[i].p*100)+'%'})}}
 $('acts').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||!S)return;act(b.dataset.a)});
 function act(a){const [k,v]=a.split(':'),b=sel.length===1?ents.get(sel[0]):null;
- if(k==='build'){const d=B[v];if(bAge(v,0)>S.age[0])return toast(`Nécessite l'Âge ${['','I','II','III'][bAge(v,0)]}`,1);if(!afford(0,d.cost))return beep('bad'),toast('Ressources insuffisantes',1);mode={t:v,x:null};setBox(false);const c=toW(VW/2,(VH-$('panel').offsetHeight+$('top').offsetHeight)/2);mode.x=Math.floor(c.x-d.s/2+.5);mode.y=Math.floor(c.y-d.s/2+.5);showPlace(true);toast('Touchez la carte pour déplacer : '+d.n)}
+ if(k==='build'){const d=B[v];if(bAge(v,0)>S.age[0])return toast(`Nécessite l'Âge ${['','I','II','III'][bAge(v,0)]}`,1);if(!afford(0,d.cost))return beep('bad'),toast('Ressources insuffisantes',1);mode={t:v,x:null};setBox(false);const c=toW(VW/2,(VH-$('panel').offsetHeight+$('top').offsetHeight)/2);mode.x=Math.floor(c.x-d.s/2+.5);mode.y=Math.floor(c.y-d.s/2+.5);showPlace(true);toast('Faites glisser le bâtiment avec le doigt, puis « Construire ici »')}
  else if(k==='train'&&b){const u=U[v];if(uAge(v,0)>S.age[0])return toast(`Nécessite l'Âge ${['','I','II','III'][uAge(v,0)]}`,1);if(b.q.length>=6)return toast('File pleine',1);if(!afford(0,u.cost))return toast('Ressources insuffisantes',1);pay(0,u.cost);b.q.push({k:'u',t:v,p:0});beep('tap')}
  else if(k==='tech'&&b){const s=techState(0,v);if(s==='lock')return toast('Pas encore disponible',1);if(s!=='ok')return;if(!afford(0,TECH[v].cost))return toast('Ressources insuffisantes',1);pay(0,TECH[v].cost);b.q.push({k:'t',t:v,p:0});toast(TECH[v].n+' : '+TECH[v].d)}
  else if(k==='cancel'&&b){const q=b.q[+v];if(!q)return;pay(0,q.k==='u'?U[q.t].cost:TECH[q.t].cost,-1);b.q.splice(+v,1)}
