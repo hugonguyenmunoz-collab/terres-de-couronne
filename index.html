@@ -144,7 +144,7 @@ details li{margin:3px 0}
   <h1>Terres de Couronne</h1>
   <p id="mSub">Bâtissez un village, traversez trois âges et faites tomber le centre-ville rival.</p>
   <div id="mBody"></div>
-  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 9 · Chaque partie est différente</div>
+  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 9.1 · Combats, fermes et réparation corrigés</div>
  </div>
 </div>
 
@@ -364,6 +364,7 @@ function orderBuild(u,b){if(u.st==='gat'||u.st==='ret')u.pw={st:'gat',gt:u.gt,tg
 function farmBusy(f,me){const w=ents.get(f.wk);return w&&!w.dead&&w.st!=='idle'&&w.tg===f.id&&w!==me&&(w.st==='gat'||w.st==='ret')}
 function nearRes(p,ct,maxd,ex){let best=null,bd=maxd||999;for(const e of S.ents){if(e.k!=='r'||e.dead||(ct&&RT[e.t]!==ct)||e.id===ex)continue;if(p.o===0&&!S.exp[idx(e.tx,e.ty)])continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;best=e}}return best}
 function nearDrop(u){let best=null,bd=1e9;for(const e of live)if(e.o===u.o&&e.k==='b'&&e.bp>=1&&B[e.t].drop){const d=rdist(u.x,u.y,rect(e));if(d<bd){bd=d;best=e}}return best}
+function freeFarmNear(f,me){let best=null,bd=10;for(const e of live)if(e.o===f.o&&e.t==='farm'&&e.k==='b'&&e.bp>=1&&!farmBusy(e,me)&&!live.some(w=>w!==me&&w.t==='vil'&&w.tg===e.id&&(w.st==='gat'||w.st==='ret'))){const d=dist(e,f);if(d<bd){bd=d;best=e}}return best}
 function freeFarm(o,p){let best=null,bd=1e9;for(const e of live)if(e.o===o&&e.t==='farm'&&e.k==='b'&&e.bp>=1&&!farmBusy(e)){const d=dist(e,p);if(d<bd){bd=d;best=e}}return best}
 function nearEnemy(u,r){let best=null,bs=1e9;for(const e of live){if(e.o===u.o||e.o<0||e.dead)continue;if(u.o===0&&!seen(e))continue;const d=rdist(u.x,u.y,rect(e));if(d>r)continue;
  const s=d+(e.k==='b'?4:0)+(e.t==='vil'?1:0);if(s<bs){bs=s;best=e}}return best}
@@ -378,7 +379,8 @@ function hit(a,t,atk){if(t.dead)return;let d=atk;const ad=a.k==='u'?U[a.t]:null;
  if(t.o===0&&S.time-S.alertT>18){S.alertT=S.time;beep('alarm');toast(t.k==='b'?'Votre '+B[t.t].n.toLowerCase()+' est attaqué(e) !':'Vos unités sont attaquées !',1);fx.push({t:'pg',x:t.x,y:t.y,l:4,m:4})}
  defend(t,a);
  if(t.hp<=0)kill(t,a)}
-function defend(t,a){if(a.o<0||a.dead)return;for(const e of live)if(e.o===t.o&&e.k==='u'&&!civil(e)&&e.st==='idle'&&dist(e,t)<9)attack(e,a,true)}
+function defend(t,a){if(a.o<0||a.dead)return;if(t.k==='u'&&!civil(t)&&(t.st==='idle'||(t.st==='move'&&(t.ret||!t.am&&t.o===1)))){const h=t.ret?t.home:null;attack(t,a,true);if(h)t.home=h}
+ for(const e of live)if(e.o===t.o&&e.k==='u'&&!civil(e)&&(e.st==='idle'||e.st==='move'&&e.ret)&&dist(e,t)<9)attack(e,a,true)}
 function kill(e,by){if(e.dead)return;e.dead=1;ents.delete(e.id);if(e.k!=='u')occ(e,0);if(e.k==='b'&&e.gar&&e.gar.length)ungarrison(e,false);
  if(e.k==='r'&&e.t!=='berry'&&e.t!=='deer'&&terr){const d=[e.tx,e.ty,e.t==='tree'?0:e.t==='gold'?1:2];(S.dec=S.dec||[]).push(d);const og=g;g=terr.getContext('2d');decal(d);g=og}
  if(e.k==='u')fx.push({t:'co',e:{t:e.t,o:e.o,f:e.f||1,id:e.id,carry:0,x:0,y:0},x:e.x,y:e.y,l:3.5,m:3.5});
@@ -388,7 +390,7 @@ function kill(e,by){if(e.dead)return;e.dead=1;ents.delete(e.id);if(e.k!=='u')occ
  sel=sel.filter(i=>i!==e.id)}
 
 /* ============ Mise à jour unités ============ */
-function resume(u){u.tg=0;u.path=[];if(u.am){u.st='move';go(u,[Math.floor(u.am.x),Math.floor(u.am.y),1,1],0)}else if(u.home&&dist(u,u.home)>1.5){u.st='move';go(u,[Math.floor(u.home.x),Math.floor(u.home.y),1,1],0);u.home=null}else u.st='idle'}
+function resume(u){u.tg=0;u.path=[];if(!civil(u)&&u.auto){const e=nearEnemy(u,ust(u).los+1);if(e&&(!u.home||dist(e,u.home)<15)){const h=u.home;attack(u,e,true);if(h)u.home=h;return}}if(u.am){u.st='move';go(u,[Math.floor(u.am.x),Math.floor(u.am.y),1,1],0)}else if(u.home&&dist(u,u.home)>1.5){u.st='move';go(u,[Math.floor(u.home.x),Math.floor(u.home.y),1,1],0);u.home=null}else u.st='idle'}
 const GARC={tc:10,tour:5};
 function threatNear(u,r){for(const e of live){if(e.k!=='u'||e.o===u.o||e.o<0||e.dead||e.in||civil(e))continue;if(Math.abs(e.x-u.x)<r&&Math.abs(e.y-u.y)<r&&dist(e,u)<r)return e}return null}
 function refuge(u){let best=null,bd=1e9;for(const b of live)if(b.k==='b'&&b.o===u.o&&GARC[b.t]&&b.bp>=1&&!b.dead&&(b.gar||[]).length<GARC[b.t]){const d=dist(b,u);if(d<bd&&d<32){bd=d;best=b}}return best}
@@ -416,11 +418,11 @@ function explore(u,st,dt){if(u.o!==0){u.st='idle';return}
 function upU(u,dt){const st=ust(u);u.cd=Math.max(0,u.cd-dt);u.mv=0;u.wk=0;
  if(u.t==='vil'&&u.st!=='flee'&&u.st!=='atk'&&(u.fl=(u.fl||0)-dt)<=0){u.fl=.5;const e=threatNear(u,4.5);if(e)flee(u,e)}
  switch(u.st){
- case'idle':if(!civil(u)&&(u.acq=(u.acq||0)-dt)<=0){u.acq=.5;const e=nearEnemy(u,st.los);if(e)attack(u,e,true)}break;
+ case'idle':u.ret=0;if(!civil(u)&&!(S.time<(u.nacq||0))&&(u.acq=(u.acq||0)-dt)<=0){u.acq=.5;const e=nearEnemy(u,st.los);if(e)attack(u,e,true)}break;
  case'move':if(u.am&&!civil(u)&&(u.acq=(u.acq||0)-dt)<=0){u.acq=.4;const e=nearEnemy(u,st.los);if(e){attack(u,e,true);break}}
   if(stepMove(u,st.spd,dt)){u.st='idle';u.am=null}break;
  case'atk':{const t=ents.get(u.tg);if(!t||t.dead||(u.o===0&&!seen(t))){resume(u);break}
-  if(u.auto&&u.home&&dist(u,u.home)>11){resume(u);break}
+  if(u.auto&&u.home&&dist(t,u.home)>15&&dist(u,u.home)>12){u.nacq=S.time+4;u.tg=0;u.path=[];u.st='move';u.ret=1;go(u,[Math.floor(u.home.x),Math.floor(u.home.y),1,1],0);break}
   const r=rect(t),d=rdist(u.x,u.y,r);
   if(d<=st.rng+.2){u.path=[];u.f=t.x>u.x?1:-1;u.wk=1;if(u.cd<=0){u.cd=st.cd;u.sw=S.time;if(U[u.t].proj)fx.push({t:'ar',x:u.x,y:u.y-.3,x1:t.x,y1:t.y-.2,l:.3,m:.3});else if(u.t!=='vil'||t.k==='u')fx.push({t:'sp',x:(u.x+t.x)/2,y:(u.y+t.y)/2-.35,l:.22,m:.22});hit(u,t,st.atk)}}
   else{if(!u.path.length||S.time-u.rp>(t.k==='u'?.8:3)){go(u,irect(t),Math.max(1,Math.floor(st.rng)));if(!u.path.length){u.fail=(u.fail||0)+1;if(u.fail>6){resume(u);break}}}stepMove(u,st.spd,dt)}break}
@@ -432,6 +434,7 @@ function upU(u,dt){const st=ust(u);u.cd=Math.max(0,u.cd-dt);u.mv=0;u.wk=0;
  case'exp':explore(u,st,dt);break;
  }}
 function gather(u,st,dt){let t=ents.get(u.tg);
+ if(t&&t.k==='b'&&!t.dead&&t.wk!==u.id&&farmBusy(t,u)){const n=freeFarmNear(t,u);if(n){u.tg=n.id;n.wk=u.id;t=n;u.path=[]}else{u.st='idle';if(u.o===0)toast('Un seul fermier par ferme',1);return}}
  if(!t||t.dead){const n=u.gt==='farm'?freeFarm(u.o,u):nearRes({x:u.lx??u.x,y:u.ly??u.y,o:u.o},u.gt,9);if(n&&(n.k==='r'||dist(n,u)<10)){u.tg=n.id;u.path=[];u.fail=0;t=n;if(n.k==='b')n.wk=u.id}else{if(u.carry>0){u.st='ret';u.path=[]}else u.st='idle';return}}
  const farm=t.k==='b',ct=farm?'f':RT[t.t],cap=10+(S.tech[u.o].roue?5:0);
  if(u.ct!==ct){u.carry=0;u.ct=ct}
@@ -934,14 +937,14 @@ function tap(sx,sy){const w=toW(sx,sy);
   if(e.o<0&&e.k==='b'){sel=[e.id];lastTap={t:now,id:e.id};panel(true);return}
   if(e.o===0){
    if(e.k==='b'&&vils.length&&e.bp<1){vils.forEach(v=>orderBuild(v,e));mil.length?orderMove(mil,e.x,e.ty+B[e.t].s+.5):(sel=[]);mark(e.x,e.y,'#e9b949');panel(true);return}
-   if(e.k==='b'&&vils.length&&e.t==='farm'){const v=vils[0];orderGather(v,e);if(!mil.length)sel=sel.filter(i=>i!==v.id);mark(e.x,e.y,'#e9b949');panel(true);return}
-   if(e.k==='b'&&vils.length&&B[e.t].drop&&vils.some(v=>v.carry>0)){vils.forEach(v=>{if(v.carry>0){clr(v);v.st='ret';v.dp=e.id}});if(!mil.length)sel=[];mark(e.x,e.y,'#e9b949');panel(true);return}
+   if(e.k==='b'&&vils.length&&e.t==='farm'&&e.bp>=1){let n=0;for(const v of vils){const f=!farmBusy(e,v)&&!vils.some(w=>w!==v&&w.tg===e.id&&w.st==='gat')?e:freeFarmNear(e,v);if(!f)break;orderGather(v,f);n++;if(!mil.length)sel=sel.filter(i=>i!==v.id)}if(!n)toast('Un seul fermier par ferme : construisez d\'autres fermes',1);else if(n<vils.length)toast('Un seul fermier par ferme : '+(vils.length-n)+' villageois sans ferme libre',1);mark(e.x,e.y,'#e9b949');panel(true);return}
+   if(e.k==='b'&&vils.length&&B[e.t].drop&&vils.some(v=>v.carry>0)&&!(e.hp<maxHp(e)-1&&e.bp>=1)){vils.forEach(v=>{if(v.carry>0){clr(v);v.st='ret';v.dp=e.id}});if(!mil.length)sel=[];mark(e.x,e.y,'#e9b949');panel(true);return}
    if(e.k==='b'&&e.hp<maxHp(e)&&vils.length&&e.bp>=1){toast('Réparation en cours');vils.forEach(v=>{orderBuild(v,e)});if(!mil.length)sel=[];mark(e.x,e.y,'#e9b949');panel(true);return}
    if(e.k==='u'&&now-lastTap.t<380&&lastTap.id===e.id){sel=live.filter(u=>u.o===0&&u.k==='u'&&u.t===e.t&&onScreen(u)).map(u=>u.id)}else if(sel.length===1&&sel[0]===e.id){sel=[];lastTap={t:0,id:0};panel(true);return}else sel=[e.id];
   }else if(e.o===1){if(mine.length){orderAttack(mine,e);mark(e.x,e.y,'#ff4a3a');beep('tap')}else sel=[e.id]}
   else{if(vils.length){vils.forEach(v=>orderGather(v,e));if(mil.length)orderMove(mil,e.x,e.y+1);else sel=[];mark(e.x,e.y,'#e9b949');beep('tap')}else if(mil.length){orderMove(mil,e.x,e.y+1);mark(e.x,e.y+1,'#fff')}else{const rb=sel.length===1&&ents.get(sel[0]);if(rb&&rb.k==='b'&&rb.o===0&&B[rb.t].train&&B[rb.t].train.includes('vil')&&rb.bp>=1){rb.rally={x:e.x,y:e.y,id:e.id,rt:RT[e.t]};mark(e.x,e.y,'#5aa0ff');beep('tap');toast('Les nouveaux villageois iront récolter ici');lastTap={t:now,id:0};panel(true);return}sel=[e.id]}}
  }else{
-  if(mine.length){orderMove(mine,w.x,w.y);mark(w.x,w.y,'#ffffff');beep('tap')}
+  if(mine.length){const ml=mine.filter(u=>!civil(u)),cv=mine.filter(u=>civil(u));if(ml.length)orderMove(ml,w.x,w.y,true);if(cv.length)orderMove(cv,w.x,w.y);mark(w.x,w.y,'#ffffff');beep('tap')}
   else{const b=sel.length===1&&ents.get(sel[0]);if(b&&b.k==='b'&&b.o===0&&B[b.t].train&&b.bp>=1){b.rally={x:w.x,y:w.y};mark(w.x,w.y,'#5aa0ff');toast('Point de ralliement placé')}else sel=[]}}
  if(e&&e.k==='r'){const b=sel.length===1&&ents.get(sel[0]);}
  lastTap={t:now,id:e?e.id:0};panel(true)}
@@ -976,7 +979,7 @@ function panel(force){if(!S)return;const es=sel.map(i=>ents.get(i)).filter(e=>e&
  const html=info+'|'+acts.join('');if(force||html!==lastPanel){lastPanel=html;$('info').innerHTML=info;$('acts').innerHTML=acts.join('');layout()}
  dyn(es)}
 function buildBtns(){return BORDER.map(t=>{const d=B[t],ag=bAge(t,0),lk=ag>S.age[0];return btn('build:'+t,t,d.n,lk?`Âge ${['','I','II','III'][ag]}`:costH(d.cost),lk?'lock':afford(0,d.cost)?'':'dis')})}
-function bldActs(b){const d=B[b.t],a=[];if(b.bp<1){a.push(btn('del',b.t,'Annuler le chantier','','wide'));return a}
+function bldActs(b){const d=B[b.t],a=[];if(b.bp<1){a.push(btn('del',b.t,'Annuler le chantier','','wide'));return a}if(b.o===0&&b.hp<maxHp(b)-1){const nr=live.filter(v=>v.o===0&&v.t==='vil'&&v.st==='bld'&&v.tg===b.id).length;a.push(btn('repair','vil',nr?`Réparation (${nr})`:'Réparer',nr?'+1 villageois':'2 villageois','wide'))}
  b.q.forEach((q,i)=>a.push(`<button class="qi" data-a="cancel:${i}"><img src="${POR[q.k==='u'?q.t:TPOR[q.t]]}" alt=""><em>${q.wait?'pop.':'annuler'}</em><i></i></button>`));if(b.q.length)a.push('<div class="sep"></div>');
  (d.train||[]).filter(t=>U[t].cv==null||U[t].cv===civ(0)).forEach(t=>{const u=U[t],ag=uAge(t,0),lk=ag>S.age[0];a.push(btn('train:'+t,t,u.n,lk?`Âge ${['','I','II','III'][ag]}`:costH(u.cost),lk?'lock':afford(0,u.cost)?'':'dis'))});
  if(b.t==='mar'){a.push('<div class="sep"></div>');for(const r of MKR){const nm={f:'berry',w:'tree',s:'stone'}[r],bp=mkPrice(r,0,1),sp=mkPrice(r,0,0);
@@ -1000,6 +1003,7 @@ function act(a){const [k,v]=a.split(':'),b=sel.length===1?ents.get(sel[0]):null;
  else if(k==='del'&&b&&b.bp<1){pay(0,B[b.t].cost,-1);kill(b);S.st.lost--}
  else if((k==='buy'||k==='sell')&&b&&b.t==='mar'&&b.o===0&&b.bp>=1){if(!trade100(0,v,k==='buy'))return beep('bad'),toast(k==='buy'?'Pas assez d\'or':'Il faut 100 '+RNAME[v]+' à vendre',1);beep('tap')}
  else if(k==='tocsin'){let n=0;S.tocT=S.time;for(const u of live)if(u.o===0&&u.t==='vil'&&flee(u,null))n++;beep('alarm');toast(n?n+' villageois courent se mettre à l\'abri':'Aucun abri libre (centre-ville ou tour)',!n)}
+ else if(k==='repair'&&b){const vs=live.filter(v=>v.o===0&&v.t==='vil'&&!v.in&&v.st!=='flee'&&!(v.st==='bld'&&v.tg===b.id)).sort((p,q)=>(p.st==='idle'?0:9)+dist(p,b)-((q.st==='idle'?0:9)+dist(q,b)));const n=live.some(v=>v.o===0&&v.st==='bld'&&v.tg===b.id)?1:2;vs.slice(0,n).forEach(v=>orderBuild(v,b));toast(vs.length?'Réparation en cours':'Aucun villageois disponible',!vs.length)}
  else if(k==='ungar'&&b&&b.gar&&b.gar.length){ungarrison(b,true);toast('Les villageois retournent au travail')}
  else if(k==='explore'){let n=0;myUnits().forEach(u=>{if(!civil(u)){clr(u);u.st='exp';n++}});if(n)toast('Exploration en cours')}
  else if(k==='stop')myUnits().forEach(u=>{clr(u);u.st='idle'});
