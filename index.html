@@ -23,7 +23,7 @@
 :root{color-scheme:dark;--wood:#2a1c12;--wood2:#3a2818;--edge:#6b4a2b;--gold:#e9b949;--ink:#f4e7cc;--mut:#c9b48f;--red:#d2493b;--blue:#3d7be0;
 --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#0b0906;color:var(--ink);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;margin:0;height:100%;overflow:hidden;background:#0b0906;color:var(--ink);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -41,6 +41,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .sb svg{width:26px;height:26px}
 .sb.on{background:var(--gold);color:#2a1c12;border-color:#fff3}
 .sb b{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:10px;font-size:12px;padding:0 5px;min-width:18px;text-align:center}
+#miniT{position:fixed;right:calc(var(--sr) + 8px);z-index:5;width:34px;height:26px;border-radius:8px;border:2px solid var(--edge);background:#2c1e13ee;color:var(--gold);font-weight:700;padding:0;font-size:15px}
+#mini.off{display:none}
 #mini{position:fixed;right:calc(var(--sr) + 8px);width:128px;height:128px;border:2px solid var(--edge);border-radius:8px;z-index:4;box-shadow:0 2px 8px #000a;image-rendering:pixelated;background:#000;touch-action:none}
 #panel{position:fixed;left:0;right:0;bottom:0;padding:6px calc(var(--sr) + 8px) calc(var(--sb) + 6px) calc(var(--sl) + 8px);background:linear-gradient(#2c1e13f5,#1d140ef8);border-top:2px solid var(--edge);box-shadow:0 -3px 12px #0009;z-index:5;display:flex;flex-direction:column;gap:6px}
 #info{display:flex;gap:10px;align-items:center;min-height:46px}
@@ -51,6 +53,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .grp{display:flex;gap:6px;flex-wrap:wrap}.grp span{display:flex;align-items:center;gap:2px;background:#0004;border-radius:7px;padding:1px 6px 1px 2px;font-weight:800;font-size:14px}.grp img{width:30px;height:30px}
 .hint{font-size:14px;color:var(--mut)}
 #acts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#acts.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 #acts::-webkit-scrollbar{display:none}
 .ab{flex:none;width:68px;min-height:76px;border-radius:10px;border:1px solid var(--edge);background:linear-gradient(#4a321d,#33231a);display:flex;flex-direction:column;align-items:center;padding:3px 2px;gap:1px;position:relative}
 .ab img{width:38px;height:38px}
@@ -68,7 +71,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #place button{white-space:nowrap;height:50px;padding:0 20px;border-radius:12px;border:2px solid var(--edge);font-weight:800;font-size:16px;box-shadow:0 3px 8px #000a}
 #pOk{background:#3f7a2e}#pNo{background:#7a2f26}
 #toasts{position:fixed;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:center;z-index:7;pointer-events:none;width:min(92vw,420px)}
-.toast{background:#1b120bee;border:1px solid var(--gold);border-radius:10px;padding:6px 14px;font-weight:700;font-size:15px;text-align:center;animation:tin .25s ease-out}
+.toast{pointer-events:auto;background:#1b120bee;border:1px solid var(--gold);border-radius:10px;padding:6px 14px;font-weight:700;font-size:15px;text-align:center;animation:tin .25s ease-out}
 .toast.bad{border-color:var(--red);color:#ffd2cb}
 @keyframes tin{from{opacity:0;transform:translateY(-6px)}}
 #evt{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0008;padding:16px}
@@ -88,6 +91,7 @@ h1 span{font-size:1.22em;color:#8c2f22;letter-spacing:.02em}
 @keyframes pulse{0%,100%{transform:none}50%{transform:scale(1.025)}}
 .big.daily{background:linear-gradient(#e9b949,#b07c14);color:#2a1608}
 .big.ch{background:linear-gradient(#3d7be0,#1d4596)}
+.more>summary{font-weight:700;font-size:17px;padding:10px 12px;margin:10px 0 4px;background:#fff6dc;border:2px solid #c9a45a;border-radius:12px;list-style:none;text-align:center}.more>summary::-webkit-details-marker{display:none}.more[open]>summary{margin-bottom:8px}
 .big.realm{background:linear-gradient(#3f6b2b,#24451a);height:58px;font-size:21px}
 .hint{font-size:13px;margin:3px 0 2px;color:#4a3420}
 .dfi{background:linear-gradient(135deg,#1d4596,#8a1f14);color:#fff4cf;border-radius:14px;padding:12px;margin:0 0 10px;border:2px solid #2a1608;box-shadow:inset 0 0 0 2px #f0bf3c88}
@@ -156,7 +160,7 @@ details li{margin:3px 0}
  <button class="sb" id="bHome" aria-label="Centre-ville"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></button>
 </div>
 
-<canvas id="mini" width="128" height="128"></canvas>
+<canvas id="mini" width="128" height="128"></canvas><button id="miniT" aria-label="Minicarte">▴</button>
 <div id="toasts"></div>
 <div id="tut" class="hide"><b id="tutN"></b><span id="tutT"></span><button id="tutX">Passer</button></div>
 <div id="place"><button id="pNo">Annuler</button><button id="pOk">Construire ici</button></div>
@@ -171,7 +175,7 @@ details li{margin:3px 0}
   <h1>Prends ma<br><span>Couronne</span></h1>
   <p id="mSub">Bâtis. Conquiers. Défie tes amis.</p>
   <div id="mBody"></div>
-  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 15 · Mode Royaume : conquiers des provinces sans fin</div>
+  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 16 · Grand polissage : plus clair, plus lisible, ennemis plus coriaces</div>
  </div>
 </div>
 
@@ -198,8 +202,8 @@ const U={
  arb:{n:'Arbalétrier',c:'arc',base:'arc',cv:1,hp:35,atk:7,rng:6,spd:1.3,cd:2.4,arm:1,los:8,cost:{w:40,g:50},time:18,age:2,proj:1,bon:{inf:3,bld:5},d:'Unique à Hautegarde : carreaux perforants, longue portée.'},
  rod:{n:'Rôdeur',c:'arc',base:'arc',cv:2,hp:35,atk:5,rng:5,spd:2.1,cd:1.6,arm:0,los:9,cost:{w:45,g:35},time:15,age:2,proj:1,bon:{inf:2},d:'Unique à Sylvebrune : archer véloce qui harcèle.'},
  che:{n:'Chevalier-lance',c:'cav',base:'cav',cv:3,hp:150,atk:12,rng:.7,spd:2.5,cd:1.7,arm:3,los:6,cost:{f:100,g:85},time:24,age:2,bon:{arc:6,sie:8},d:'Unique à Brandor : charge dévastatrice.'},
- ecl:{n:'Éclaireur',c:'cav',base:'cav',hp:50,atk:3,rng:.6,spd:3.3,cd:1.5,arm:0,los:10,cost:{f:80},time:20,d:'Cavalier rapide qui voit loin. Touchez « Explorer seul » pour lever le brouillard sans y penser.'},
- cha:{n:'Charrette marchande',c:'trd',hp:70,atk:0,rng:.6,spd:1.8,cd:9,arm:0,los:5,cost:{f:80,w:60},time:18,age:2,d:'Fait la navette entre votre marché et un comptoir : rapporte de l\'or, d\'autant plus que la route est longue.'},
+ ecl:{n:'Éclaireur',c:'cav',base:'cav',hp:50,atk:3,rng:.6,spd:3.3,cd:1.5,arm:0,los:10,cost:{f:80},time:20,d:'Cavalier rapide qui voit loin. Touche « Explorer seul » pour lever le brouillard sans y penser.'},
+ cha:{n:'Charrette marchande',c:'trd',hp:70,atk:0,rng:.6,spd:1.8,cd:9,arm:0,los:5,cost:{f:80,w:60},time:18,age:2,d:'Fait la navette entre ton marché et un comptoir : rapporte de l\'or, d\'autant plus que la route est longue.'},
  imp:{n:'Garde impériale',c:'inf',base:'mil',hp:120,atk:13,rng:.7,spd:1.6,cd:1.3,arm:3,los:6,cost:{f:100,g:80},time:22,age:4,d:'Élite de l\'Âge Impérial : fantassin lourd en armure de plaques, au cimier doré.'},
  bel:{n:'Bélier',c:'sie',hp:200,atk:3,rng:.6,spd:1.0,cd:2.5,arm:6,los:4,cost:{w:160,g:75},time:30,bon:{bld:70},age:3,d:'Défonce les bâtiments, inutile contre les unités.'},
 };
@@ -212,12 +216,12 @@ const B={
  tir:{n:'Champ de tir',s:3,hp:1000,cost:{w:175},time:30,age:2,los:4,train:['arc','arb','rod'],d:'Forme les archers.'},
  ecu:{n:'Écurie',s:3,hp:1000,cost:{w:175},time:30,age:2,los:4,train:['cav','che'],d:'Forme la cavalerie.'},
  forge:{n:'Forge',s:2,hp:800,cost:{w:130},time:25,age:2,los:4,tech:['lame','fleche','armure','acier','plaque'],d:'Améliore armes et armures.'},
- mar:{n:'Marché',s:3,hp:1000,cost:{w:175},time:35,los:5,train:['cha'],tech:['guilde','caravane'],d:'Achetez et vendez nourriture, bois et pierre contre de l\'or. Les cours bougent avec l\'offre et la demande.'},
- camp:{n:'Camp fortifié',s:2,hp:850,cost:{},time:1,atk:7,rng:5.5,cd:1.7,los:7,drop:1,d:'Camp neutre : abattez sa palissade avec des soldats pour le capturer. Il rapporte 60 or par minute, sert de dépôt et tire sur vos ennemis.'},
- cpt:{n:'Comptoir marchand',s:3,hp:9999,cost:{},time:1,los:3,d:'Comptoir neutre : envoyez-y des charrettes marchandes depuis votre marché.'},
- mer:{n:'Merveille',s:4,hp:3000,cost:{w:800,g:800,s:500},time:150,age:4,los:7,d:'Achevez-la puis tenez-la debout 5 minutes pour gagner.'},
- mur:{n:'Muraille',s:1,hp:500,cost:{w:2,s:5},time:6,age:2,los:1,wall:1,d:'Bloque le passage. Touchez le début puis la fin du mur, puis « Construire ici ».'},
- porte:{n:'Porte',s:1,hp:900,cost:{w:30,s:20},time:15,age:2,los:2,gate:1,d:'S\'ouvre pour vos unités, reste fermée pour l\'ennemi.'},
+ mar:{n:'Marché',s:3,hp:1000,cost:{w:175},time:35,los:5,train:['cha'],tech:['guilde','caravane'],d:'Achète et vends nourriture, bois et pierre contre de l\'or. Les cours bougent avec l\'offre et la demande.'},
+ camp:{n:'Camp fortifié',s:2,hp:850,cost:{},time:1,atk:7,rng:5.5,cd:1.7,los:7,drop:1,d:'Camp neutre : abats sa palissade avec des soldats pour le capturer. Il rapporte 60 or par minute, sert de dépôt et tire sur tes ennemis.'},
+ cpt:{n:'Comptoir marchand',s:3,hp:9999,cost:{},time:1,los:3,d:'Comptoir neutre : envoie-y des charrettes marchandes depuis ton marché.'},
+ mer:{n:'Merveille',s:4,hp:3000,cost:{w:800,g:800,s:500},time:150,age:4,los:7,d:'Achève-la puis tiens-la debout 5 minutes pour gagner.'},
+ mur:{n:'Muraille',s:1,hp:500,cost:{w:2,s:5},time:6,age:2,los:1,wall:1,d:'Bloque le passage. Touche le début puis la fin du mur, puis « Construire ici ».'},
+ porte:{n:'Porte',s:1,hp:900,cost:{w:30,s:20},time:15,age:2,los:2,gate:1,d:'S\'ouvre pour tes unités, reste fermée pour l\'ennemi.'},
  tour:{n:'Tour de guet',s:1,hp:850,cost:{w:50,s:125},time:30,age:2,atk:7,rng:7,cd:2,los:9,d:'Tire sur les ennemis à portée.'},
 };
 const BORDER=['hou','farm','dep','bar','tir','ecu','mar','forge','tour','mur','porte','tc','mer'];
@@ -248,7 +252,7 @@ const CIV=[
  {n:'Brandor',d:'Seigneurs cavaliers : cavalerie +25 PV et +1 attaque, écurie dès l\'Âge I.'}];
 const MAPS=[{n:'Continent',lakes:4,ls:1,forests:30,fs:1,gold:6,berry:4},{n:'Forêt profonde',lakes:1,ls:1,forests:52,fs:1.25,gold:5,berry:3},{n:'Pays des lacs',lakes:8,ls:1.5,forests:22,fs:.9,gold:6,berry:5},{n:'Terres riches',lakes:3,ls:1,forests:18,fs:.8,gold:11,berry:7}];
 const CH={hiver:{n:'Hiver long',d:'la nourriture se récolte 25 % moins vite'},mines:{n:'Mines riches',d:'or et pierre 60 % plus abondants'},bois:{n:'Bois rare',d:'les arbres donnent 40 % de bois en moins'},gibier:{n:'Terres giboyeuses',d:'deux fois plus de cerfs'},
- treve:{n:'Trêve du roi',d:'la première attaque ennemie arrive bien plus tard'},soie:{n:'Route de la soie',d:'le commerce rapporte 30 % de plus'},riche:{n:'Trésor royal',d:'150 de chaque ressource en plus au départ'},brigands:{n:'Terres de brigands',d:'des brigands attaquent votre village'}};
+ treve:{n:'Trêve du roi',d:'la première attaque ennemie arrive bien plus tard'},soie:{n:'Route de la soie',d:'le commerce rapporte 30 % de plus'},riche:{n:'Trésor royal',d:'150 de chaque ressource en plus au départ'},brigands:{n:'Terres de brigands',d:'des brigands attaquent ton village'}};
 const chr=k=>!!(S&&S.ch&&S.ch.includes(k));
 const STY=[{n:'équilibré',wave:1,bar:6,tow:0,army:1,mil:.55},{n:'agressif',wave:.65,bar:4,tow:0,army:1.1,mil:.8},{n:'défensif',wave:1.35,bar:8,tow:2,army:1.3,mil:.4}];
 const civ=o=>S&&S.civ?S.civ[o]:0;
@@ -441,15 +445,15 @@ function hit(a,t,atk){if(t.dead)return;let d=atk;const ad=a.k==='u'?U[a.t]:null;
  if(ad&&ad.bon){const c=t.k==='b'?'bld':U[t.t].c;d+=ad.bon[c]||0}
  if(t.k==='b'){if(ad&&ad.c==='arc')d*=.3;if(a.k==='b')d*=.5}
  if(t.k==='r')return;
- const arm=t.k==='u'?ust(t).arm:(t.bp<1?0:2);d=Math.max(1,d-arm);t.hp-=d;t.hf=S.time;if((t.o===0||a.o===0)&&!lowQ&&seen(t)){if(t.k==='u')fx.push({t:'tx',x:t.x+(Math.random()-.5)*.5,y:t.y-.75,s:'-'+Math.round(d),c:t.o===0?'#ff7a6a':'#ffe08a',l:.75,m:.75});sfx(ad&&ad.proj?'arw':'hit')}
+ const arm=t.k==='u'?ust(t).arm:(t.bp<1?0:2);d=Math.max(1,d-arm);t.hp-=d;t.hf=S.time;if((t.o===0||a.o===0)&&!lowQ&&seen(t)){if(t.k==='u')if(fx.length<80)fx.push({t:'tx',x:t.x+(Math.random()-.5)*.5,y:t.y-.75,s:'-'+Math.round(d),c:t.o===0?'#ff7a6a':'#ffe08a',l:.75,m:.75});sfx(ad&&ad.proj?'arw':'hit')}
  if(t.o===0)S.alertP={x:t.x,y:t.y,t:S.time};
- if(t.o===0&&S.time-S.alertT>18){S.alertT=S.time;beep('alarm');toast(t.k==='b'?'Votre '+B[t.t].n.toLowerCase()+' est attaqué(e) !':'Vos unités sont attaquées !',1);fx.push({t:'pg',x:t.x,y:t.y,l:4,m:4})}
+ if(t.o===0&&S.time-S.alertT>18){S.alertT=S.time;beep('alarm');toast(t.k==='b'?'Attaque sur ton bâtiment : '+B[t.t].n.toLowerCase()+' !':'Tes unités sont attaquées !',1);fx.push({t:'pg',x:t.x,y:t.y,l:4,m:4})}
  defend(t,a);
  if(t.t==='camp'&&t.hp<=0){capture(t,a.o);return}
  if(t.hp<=0)kill(t,a)}
 function capture(b,o){if(o<0)return;const was=b.o;b.o=o;b.hp=Math.round(maxHp(b)*.45);b.cd=1;fx.push({t:'pg',x:b.x,y:b.y,l:3,m:3});
  for(const u of live)if(u.k==='u'&&u.o===o&&u.st==='atk'&&u.tg===b.id){u.tg=0;u.st='idle'}
- if(o===0){toast('Camp capturé ! +60 or par minute, et vos villageois peuvent y déposer leurs ressources');beep('age');S.st.camps=(S.st.camps||0)+1}else toast(was===0?CIV[civ(o)].n+' vous a repris un camp !':CIV[civ(o)].n+' s\'empare d\'un camp fortifié',1);computeVis()}
+ if(o===0){toast('Camp capturé ! +60 or par minute, et tes villageois peuvent y déposer leurs ressources');beep('age');S.st.camps=(S.st.camps||0)+1}else toast(was===0?CIV[civ(o)].n+' t\'a repris un camp !':CIV[civ(o)].n+' s\'empare d\'un camp fortifié',1);computeVis()}
 function defend(t,a){if(a.o<0||a.dead)return;if(t.k==='u'&&!civil(t)&&(t.st==='idle'||(t.st==='move'&&(t.ret||!t.am&&t.o>=1)))){const h=t.ret?t.home:null;attack(t,a,true);if(h)t.home=h}
  for(const e of live)if(e.o===t.o&&e.k==='u'&&!civil(e)&&(e.st==='idle'||e.st==='move'&&e.ret)&&dist(e,t)<9)attack(e,a,true)}
 function kill(e,by){if(e.dead)return;e.dead=1;ents.delete(e.id);if(e.k!=='u')occ(e,0);if(e.k==='b'&&e.gar&&e.gar.length)ungarrison(e,false);
@@ -466,7 +470,7 @@ const GARC={tc:10,tour:5};
 function threatNear(u,r){for(const e of live){if(e.k!=='u'||e.o===u.o||e.o<0||e.dead||e.in||civil(e))continue;if(Math.abs(e.x-u.x)<r&&Math.abs(e.y-u.y)<r&&dist(e,u)<r)return e}return null}
 function refuge(u){let best=null,bd=1e9;for(const b of live)if(b.k==='b'&&b.o===u.o&&GARC[b.t]&&b.bp>=1&&!b.dead&&(b.gar||[]).length<GARC[b.t]){const d=dist(b,u);if(d<bd&&d<32){bd=d;best=b}}return best}
 function flee(u,e){if(u.st==='flee')return true;if(!u.pw&&(u.st==='gat'||u.st==='ret'||u.st==='bld'))u.pw={st:u.st==='bld'?'bld':'gat',gt:u.gt,tg:u.tg,lx:u.lx,ly:u.ly};
- const b=refuge(u);if(b){clr(u);u.st='flee';u.ref=b.id;if(u.o===0&&e)S.alertP={x:e.x,y:e.y,t:S.time};if(u.o===0&&e&&S.time-(S.fleeT||-99)>15){S.fleeT=S.time;toast('Vos villageois courent se mettre à l\'abri !',1)}return true}
+ const b=refuge(u);if(b){clr(u);u.st='flee';u.ref=b.id;if(u.o===0&&e)S.alertP={x:e.x,y:e.y,t:S.time};if(u.o===0&&e&&S.time-(S.fleeT||-99)>15){S.fleeT=S.time;toast('Tes villageois courent se mettre à l\'abri !',1)}return true}
  if(e){clr(u);const dx=u.x-e.x,dy=u.y-e.y,l=Math.hypot(dx,dy)||1;u.st='move';go(u,[clamp(Math.floor(u.x+dx/l*6),0,W-1),clamp(Math.floor(u.y+dy/l*6),0,H-1),1,1],0)}return false}
 function fleeStep(u,st,dt){const b=ents.get(u.ref);if(!b||b.dead||b.o!==u.o||(b.gar||[]).length>=GARC[b.t]){u.st='idle';u.fl=0;return}
  const r=rect(b);if(rdist(u.x,u.y,r)<=1.1){garrison(u,b);return}
@@ -527,7 +531,7 @@ function build(u,st,dt){const b=ents.get(u.tg);if(!b||b.dead){u.st='idle';return
  if(b.bp>=1){u.st='idle';u.rep=0;if(b.t==='farm'&&!farmBusy(b,u))orderGather(u,b);else{const nb=live.find(e=>e.o===u.o&&e.k==='b'&&e.bp<1&&dist(e,u)<8);if(nb)orderBuild(u,nb);else if(B[b.t].drop&&b.t!=='tc'){const r=nearRes(u,null,7);if(r&&r.t!=='berry'||r)orderGather(u,r)}else if(u.pw)resumeWork(u)}return}
  const r=rect(b);if(rdist(u.x,u.y,r)<=1.45){u.path=[];u.wk=1;u.f=b.x>=u.x?1:-1;const bd=B[b.t],inc=dt/bd.time,mh=maxHp(b);b.bp=Math.min(1,b.bp+inc);b.hp=Math.min(mh,b.hp+mh*inc);if(b.bp>=1)done(b)}
  else{if(!u.path.length||S.time-u.rp>4){go(u,r,1);if(!u.path.length){u.fail=(u.fail||0)+1;if(u.fail>4){u.st='idle';return}}}stepMove(u,st.spd,dt)}}
-function done(b){if(b.t==='mer'){b.wt=S.time;if(b.o===0){toast('Merveille achevée ! Tenez-la 5 minutes pour gagner.');for(let k=1;k<S.civ.length;k++){const A=AIS(k);if(A)A.next=Math.min(A.next,S.time+20)}}}
+function done(b){if(b.t==='mer'){b.wt=S.time;if(b.o===0){toast('Merveille achevée ! Tiens-la 5 minutes pour gagner.');for(let k=1;k<S.civ.length;k++){const A=AIS(k);if(A)A.next=Math.min(A.next,S.time+20)}}}
  fx.push({t:'dd',x:b.x,y:b.y+.3,l:1,m:1,s:B[b.t].s*.7});if(b.o===0){beep('done');(b.t!=='mur'&&toast(B[b.t].n+' terminé(e)'));S.st.bld++}}
 
 /* ============ Commerce ============ */
@@ -554,7 +558,7 @@ function trade(u,st,dt){let h=ents.get(u.m);const d=ents.get(u.dst);
 function upB(b,dt){const d=B[b.t];if(b.bp<1)return;if(b.loop&&!b.q.length&&b.o===0&&popc[0]<capc[0]&&afford(0,U[b.loop].cost)){pay(0,U[b.loop].cost);b.q.push({k:'u',t:b.loop,p:0})}
  if(d.atk){b.cd=Math.max(0,(b.cd||0)-dt);if(b.cd<=0){const hg=b.t==='tour'&&civ(b.o)===1,fl=((S.tech[b.o]||{}).fleche?1:0)+(hg?1:0),e=nearEnemy(b,d.rng+fl+(hg?1:0));if(e){b.cd=d.cd;fx.push({t:'ar',x:b.x,y:b.y-(b.t==='tour'?1.4:.8),x1:e.x,y1:e.y-.2,l:.35,m:.35});const ng=(b.gar||[]).length;for(let k=0;k<Math.min(3,ng>>1);k++)fx.push({t:'ar',x:b.x+(k-1)*.5,y:b.y-.8,x1:e.x,y1:e.y-.2,l:.35,m:.35});hit(b,e,d.atk+fl+ng)}else b.cd=.5}}
  const q=b.q[0];if(!q)return;
- if(q.k==='u'){if(popc[b.o]>=capc[b.o]){if(!q.wait&&b.o===0)toast('Population maximale : construisez des maisons',1);q.wait=1;return}q.wait=0}
+ if(q.k==='u'){if(popc[b.o]>=capc[b.o]){if(!q.wait&&b.o===0)toast('Population maximale : construis des maisons',1);q.wait=1;return}q.wait=0}
  q.p+=dt/(q.k==='u'?U[q.t].time:TECH[q.t].time)*(S.q?1.5:1);
  if(q.p>=1){b.q.shift();if(q.k==='u'){spawn(b,q.t);popc[b.o]++}else research(b.o,q.t)}}
 function spawn(b,t){const s=B[b.t].s,tg=b.rally||{x:b.tx+s/2,y:b.ty+s+1};let best=null,bd=1e9;
@@ -562,12 +566,12 @@ function spawn(b,t){const s=B[b.t].s,tg=b.rally||{x:b.tx+s/2,y:b.ty+s+1};let bes
  if(!best)best=freeNear(b.x,b.ty+s,1)[0]||[b.tx,b.ty+s];
  const u=mkU(t,b.o,best[0]+.5,best[1]+.5);
  if(b.o===0){if(t==='vil')S.st.vil++;else if(t!=='cha')S.st.mil++}
- if(t==='cha'){const d=bestDest(b);if(d)setRoute(u,b,d);else if(b.o===0)toast('Aucun comptoir connu : explorez la carte',1);return u}
+ if(t==='cha'){const d=bestDest(b);if(d)setRoute(u,b,d);else if(b.o===0)toast('Aucun comptoir connu : explore la carte',1);return u}
  if(b.rally){const r=b.rally.id?ents.get(b.rally.id):null;if(r&&!r.dead&&t==='vil'&&(r.k==='r'||r.t==='farm'))orderGather(u,r);else if(r&&!r.dead&&t==='vil'&&r.k==='b'&&r.bp<1)orderBuild(u,r);
   else if(t==='vil'&&b.rally.rt){const n=nearRes({x:b.rally.x,y:b.rally.y,o:b.o},b.rally.rt,10);if(n){orderGather(u,n);b.rally.id=n.id}else orderMove([u],b.rally.x,b.rally.y)}else orderMove([u],b.rally.x,b.rally.y)}
  else if(t==='vil'&&b.o===0)autoJob(u,b);
  return u}
-function research(o,t){S.tech[o][t]=1;const d=TECH[t];if(d.to){S.age[o]=d.to;if(o===0){fx.push({t:'ag',s:d.n,l:2.6,m:2.6});if(d.to===2)S.st.a2=S.time;if(d.to===3)S.st.a3=1;if(d.to===4)S.st.a4=1}if(o===0)beep('age'),toast('Vous entrez dans l\'' +d.n+' !');else toast(CIV[civ(o)].n+' entre dans l\''+d.n,1)}else if(o===0)toast(d.n+' : recherche terminée');
+function research(o,t){S.tech[o][t]=1;const d=TECH[t];if(d.to){S.age[o]=d.to;if(o===0){fx.push({t:'ag',s:d.n,l:2.6,m:2.6});if(d.to===2)S.st.a2=S.time;if(d.to===3)S.st.a3=1;if(d.to===4)S.st.a4=1}if(o===0)beep('age'),toast('Tu entres dans l\'' +d.n+' !');else toast(CIV[civ(o)].n+' entre dans l\''+d.n,1)}else if(o===0)toast(d.n+' : recherche terminée');
  if(t==='charrue')for(const e of live)if(e.o===o&&e.t==='farm'&&e.k==='b')e.food+=150}
 function techState(o,t){if(S.tech[o][t])return'done';for(const e of live)if(e.o===o&&e.k==='b'&&e.q.some(q=>q.k==='t'&&q.t===t))return'pend';if(t==='age3'&&S.age[o]<2)return'lock';if((TECH[t].age||1)>S.age[o])return'lock';if(TECH[t].to&&S.age[o]>=TECH[t].to)return'done';return'ok'}
 function canPlace(t,x,y,o,m){const s=B[t].s;for(let yy=y-m;yy<y+s+m;yy++)for(let xx=x-m;xx<x+s+m;xx++){const inF=xx>=x&&yy>=y&&xx<x+s&&yy<y+s;
@@ -581,6 +585,10 @@ function placeB(t,o,x,y){const b=mkB(t,o,x,y,0);pay(o,B[t].cost);
  return b}
 
 /* ============ IA ============ */
+// regroupement avant l'assaut : l'armée se rassemble devant la ville, puis part d'un bloc
+function rgHold(A,tc,tgt,grp,raid){if(raid||grp.length<3){A.rg=null;return false}
+ if(!A.rg){const dx=tgt.x-tc.x,dy=tgt.y-tc.y,dd=Math.hypot(dx,dy)||1,k=Math.min(10,dd*.35);A.rg={x:clamp(tc.x+dx/dd*k,2,W-3),y:clamp(tc.y+dy/dd*k,2,H-3),t:S.time};orderMove(grp,A.rg.x,A.rg.y,true);return true}
+ const near=grp.filter(a=>Math.hypot(a.x-A.rg.x,a.y-A.rg.y)<5).length;if(near<grp.length*.7&&S.time-A.rg.t<25)return true;A.rg=null;return false}
 function aiTick(o){const A=AIS(o);if(!A||A.dead)return;const R=S.res[o],D=DIFF[S.diff];const my=live.filter(e=>e.o===o);const tc=my.find(e=>e.k==='b'&&e.t==='tc');if(!tc)return;
  const vils=my.filter(e=>e.k==='u'&&e.t==='vil'),army=my.filter(e=>e.k==='u'&&!civil(e)),blds=my.filter(e=>e.k==='b');
  const has=t=>blds.filter(b=>b.t===t),age=S.age[o],pop=popc[o],cap=capc[o];
@@ -617,7 +625,7 @@ function aiTick(o){const A=AIS(o);if(!A||A.dead)return;const R=S.res[o],D=DIFF[S
  if(army.length<maxA&&(!saving||threat.length)){
   const pc={inf:0,arc:0,cav:0};let pn=0;for(const e of live)if(e.o===0&&e.k==='u'&&e.t!=='ecl'&&U[e.t].c in pc){pc[U[e.t].c]++;pn++}
   const sh=k=>pn>=5?pc[k]/pn:0,ad=sh('cav')>.38?'cav':sh('arc')>.38?'arc':sh('inf')>.5?'inf':null;
-  if(ad&&A.adapt!==ad){A.adapt=ad;if(S.time>120)toast({cav:'L\'ennemi s\'adapte : il forme des lanciers contre vos cavaliers',arc:'L\'ennemi s\'adapte : il lance sa cavalerie contre vos archers',inf:'L\'ennemi s\'adapte : il aligne des archers contre votre infanterie'}[ad],1)}
+  if(ad&&A.adapt!==ad){A.adapt=ad;if(S.time>120)toast({cav:'L\'ennemi s\'adapte : il forme des lanciers contre tes cavaliers',arc:'L\'ennemi s\'adapte : il lance sa cavalerie contre tes archers',inf:'L\'ennemi s\'adapte : il aligne des archers contre ton infanterie'}[ad],1)}
   for(const b of blds){if(b.bp<1||b.q.length)continue;let t=null;
    if(b.t==='bar')t=age>=4&&rnd()<.35?'imp':age>=3&&rnd()<.15?'bel':(ad==='cav'?(rnd()<.85?'lan':'mil'):rnd()<sty.mil?'mil':'lan');else if(b.t==='tir')t=(ad==='cav'&&rnd()<.5)?null:'arc';else if(b.t==='ecu')t=(ad==='cav'&&rnd()<.6)?null:'cav';
    if(ad==='arc'&&b.t==='bar'&&age>=2&&has('ecu').some(x=>x.bp>=1)&&rnd()<.5)t=null;if(ad==='inf'&&b.t==='bar'&&age>=2&&has('tir').some(x=>x.bp>=1)&&rnd()<.5)t=null;
@@ -640,19 +648,19 @@ function aiTick(o){const A=AIS(o);if(!A||A.dead)return;const R=S.res[o],D=DIFF[S
  if(!threat.length){const dmg=blds.find(b=>b.bp>=1&&b.hp<maxHp(b)*.7);if(dmg&&!vils.some(v=>v.st==='bld'&&v.tg===dmg.id)){const v=vils.find(v=>v.st==='gat'&&v.gt==='w');if(v)orderBuild(v,dmg)}}
  // défense
  if(threat.length)for(const a of army)if(a.st==='idle'||(a.am&&dist(a,tc)<25&&a.st==='move'&&!A.attacking))attack(a,threat[0],true);
- {const wo=live.find(e=>e.o===0&&e.t==='mer'&&e.k==='b');if(wo&&!A.mer){A.mer=1;toast('L\'ennemi lance toutes ses forces contre votre merveille !',1);beep('alarm')}if(wo)for(const a of army)if(a.st==='idle'||(a.st==='move'&&!a.am)){a.am={x:wo.x,y:wo.y};a.st='move';go(a,irect(wo),1)}}
+ {const wo=live.find(e=>e.o===0&&e.t==='mer'&&e.k==='b');if(wo&&!A.mer){A.mer=1;toast('L\'ennemi lance toutes ses forces contre ta merveille !',1);beep('alarm')}if(wo)for(const a of army)if(a.st==='idle'||(a.st==='move'&&!a.am)){a.am={x:wo.x,y:wo.y};a.st='move';go(a,irect(wo),1)}}
  // camps et reliques
  if(!threat.length&&S.time>[480,360,270][S.diff]*(S.q?.5:1)&&S.time-(A.cqT||0)>(S.diff===0?90:50)&&!A.attacking){const idle=army.filter(a=>a.st==='idle');if(idle.length>=5){
   const cand=live.filter(e=>e.t==='camp'&&e.o!==o).concat(S.ents.filter(e=>e.t==='relic'&&!e.dead)).sort((a,b)=>dist(a,tc)-dist(b,tc))[0];
   if(cand&&dist(cand,tc)<45){A.cqT=S.time;idle.forEach(u=>u.cq=1);if(cand.k==='r')orderMove(idle,cand.x,cand.y+1);else idle.forEach(u=>{clr(u);u.cq=1;attack(u,cand,false)})}}}
  // harcèlement entre deux vagues
  if(!threat.length&&S.time>[520,380,300][S.diff]*(S.q?.5:1)&&S.time>(A.hr||0)&&A.next-S.time>50&&live.some(e=>e.o===0&&e.t==='tc'&&e.k==='b')){const idle=army.filter(a=>a.st==='idle'&&!a.cq).sort((a,b)=>U[b.t].spd-U[a.t].spd);
-  if(idle.length>=4){const g=idle.slice(0,2+((rnd()*3)|0)),t=pRaid(0,o);if(t){orderMove(g,t.x,t.y,true);S.alertP={x:t.x,y:t.y,t:S.time};toast(`Une bande de ${CIV[civ(o)].n} harcèle vos récolteurs !`,1);beep('alarm')}}A.hr=S.time+(S.diff===0?200:130)+rnd()*90}
+  if(idle.length>=4){const g=idle.slice(0,2+((rnd()*3)|0)),t=pRaid(0,o);if(t){orderMove(g,t.x,t.y,true);S.alertP={x:t.x,y:t.y,t:S.time};toast(`Une bande de ${CIV[civ(o)].n} harcèle tes récolteurs !`,1);beep('alarm')}}A.hr=S.time+(S.diff===0?200:130)+rnd()*90}
  // vagues
  if(S.time>=A.next){if(!A.need){A.need=Math.max(3,Math.round(Math.min(maxA,3+A.wave*2)*(.65+rnd()*.75)));A.raid=A.wave>0&&rnd()<.3?1:0;A.foe=pickFoe(o,tc)}const need=A.need,foe=A.foe||0;const ready=army.filter(a=>a.st==='idle'||a.st==='move');
   if(ready.length>=Math.min(need,4+A.wave)||S.time>A.next+120){const raid=A.raid,grp=raid?[...new Set(ready.filter(a=>U[a.t].c==='cav'||U[a.t].spd>=2).concat(ready))].slice(0,Math.max(3,Math.ceil(ready.length*.5))):ready,tgt=raid?pRaid(foe,o):pTargetR(tc,foe);
-   if(!tgt)A.need=0;else if(grp.length){orderMove(grp,tgt.x,tgt.y,true);A.wave++;A.need=0;A.next=S.time+D.int*STY[A.sty||0].wave*(S.q?.6:1)*(.85+rnd()*.45);const nm=CIV[civ(o)].n;
-    if(foe===0){A.lw=S.time;if(raid){toast(`Des cavaliers de ${nm} harcèlent vos récolteurs !`,1);S.alertP={x:tgt.x,y:tgt.y,t:S.time}}if(S.st.armyW1==null)S.st.armyW1=live.filter(e=>e.o===0&&e.k==='u'&&!civil(e)).length;beep('alarm');if(!raid)toast(NAI()>1?`L'armée de ${nm} marche sur votre village !`:'Une armée ennemie marche sur votre village !',1);fx.push({t:'pg',x:tc.x,y:tc.y,l:5,m:5})}
+   if(!tgt)A.need=0;else if(rgHold(A,tc,tgt,grp,raid)){}else if(grp.length){orderMove(grp,tgt.x,tgt.y,true);A.wave++;A.need=0;A.next=S.time+D.int*STY[A.sty||0].wave*(S.q?.6:1)*(.85+rnd()*.45);const nm=CIV[civ(o)].n;
+    if(foe===0){A.lw=S.time;if(raid){toast(`Des cavaliers de ${nm} harcèlent tes récolteurs !`,1);S.alertP={x:tgt.x,y:tgt.y,t:S.time}}if(S.st.armyW1==null)S.st.armyW1=live.filter(e=>e.o===0&&e.k==='u'&&!civil(e)).length;beep('alarm');if(!raid)toast(NAI()>1?`L'armée de ${nm} marche sur ton village !`:'Une armée ennemie marche sur ton village !',1);fx.push({t:'pg',x:tc.x,y:tc.y,l:5,m:5})}
     else if(rnd()<.6)toast(`${nm} lance une attaque contre ${CIV[civ(foe)].n}`)}}}
  for(const a of army)if(a.st==='idle'&&a.cq){a.cq=0;orderMove([a],tc.x+(a.id%5)-2,tc.y+3)}else if(a.st==='idle'&&dist(a,tc)>16){const tgt=pTarget(a,A.foe||0);if(tgt){a.am={x:tgt.x,y:tgt.y};a.st='move';go(a,irect(tgt),1)}}
 }
@@ -686,23 +694,28 @@ function tick(dt){S.time+=dt;live=S.ents.filter(e=>e.k!=='r'&&!e.dead);popc=S.ci
 function trackStats(){const st=S.st;const pv=live.filter(e=>e.o===0&&e.t==='vil');if(st.v10==null&&S.time>=600)st.v10=pv.length;
  if(popc[0]>=capc[0]&&capc[0]<120)st.popT=(st.popT||0)+1;st.idleT=(st.idleT||0)+pv.filter(v=>v.st==='idle').length;st.maxpop=Math.max(st.maxpop||0,popc[0])}
 function advice(){const st=S.st,out=[],mm=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
- if(st.v10!=null&&st.v10<16)out.push(`Formez des villageois sans arrêt : vous n'en aviez que ${st.v10} à 10 minutes (visez 20 ou plus).`);
- if(!st.a2)out.push('Vous n\'avez jamais atteint l\'Âge du Bronze : visez-le avant 10 minutes pour débloquer archers, cavaliers et tours.');else if(st.a2>660)out.push(`Âge du Bronze atteint à ${mm(st.a2)} : c'est tard, visez 8 à 10 minutes.`);
- if((st.popT||0)>45)out.push(`Votre population est restée bloquée ${Math.round(st.popT)} s : construisez une maison dès qu'il reste 2 places.`);
+ if(st.qs){const gap=st.qs[1]-st.qs[0];out.push(`<b>Pourquoi :</b> au bout du temps, le rival avait ${fmtN(gap)} points de plus que toi.`)}else if(!live.some(e=>e.o===0&&e.t==='tc'&&e.k==='b'))out.push(`<b>Pourquoi :</b> ton centre-ville est tombé à ${mm(S.time)}.`);
+ if(S.x){if((st.kill||0)<6)out.push('Tu as peu combattu : raser des bâtiments et abattre des soldats ennemis rapporte beaucoup de points.');
+  const R=S.res[0];if(R.f+R.w+R.g+R.s>1500)out.push('Tu as fini avec beaucoup de ressources en réserve : dépense-les en soldats et bâtiments, ils comptent bien plus au score.');
+  if((st.idleT||0)>60)out.push('Des villageois sont restés inactifs : le bouton en haut à gauche les retrouve.');
+  out.push('Forme une armée mixte tôt (lanciers, archers, cavaliers) et attaque avant la 5e minute.');return out.slice(0,3)}
+ if(st.v10!=null&&st.v10<16)out.push(`Forme des villageois sans arrêt : tu n'en avais que ${st.v10} à 10 minutes (vise 20 ou plus).`);
+ if(!st.a2)out.push('Tu n\'as jamais atteint l\'Âge du Bronze : vise-le avant 10 minutes pour débloquer archers, cavaliers et tours.');else if(st.a2>660)out.push(`Âge du Bronze atteint à ${mm(st.a2)} : c'est tard, vise 8 à 10 minutes.`);
+ if((st.popT||0)>45)out.push(`Ta population est restée bloquée ${Math.round(st.popT)} s : construis une maison dès qu'il reste 2 places.`);
  if((st.idleT||0)>240)out.push('Des villageois sont restés inactifs longtemps : le bouton en haut à gauche les retrouve.');
- if(st.armyW1!=null&&st.armyW1<4)out.push(`Vous n'aviez que ${st.armyW1} soldat(s) à la première attaque : une caserne et une tour tôt changent tout.`);
+ if(st.armyW1!=null&&st.armyW1<4)out.push(`Tu n'avais que ${st.armyW1} soldat(s) à la première attaque : une caserne et une tour tôt changent tout.`);
  if((S.ai.sty||0)===1)out.push('Cet adversaire était agressif : lanciers et tours de guet tôt le freinent bien.');
- out.push('Utilisez les contres : lanciers contre cavaliers, cavaliers contre archers, archers contre fantassins.');return out.slice(0,3)}
+ out.push('Utilise les contres : lanciers contre cavaliers, cavaliers contre archers, archers contre fantassins.');return out.slice(0,3)}
 function score(o){let n=S.age[o]*120;const cs=c=>{let t=0;for(const k in c||{})t+=c[k];return t};for(const e of live)if(e.o===o){if(e.k==='u')n+=cs(U[e.t].cost)/8;else if(e.bp>=1)n+=cs(B[e.t].cost)/8}for(const k in S.res[o])n+=S.res[o][k]/25;return Math.round(n)}
 function raid(n,msg){const tc=live.find(e=>e.o===0&&e.t==='tc'&&e.k==='b');if(!tc)return;const a=Math.atan2(32-tc.y,32-tc.x)+(rnd()-.5)*1.2;const sp=freeNear(clamp(tc.x+Math.cos(a)*15,3,60),clamp(tc.y+Math.sin(a)*15,3,60),n);const us=sp.map(([x,y])=>mkU(S.age[1]>=2&&rnd()<.4?'arc':'mil',1,x+.5,y+.5));orderMove(us,tc.x,tc.y,true);S.alertP={x:us[0]?us[0].x:tc.x,y:us[0]?us[0].y:tc.y,t:S.time};toast(msg,1);beep('alarm')}
 const EVT=[
- {id:'marchand',i:'🐪',t:'Un marchand itinérant',d:'Il propose 250 or contre 300 bois de votre réserve.',a:['Accepter l\'échange',R=>R.w>=300,R=>{R.w-=300;R.g+=250}],b:['Refuser',()=>1,()=>{}]},
- {id:'peste',i:'🤒',t:'La fièvre au village',d:'Une fièvre frappe vos villageois. Le guérisseur demande 120 or.',a:['Payer le guérisseur (120 or)',R=>R.g>=120,R=>{R.g-=120}],b:['Prier et attendre',()=>1,()=>{const vs=live.filter(e=>e.o===0&&e.t==='vil');for(let k=0;k<Math.min(2,vs.length-2);k++)kill(vs[(rnd()*vs.length)|0]);toast('La fièvre a emporté des villageois',1)}]},
+ {id:'marchand',i:'🐪',t:'Un marchand itinérant',d:'Il propose 250 or contre 300 bois de ta réserve.',a:['Accepter l\'échange',R=>R.w>=300,R=>{R.w-=300;R.g+=250}],b:['Refuser',()=>1,()=>{}]},
+ {id:'peste',i:'🤒',t:'La fièvre au village',d:'Une fièvre frappe tes villageois. Le guérisseur demande 120 or.',a:['Payer le guérisseur (120 or)',R=>R.g>=120,R=>{R.g-=120}],b:['Prier et attendre',()=>1,()=>{const vs=live.filter(e=>e.o===0&&e.t==='vil');for(let k=0;k<Math.min(2,vs.length-2);k++)kill(vs[(rnd()*vs.length)|0]);toast('La fièvre a emporté des villageois',1)}]},
  {id:'moisson',i:'🌾',t:'Une récolte exceptionnelle',d:'Les champs ont donné plus que prévu. Que faire de ce surplus ?',a:['Remplir les greniers (+300 nourriture)',()=>1,R=>{R.f+=300}],b:['Grande fête : récolte +25 % pendant 2 min',()=>1,()=>{S.fete=S.time+120}]},
- {id:'merc',i:'⚔️',t:'Des mercenaires',d:'Une compagnie de mercenaires offre ses épées à votre couronne.',a:['Engager 4 miliciens (150 or)',R=>R.g>=150,R=>{R.g-=150;const tc=live.find(e=>e.o===0&&e.t==='tc'&&e.k==='b');if(tc)freeNear(tc.x,tc.ty+4.5,4).forEach(([x,y])=>mkU('mil',0,x+.5,y+.5))}],b:['Refuser',()=>1,()=>{}]},
- {id:'refug',i:'🧺',t:'Des réfugiés à vos portes',d:'Des familles fuyant la guerre demandent asile dans votre village.',a:['Accueillir 3 villageois (100 nourriture)',R=>R.f>=100,R=>{R.f-=100;const tc=live.find(e=>e.o===0&&e.t==='tc'&&e.k==='b');if(tc)freeNear(tc.x,tc.ty+4.5,3).forEach(([x,y])=>{const u=mkU('vil',0,x+.5,y+.5);autoJob(u,tc)})}],b:['Refuser',()=>1,()=>{}]},
- {id:'brig',i:'🗡️',t:'Des brigands rôdent',d:'Une bande de brigands exige un tribut pour laisser vos récolteurs en paix.',a:['Payer le tribut (100 or)',R=>R.g>=100,R=>{R.g-=100}],b:['Les affronter',()=>1,()=>setTimeout(()=>raid(4,'Les brigands attaquent votre village !'),50)]},
- {id:'espion',i:'🕵️',t:'Un espion à vendre',d:'Un déserteur ennemi propose de vous dessiner les plans de leur village.',a:['Acheter les plans (80 or)',R=>R.g>=80,R=>{R.g-=80;const e=live.find(e=>e.o===1&&e.t==='tc'&&e.k==='b');if(e)for(let y=-11;y<=11;y++)for(let x=-11;x<=11;x++){const xx=Math.floor(e.x+x),yy=Math.floor(e.y+y);if(inb(xx,yy)&&x*x+y*y<121)S.exp[idx(xx,yy)]=1}toast('La base ennemie apparaît sur votre carte')}],b:['Le renvoyer',()=>1,()=>{}]}];
+ {id:'merc',i:'⚔️',t:'Des mercenaires',d:'Une compagnie de mercenaires offre ses épées à ta couronne.',a:['Engager 4 miliciens (150 or)',R=>R.g>=150,R=>{R.g-=150;const tc=live.find(e=>e.o===0&&e.t==='tc'&&e.k==='b');if(tc)freeNear(tc.x,tc.ty+4.5,4).forEach(([x,y])=>mkU('mil',0,x+.5,y+.5))}],b:['Refuser',()=>1,()=>{}]},
+ {id:'refug',i:'🧺',t:'Des réfugiés à tes portes',d:'Des familles fuyant la guerre demandent asile dans ton village.',a:['Accueillir 3 villageois (100 nourriture)',R=>R.f>=100,R=>{R.f-=100;const tc=live.find(e=>e.o===0&&e.t==='tc'&&e.k==='b');if(tc)freeNear(tc.x,tc.ty+4.5,3).forEach(([x,y])=>{const u=mkU('vil',0,x+.5,y+.5);autoJob(u,tc)})}],b:['Refuser',()=>1,()=>{}]},
+ {id:'brig',i:'🗡️',t:'Des brigands rôdent',d:'Une bande de brigands exige un tribut pour laisser tes récolteurs en paix.',a:['Payer le tribut (100 or)',R=>R.g>=100,R=>{R.g-=100}],b:['Les affronter',()=>1,()=>setTimeout(()=>raid(4,'Les brigands attaquent ton village !'),50)]},
+ {id:'espion',i:'🕵️',t:'Un espion à vendre',d:'Un déserteur ennemi propose de te dessiner les plans de leur village.',a:['Acheter les plans (80 or)',R=>R.g>=80,R=>{R.g-=80;const e=live.find(e=>e.o===1&&e.t==='tc'&&e.k==='b');if(e)for(let y=-11;y<=11;y++)for(let x=-11;x<=11;x++){const xx=Math.floor(e.x+x),yy=Math.floor(e.y+y);if(inb(xx,yy)&&x*x+y*y<121)S.exp[idx(xx,yy)]=1}toast('La base ennemie apparaît sur ta carte')}],b:['Le renvoyer',()=>1,()=>{}]}];
 function showEvt(ev){paused=true;S.evOpen=ev.id;$('evI').textContent=ev.i;$('evT').textContent=ev.t;$('evD').textContent=ev.d;const R=S.res[0];
  $('evB').innerHTML=[ev.a,ev.b].map((o,i)=>`<button class="big ${i?'alt':''}" data-i="${i}" ${o[1](R)?'':'disabled'}>${o[0]}</button>`).join('');
  $('evB').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const o=bt.dataset.i==='1'?ev.b:ev.a;if(!o[1](S.res[0]))return;o[2](S.res[0]);$('evt').classList.add('hide');S.evOpen=null;paused=false;beep('tap')});
@@ -714,9 +727,9 @@ function relicTick(){for(const r of S.ents){if(r.k!=='r'||r.t!=='relic'||r.dead)
  if(S.time-(S.ci||0)>=60){S.ci=S.time;for(let o=0;o<S.civ.length;o++){const nc=live.filter(b=>b.t==='camp'&&b.o===o).length,g_=nc*60+((S.rel||[0,0])[o]||0)*25;if(g_){S.res[o].g+=g_;if(o===0)toast(`+${g_} or (camps et reliques)`)}}}}
 function check(){if(S.over)return;trackStats();mkDrift();evTick();relicTick();
  if(S.time-(S.hl||-99)>=15){S.hl=S.time;const ar=o=>live.filter(e=>e.o===o&&e.k==='u'&&!civil(e)).length;let ep=0,ea=0;for(let o=1;o<S.civ.length;o++){ep+=popc[o]||0;ea+=ar(o)}(S.hist=S.hist||[]).push([Math.round(S.time),popc[0],ar(0),ep,ea])}
- if(chr('brigands')){const rt=S.q?[180,420]:[300,660];S.br=S.br||0;if(S.br<2&&S.time>=rt[S.br]){S.br++;raid(3+S.br,'Des brigands surgissent et marchent sur votre village !')}}
+ if(chr('brigands')){const rt=S.q?[180,420]:[300,660];S.br=S.br||0;if(S.br<2&&S.time>=rt[S.br]){S.br++;raid(3+S.br,'Des brigands surgissent et marchent sur ton village !')}}
  if(S.q&&S.time>=(S.x?480:600)){let b=0;for(let o=1;o<S.civ.length;o++)b=Math.max(b,score(o));const a=score(0),w=a>=b;S.st.qs=[a,b];S.over=w?1:2;save();setTimeout(()=>endScreen(w),600);return}
- {const WA=nextAI();if(WA.warn!==WA.wave&&S.time>90&&WA.next-S.time<60&&WA.next-S.time>0&&enemyArmy()>=3){WA.warn=WA.wave;toast('Vos éclaireurs signalent une armée ennemie : attaque dans 1 minute !',1);beep('alarm')}}
+ {const WA=nextAI();if(WA.warn!==WA.wave&&S.time>90&&WA.next-S.time<60&&WA.next-S.time>0&&enemyArmy()>=3){WA.warn=WA.wave;toast('Tes éclaireurs signalent une armée ennemie : attaque dans 1 minute !',1);beep('alarm')}}
  for(let o=1;o<S.civ.length;o++){const A=AIS(o);if(A&&!A.dead&&!live.some(e=>e.o===o&&e.t==='tc'&&e.k==='b')){A.dead=1;if(S.civ.length>2){toast(`Le royaume de ${CIV[civ(o)].n} est tombé !`,1);beep('age')}}}
  for(const b of live)if(b.k==='b'&&b.gar&&b.gar.length){let th=false;for(const e of live)if(e.k==='u'&&e.o!==b.o&&e.o>=0&&!civil(e)&&dist(e,b)<11){th=true;break}b.calm=th?0:(b.calm||0)+1;if(b.calm>=6&&!(b.o===0&&S.time-(S.tocT||-99)<25)){if(b.o===0)toast('Le danger est passé : les villageois reprennent le travail');ungarrison(b,true)}}
  const wo=live.find(e=>e.o===0&&e.t==='mer'&&e.k==='b'&&e.bp>=1&&e.wt!=null);if(wo&&S.time-wo.wt>=300){S.over=1;S.st.wonder=1;save();setTimeout(()=>endScreen(true),900);return}const etc=live.some(e=>e.o>=1&&e.t==='tc'&&e.k==='b');const ptc=live.some(e=>e.o===0&&e.t==='tc'&&e.k==='b'&&e.bp>=1);const pv=live.some(e=>e.o===0&&e.t==='vil');
@@ -890,8 +903,8 @@ function horse(t,mv,coat,dark){const ph=mv?t*13:0;
  ln(5,-4.6,10,-12,'#1e140c',1.8);
  lg(6.6,0,1);lg(-4.8,3,0)}
 function dUnit(u){const ty=U[u.t].base||u.t,uq=U[u.t].cv!=null;const px=u.x*T,py=u.y*T,o=u.o,col=TCOL[o],dk=TDARK[o],f=u.f||1,mv=u.mv,t=TT+u.id;const bob=mv?Math.sin(t*14)*1.6:0,sw=u.wk?Math.sin(t*9):0;
- g.save();g.translate(px,py);g.scale(1.18,1.18);if(u.hf&&S&&S.time-u.hf<.15){g.filter='brightness(1.8)'}
- sshadow(2,7,ty==='cav'||ty==='bel'||ty==='cha'?14:8.5,ty==='cav'||ty==='bel'||ty==='cha'?4.5:3.4,.9);if(o>=0){g.strokeStyle=RING[o]||RING[1];g.lineWidth=1.2;g.beginPath();g.ellipse(0,7,ty==='cav'||ty==='bel'||ty==='cha'?12:7.5,ty==='cav'||ty==='bel'||ty==='cha'?4.5:3.2,0,0,P2);g.stroke()}g.scale(f,1);
+ g.save();g.translate(px,py);g.scale(1.3,1.3);if(u.hf&&S&&S.time-u.hf<.15){g.filter='brightness(1.8)'}
+ sshadow(2,7,ty==='cav'||ty==='bel'||ty==='cha'?14:8.5,ty==='cav'||ty==='bel'||ty==='cha'?4.5:3.4,.9);if(o>=0){const big_=ty==='cav'||ty==='bel'||ty==='cha';g.beginPath();g.ellipse(0,7,big_?12:7.5,big_?4.5:3.2,0,0,P2);g.fillStyle=RING[o]||RING[1];g.globalAlpha=.45;g.fill();g.globalAlpha=1;g.strokeStyle=MCOL[o]||MCOL[1];g.lineWidth=1.7;g.stroke()}g.scale(f,1);
  if(ty==='cav'){const lg=mv?Math.sin(t*16)*3:0;
   const hc=[['#8a5a34','#4e3018'],['#5a3a26','#2e1c10'],['#a07850','#6a4a2e'],['#6e6a66','#3e3a36']][u.id%4];horse(t,mv,hc[0],hc[1]);
   g.fillStyle=col;g.beginPath();g.moveTo(-5,-5.4);g.lineTo(3.4,-5.4);g.lineTo(4.4,-1.2);g.lineTo(-6,-1.2);g.closePath();g.fill();ln(-5.4,-3.2,3.8,-3.2,'rgba(0,0,0,.25)',.8);
@@ -1010,7 +1023,7 @@ function dHP(e){const m=maxHp(e);if(e.k==='r'||(e.o<0&&!(e.t==='camp'&&e.hp<m)))
 let VW=0,VH=0,DPR=1,shake=0,lowQ=0,ftEma=16,slowT=0;
 let vign=null,grade=null;function mkVign(){{grade=document.createElement('canvas');grade.width=Math.max(1,VW/4|0);grade.height=Math.max(1,VH/4|0);const c=grade.getContext('2d'),w=grade.width,h=grade.height,gr=c.createLinearGradient(0,0,w,h);gr.addColorStop(0,'rgb(255,214,150)');gr.addColorStop(.5,'rgb(150,140,120)');gr.addColorStop(1,'rgb(70,90,130)');c.fillStyle=gr;c.fillRect(0,0,w,h)}vign=document.createElement('canvas');vign.width=Math.max(1,VW/2|0);vign.height=Math.max(1,VH/2|0);const c=vign.getContext('2d'),w=vign.width,h=vign.height,gr=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(20,10,0,.38)');c.fillStyle=gr;c.fillRect(0,0,w,h)}
 function resize(){DPR=Math.min(lowQ?1.5:2.5,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;mkVign();layout()}
-function layout(){const tb=$('top').offsetHeight,pb=$('panel').offsetHeight;$('mini').style.top=(tb+8)+'px';$('side').style.top=(tb+8)+'px';const pv=$('place').style.display==='flex',te=$('tut'),th=te.classList.contains('hide')?0:te.offsetHeight+8;te.style.bottom=(pb+8)+'px';$('place').style.bottom=(pb+12+th)+'px';$('toasts').style.bottom=(pb+12+th+(pv?62:0))+'px'}
+function layout(){const tb=$('top').offsetHeight,pb=$('panel').offsetHeight;$('mini').style.top=(tb+8)+'px';{const mo=$('mini').classList.contains('off'),mt=$('miniT');mt.style.top=(mo?tb+8:tb+8+$('mini').offsetHeight-2)+'px';mt.textContent=mo?'🗺':'▴'}$('side').style.top=(tb+8)+'px';const pv=$('place').style.display==='flex',te=$('tut'),th=te.classList.contains('hide')?0:te.offsetHeight+8;te.style.bottom=(pb+8)+'px';$('place').style.bottom=(pb+12+th)+'px';$('toasts').style.bottom=(pb+12+th+(pv?62:0))+'px'}
 function render(){if(!S||!terr)return;TT=performance.now()/1000;const z=S.cam.z;clampCam();
  g.setTransform(1,0,0,1,0,0);g.fillStyle='#0b0906';g.fillRect(0,0,cv.width,cv.height);
  const sk=shake>0?(Math.random()-.5)*shake*14:0;g.setTransform(DPR*z,0,0,DPR*z,(-S.cam.x*z+sk)*DPR,(-S.cam.y*z+sk*.6)*DPR);g.imageSmoothingEnabled=true;
@@ -1086,26 +1099,26 @@ const endP=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
 cv.addEventListener('pointerup',endP);cv.addEventListener('pointercancel',endP);
 cv.addEventListener('wheel',e=>{if(!S)return;e.preventDefault();const w=toW(e.clientX,e.clientY);S.cam.z=clamp(S.cam.z*(e.deltaY<0?1.1:.9),.3,2.2);S.cam.x=w.x*T-e.clientX/S.cam.z;S.cam.y=w.y*T-e.clientY/S.cam.z},{passive:false});
 mm.addEventListener('pointerdown',e=>{if(!S)return;const r=mm.getBoundingClientRect();const go_=ev=>{centerOn((ev.clientX-r.left)/r.width*W,(ev.clientY-r.top)/r.height*H)};go_(e);mm.setPointerCapture(e.pointerId);mm.onpointermove=ev=>{if(ev.buttons||ev.pointerType==='touch')go_(ev)};mm.onpointerup=()=>{mm.onpointermove=null}});
-function pick(w){const rad=Math.max(.5,20/(T*S.cam.z));let best=null,bd=rad;
+function pick(w){const rad=Math.max(.5,24/(T*S.cam.z));let best=null,bd=rad;
  for(const e of live){if(e.k!=='u'||e.dead||(e.o!==0&&!seen(e)))continue;const d=Math.hypot(e.x-w.x,e.y-.25-w.y);if(d<bd){bd=d;best=e}}if(best)return best;
  for(const e of live){if(e.k!=='b'||e.dead||(e.o!==0&&!seen(e)))continue;const s=B[e.t].s,top=e.t==='tour'?1.3:s>2?.9:.5;if(w.x>=e.tx&&w.x<e.tx+s&&w.y>=e.ty-top&&w.y<e.ty+s)return e}
  for(const [dx,dy] of [[0,0],[0,1],[0,-1],[1,0],[-1,0]]){const x=Math.floor(w.x)+dx,y=Math.floor(w.y)+dy;if(!inb(x,y))continue;const r=ents.get(rg[idx(x,y)]);if(r&&S.exp[idx(x,y)]&&(dx===0&&dy===0||Math.hypot(r.x-w.x,r.y-.3-w.y)<.75))return r}return null}
 const myUnits=()=>sel.map(i=>ents.get(i)).filter(e=>e&&!e.dead&&e.o===0&&e.k==='u');
 function mark(x,y,c){fx.push({t:'mk',x,y,l:.6,m:.6,c})}
 function tap(sx,sy){const w=toW(sx,sy);
- if(mode&&mode.t==='mur'){const tx=Math.floor(w.x),ty=Math.floor(w.y);if(!mode.n){mode.sx=tx;mode.sy=ty;mode.n=1;toast('Touchez maintenant la fin du mur')}mode.x=tx;mode.y=ty;showPlace(true);return}
+ if(mode&&mode.t==='mur'){const tx=Math.floor(w.x),ty=Math.floor(w.y);if(!mode.n){mode.sx=tx;mode.sy=ty;mode.n=1;toast('Touche maintenant la fin du mur')}mode.x=tx;mode.y=ty;showPlace(true);return}
   if(mode){const s=B[mode.t].s;mode.x=Math.floor(w.x-s/2+.5);mode.y=Math.floor(w.y-s/2+.5);snapPlace();showPlace(true);return}
  const e=pick(w),mine=myUnits(),vils=mine.filter(u=>u.t==='vil'),mil=mine.filter(u=>u.t!=='vil'),now=performance.now();
  if(e){
   const carts=mine.filter(u=>u.t==='cha');
   if(carts.length&&e.k==='b'&&e.bp>=1&&(e.t==='cpt'||(e.o===0&&e.t==='mar'))){let n=0;for(const c of carts){const cm=ents.get(c.m),okm=cm&&!cm.dead&&cm.bp>=1&&cm!==e;const h=okm?cm:live.find(m=>m.o===0&&m.k==='b'&&m.t==='mar'&&m!==e&&m.bp>=1);if(h){setRoute(c,h,e);n++}}
    mark(e.x,e.y,'#ffd84a');beep('tap');if(n){const h=ents.get(carts.find(c=>c.st==='trd').m);toast(`Route commerciale : ${tradeGain(h,e,0)} or par voyage`)}else toast('Il faut un autre marché de départ',1);panel(true);return}
-  if(e.t==='camp'&&e.o!==0&&mine.some(u=>!civil(u))){orderAttack(mine.filter(u=>!civil(u)),e);mark(e.x,e.y,'#ff4a3a');beep('tap');toast('Vos soldats attaquent la palissade du camp');return}
+  if(e.t==='camp'&&e.o!==0&&mine.some(u=>!civil(u))){orderAttack(mine.filter(u=>!civil(u)),e);mark(e.x,e.y,'#ff4a3a');beep('tap');toast('Tes soldats attaquent la palissade du camp');return}
   if(e.t==='relic'&&mine.length){orderMove(mine,e.x,e.y+1);mark(e.x,e.y,'#ffd84a');beep('tap');toast('En route vers la relique');return}
   if(e.o<0&&e.k==='b'){sel=[e.id];lastTap={t:now,id:e.id};panel(true);return}
   if(e.o===0){
    if(e.k==='b'&&vils.length&&e.bp<1){vils.forEach(v=>orderBuild(v,e));mil.length?orderMove(mil,e.x,e.ty+B[e.t].s+.5):(sel=[]);mark(e.x,e.y,'#e9b949');panel(true);return}
-   if(e.k==='b'&&vils.length&&e.t==='farm'&&e.bp>=1){let n=0;for(const v of vils){const f=!farmBusy(e,v)&&!vils.some(w=>w!==v&&w.tg===e.id&&w.st==='gat')?e:freeFarmNear(e,v);if(!f)break;orderGather(v,f);n++;if(!mil.length)sel=sel.filter(i=>i!==v.id)}if(!n)toast('Un seul fermier par ferme : construisez d\'autres fermes',1);else if(n<vils.length)toast('Un seul fermier par ferme : '+(vils.length-n)+' villageois sans ferme libre',1);mark(e.x,e.y,'#e9b949');panel(true);return}
+   if(e.k==='b'&&vils.length&&e.t==='farm'&&e.bp>=1){let n=0;for(const v of vils){const f=!farmBusy(e,v)&&!vils.some(w=>w!==v&&w.tg===e.id&&w.st==='gat')?e:freeFarmNear(e,v);if(!f)break;orderGather(v,f);n++;if(!mil.length)sel=sel.filter(i=>i!==v.id)}if(!n)toast('Un seul fermier par ferme : construis d\'autres fermes',1);else if(n<vils.length)toast('Un seul fermier par ferme : '+(vils.length-n)+' villageois sans ferme libre',1);mark(e.x,e.y,'#e9b949');panel(true);return}
    if(e.k==='b'&&vils.length&&B[e.t].drop&&vils.some(v=>v.carry>0)&&!(e.hp<maxHp(e)-1&&e.bp>=1)){vils.forEach(v=>{if(v.carry>0){clr(v);v.st='ret';v.dp=e.id}});if(!mil.length)sel=[];mark(e.x,e.y,'#e9b949');panel(true);return}
    if(e.k==='b'&&e.hp<maxHp(e)&&vils.length&&e.bp>=1){toast('Réparation en cours');vils.forEach(v=>{orderBuild(v,e)});if(!mil.length)sel=[];mark(e.x,e.y,'#e9b949');panel(true);return}
    if(e.k==='u'&&now-lastTap.t<380&&lastTap.id===e.id){sel=live.filter(u=>u.o===0&&u.k==='u'&&u.t===e.t&&onScreen(u)).map(u=>u.id)}else if(sel.length===1&&sel[0]===e.id){sel=[];lastTap={t:0,id:0};panel(true);return}else sel=[e.id];
@@ -1119,7 +1132,7 @@ function tap(sx,sy){const w=toW(sx,sy);
 function onScreen(u){const z=S.cam.z;return u.x*T>S.cam.x&&u.x*T<S.cam.x+VW/z&&u.y*T>S.cam.y&&u.y*T<S.cam.y+VH/z}
 function boxSel(r){const a=toW(r[0],r[1]),b=toW(r[0]+r[2],r[1]+r[3]);const us=live.filter(u=>u.o===0&&u.k==='u'&&u.x>=a.x&&u.x<=b.x&&u.y>=a.y-.3&&u.y<=b.y+.3);
  sel=us.map(u=>u.id);setBox(false);panel(true);if(us.length)toast(us.length+' unité(s) sélectionnée(s)')}
-function setBox(v){box=v;$('bBox').classList.toggle('on',v);if(v)toast('Glissez pour encadrer vos unités')}
+function setBox(v){box=v;$('bBox').classList.toggle('on',v);if(v)toast('Glisse pour encadrer tes unités')}
 function showPlace(v){$('place').style.display=v?'flex':'none';layout()}
 
 /* ============ Interface ============ */
@@ -1131,26 +1144,26 @@ function portraits(){const c=document.createElement('canvas');c.width=c.height=9
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,96,96);g.font='bold 54px Cinzel,serif';g.textAlign='center';g.fillStyle='#e9b949';g.fillText('✦',48,66);POR.tech=c.toDataURL();
  g=og}
 const TPOR={guilde:'mar',caravane:'cha',age2:'tc',age3:'tc',age4:'tc',admin:'vil',plaque:'mil',scie:'tree',filon:'gold',rotation:'farm',roue:'vil',hache:'tree',pioche:'gold',charrue:'farm',lame:'mil',fleche:'arc',armure:'lan',acier:'cav'};
-function stTxt(e){if(e.k!=='u')return'';if(e.t==='cha'){const d=ents.get(e.dst);return e.st==='trd'&&d?(e.leg?`Rapporte ${e.carry} or`:'Vers '+(d.t==='cpt'?'le comptoir':'un marché')):'Inactif : touchez un comptoir'}if(e.t!=='vil'){return{idle:'En garde',move:e.am?'Marche à l\'attaque':'En mouvement',atk:'Au combat',exp:'Explore la carte'}[e.st]||''}
+function stTxt(e){if(e.k!=='u')return'';if(e.t==='cha'){const d=ents.get(e.dst);return e.st==='trd'&&d?(e.leg?`Rapporte ${e.carry} or`:'Vers '+(d.t==='cpt'?'le comptoir':'un marché')):'Inactif : touche un comptoir'}if(e.t!=='vil'){return{idle:'En garde',move:e.am?'Marche à l\'attaque':'En mouvement',atk:'Au combat',exp:'Explore la carte'}[e.st]||''}
  const cap=10+(S.tech[0].roue?5:0);return{idle:'Inactif',move:'En chemin',gat:`Récolte : ${RNAME[e.gt==='farm'?'f':e.gt]} ${e.carry}/${cap}`,ret:`Rapporte ${e.carry} ${RNAME[e.ct]}`,bld:e.rep?'Répare':'Construit',atk:'Attaque',flee:'Court se mettre à l\'abri'}[e.st]||''}
 function btn(a,img,name,cost,cls){return`<button class="ab ${cls||''}" data-a="${a}"><img src="${POR[img]}" alt=""><span>${name}</span>${cost?`<small>${cost}</small>`:''}</button>`}
 function panel(force){if(!S)return;const es=sel.map(i=>ents.get(i)).filter(e=>e&&!e.dead);sel=es.map(e=>e.id);let info='',acts=[];
- if(!es.length){const iv=live.filter(e=>e.o===0&&e.t==='vil'&&e.st==='idle').length;info=`<div class="hint">${iv?`<b>${iv} villageois inactif${iv>1?'s':''}.</b> Touchez-en un, puis touchez un arbre, une mine ou un buisson.`:'Glissez pour explorer, pincez pour zoomer. Touchez une unité ou un bâtiment pour lui donner des ordres.'}</div>`}
+ if(!es.length){const iv=live.filter(e=>e.o===0&&e.t==='vil'&&e.st==='idle').length;info=`<div class="hint">${iv?`<b>${iv} villageois inactif${iv>1?'s':''}.</b> Touches-en un, puis touche un arbre, une mine ou un buisson.`:'Glisse pour explorer, pince pour zoomer. Touche une unité ou un bâtiment pour lui donner des ordres.'}</div>`}
  else if(es.length===1){const e=es[0];
-  if(e.k==='r'){info=`<img class="por" src="${POR[e.t]}" alt=""><div><div class="nm">${{tree:'Arbre',gold:'Mine d\'or',stone:'Carrière de pierre',berry:'Buisson de baies',deer:e.dk?'Cerf abattu':'Cerf (chasse)',sheep:'Mouton',relic:'Relique (ruines) · envoyez une unité la ramasser'}[e.t]}</div><div class="sub" id="dyn">${e.amt} ${RNAME[RT[e.t]]}</div></div>`}
+  if(e.k==='r'){info=`<img class="por" src="${POR[e.t]}" alt=""><div><div class="nm">${{tree:'Arbre',gold:'Mine d\'or',stone:'Carrière de pierre',berry:'Buisson de baies',deer:e.dk?'Cerf abattu':'Cerf (chasse)',sheep:'Mouton',relic:'Relique (ruines) · envoie une unité la ramasser'}[e.t]}</div><div class="sub" id="dyn">${e.amt} ${RNAME[RT[e.t]]}</div></div>`}
   else{const nm=e.k==='u'?U[e.t].n:B[e.t].n,own=e.o===0;
    info=`<img class="por" src="${POR[e.t]}" alt="" style="background:${own?'#4f6f33':e.o<0?'#6f5a2a':'#6f3a33'}"><div><div class="nm">${nm}${own?'':e.o<0?' <span style="color:#e9b949;font-size:12px">neutre</span>':' <span style="color:#ff8a7a;font-size:12px">ennemi</span>'}</div><div class="sub" id="dyn"></div><div class="hpb"><i id="hpi"></i></div></div>`;
-   if(own){if(e.k==='u'){if(e.t==='vil')acts=buildBtns();if(e.t==='ecl')acts.push(btn('explore','ecl','Explorer seul','','wide'));if(!civil(e)){const n=live.filter(x=>x.o===0&&x.k==='u'&&x.t===e.t).length;if(n>1)acts.push(btn('selall:'+e.t,e.t,`Sélectionner tous (${n})`,'du même type','wide'));const na=live.filter(x=>x.o===0&&x.k==='u'&&!civil(x)).length;if(na>n)acts.push(btn('army','mil',`Toute l'armée (${na})`,'','wide'));if(!S.tipSel){S.tipSel=1;toast('Astuce : touchez deux fois un soldat pour sélectionner tous ceux du même type à l\'écran')}}acts.push(btn('stop','vil','Arrêter','','wide'))}
+   if(own){if(e.k==='u'){if(e.t==='vil')acts=buildBtns();if(e.t==='ecl')acts.push(btn('explore','ecl','Explorer seul','','wide'));if(!civil(e)){const n=live.filter(x=>x.o===0&&x.k==='u'&&x.t===e.t).length;if(n>1)acts.push(btn('selall:'+e.t,e.t,`Sélectionner tous (${n})`,'du même type','wide'));const na=live.filter(x=>x.o===0&&x.k==='u'&&!civil(x)).length;if(na>n)acts.push(btn('army','mil',`Toute l'armée (${na})`,'','wide'));if(!S.tipSel){S.tipSel=1;toast('Astuce : touche deux fois un soldat pour sélectionner tous ceux du même type à l\'écran')}}acts.push(btn('stop','vil','Arrêter','','wide'))}
     else acts=bldActs(e)}}}
  else{const c={};es.forEach(e=>{if(e.k==='u'&&e.o===0)c[e.t]=(c[e.t]||0)+1});info=`<div class="grp">${Object.keys(c).map(t=>`<span><img src="${POR[t]}" alt="">${c[t]}</span>`).join('')}</div>`;
   if(c.vil)acts=buildBtns();if(c.ecl)acts.push(btn('explore','ecl','Explorer seul','','wide'));{const na=live.filter(x=>x.o===0&&x.k==='u'&&!civil(x)).length,ns=es.filter(x=>x.k==='u'&&!civil(x)).length;if(na>ns)acts.push(btn('army','mil',`Toute l'armée (${na})`,'','wide'))}acts.push(btn('stop','mil','Arrêter','','wide'))}
- const html=info+'|'+acts.join('');if(force||html!==lastPanel){lastPanel=html;$('info').innerHTML=info;$('acts').innerHTML=acts.join('');layout()}
+ const html=info+'|'+acts.join('');if(force||html!==lastPanel){lastPanel=html;$('info').innerHTML=info;$('acts').innerHTML=acts.join('');$('acts').scrollLeft=0;layout();actsMore()}
  dyn(es)}
 function buildBtns(){return BORDER.map(t=>{const d=B[t],ag=bAge(t,0),lk=ag>S.age[0];return btn('build:'+t,t,d.n,lk?`Âge ${['','I','II','III','IV'][ag]}`:costH(d.cost),lk?'lock':afford(0,d.cost)?'':'dis')})}
 function bldActs(b){const d=B[b.t],a=[];if(b.bp<1){a.push(btn('del',b.t,'Annuler le chantier','','wide'));return a}if(b.o===0&&b.hp<maxHp(b)-1){const nr=live.filter(v=>v.o===0&&v.t==='vil'&&v.st==='bld'&&v.tg===b.id).length;a.push(btn('repair','vil',nr?`Réparation (${nr})`:'Réparer',nr?'+1 villageois':'2 villageois','wide'))}
  b.q.forEach((q,i)=>a.push(`<button class="qi" data-a="cancel:${i}"><img src="${POR[q.k==='u'?q.t:TPOR[q.t]]}" alt=""><em>${q.wait?'pop.':'annuler'}</em><i></i></button>`));if(b.q.length)a.push('<div class="sep"></div>');
  (d.train||[]).filter(t=>U[t].cv==null||U[t].cv===civ(0)).forEach(t=>{const u=U[t],ag=uAge(t,0),lk=ag>S.age[0];a.push(btn('train:'+t,t,u.n,lk?`Âge ${['','I','II','III','IV'][ag]}`:costH(u.cost),lk?'lock':afford(0,u.cost)?'':'dis'))});
- if(d.train&&b.t!=='mar'){const lt=b.loop||b.lt;a.push(btn('loop',lt||d.train[0],b.loop?`🔁 Boucle : ${U[b.loop].n}`:'🔁 Production en boucle',b.loop?'touchez pour arrêter':lt?U[lt].n+' en continu':'formez d\'abord une unité','wide'))}
+ if(d.train&&b.t!=='mar'){const lt=b.loop||b.lt;a.push(btn('loop',lt||d.train[0],b.loop?`🔁 Boucle : ${U[b.loop].n}`:'🔁 Production en boucle',b.loop?'touche pour arrêter':lt?U[lt].n+' en continu':'forme d\'abord une unité','wide'))}
  if(b.t==='mar'){a.push('<div class="sep"></div>');for(const r of MKR){const nm={f:'berry',w:'tree',s:'stone'}[r],bp=mkPrice(r,0,1),sp=mkPrice(r,0,0);
   a.push(btn('buy:'+r,nm,'Acheter',`<b class="c-${r}">+100</b> <b class="c-g">-${bp}</b>`,S.res[0].g>=bp?'':'dis'));a.push(btn('sell:'+r,nm,'Vendre',`<b class="c-${r}">-100</b> <b class="c-g">+${sp}</b>`,S.res[0][r]>=100?'':'dis'))}a.push('<div class="sep"></div>')}
  if(GARC[b.t]){const n=(b.gar||[]).length;if(b.t==='tc')a.push(btn('tocsin','vil','Sonner le tocsin','tous à l\'abri','wide'));if(n)a.push(btn('ungar','vil',`Faire sortir (${n})`,'','wide'))}
@@ -1160,12 +1173,12 @@ function dyn(es){if(es.length!==1)return;const e=es[0],el=$('dyn'),hp=$('hpi');i
  if(hp)hp.style.width=Math.max(0,e.hp/maxHp(e)*100)+'%';
  if(el){let s=`${Math.ceil(e.hp)}/${maxHp(e)} PV`;if(e.k==='u'){const st=ust(e);s+=` · Att ${st.atk} · Arm ${st.arm}`;const t=stTxt(e);if(t&&e.o===0)s+=' · '+t}
   else if(e.bp<1)s=`Construction ${Math.floor(e.bp*100)} %`;else if(e.t==='farm')s+=` · ${Math.floor(e.food)} nourriture`;else if(e.q[0]){const q=e.q[0];s+=` · ${q.k==='u'?U[q.t].n:TECH[q.t].n} ${Math.floor(q.p*100)} %`}
-  if(e.k==='b'&&e.t==='mar'&&e.bp>=1&&!e.q[0])s+=` · Cours : nourr. ${Math.round(S.mk.f)} · bois ${Math.round(S.mk.w)} · pierre ${Math.round(S.mk.s)}`;if(e.k==='b'&&GARC[e.t]&&e.bp>=1&&e.o===0)s+=` · Abri ${(e.gar||[]).length}/${GARC[e.t]}`;if(e.t==='camp')s=e.o<0?`Camp neutre · ${Math.ceil(e.hp)} PV · touchez-le avec des soldats pour le capturer`:e.o===0?`Votre camp · ${Math.ceil(e.hp)} PV · +60 or/min · dépôt`:`Camp ennemi · ${Math.ceil(e.hp)} PV`;if(e.t==='cpt')s='Comptoir neutre · touchez-le avec des charrettes sélectionnées'
+  if(e.k==='b'&&e.t==='mar'&&e.bp>=1&&!e.q[0])s+=` · Cours : nourr. ${Math.round(S.mk.f)} · bois ${Math.round(S.mk.w)} · pierre ${Math.round(S.mk.s)}`;if(e.k==='b'&&GARC[e.t]&&e.bp>=1&&e.o===0)s+=` · Abri ${(e.gar||[]).length}/${GARC[e.t]}`;if(e.t==='camp')s=e.o<0?`Camp neutre · ${Math.ceil(e.hp)} PV · touche-le avec des soldats pour le capturer`:e.o===0?`Ton camp · ${Math.ceil(e.hp)} PV · +60 or/min · dépôt`:`Camp ennemi · ${Math.ceil(e.hp)} PV`;if(e.t==='cpt')s='Comptoir neutre · touche-le avec des charrettes sélectionnées'
   el.textContent=s}
  if(e.k==='b'){const qs=document.querySelectorAll('.qi i');qs.forEach((q,i)=>{if(e.q[i])q.style.width=(e.q[i].p*100)+'%'})}}
 $('acts').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||!S)return;act(b.dataset.a)});
 function act(a){const [k,v]=a.split(':'),b=sel.length===1?ents.get(sel[0]):null;
- if(k==='build'){const d=B[v];if(bAge(v,0)>S.age[0])return toast(`Nécessite l'Âge ${['','I','II','III','IV'][bAge(v,0)]}`,1);if(!afford(0,d.cost))return beep('bad'),toast('Ressources insuffisantes',1);mode={t:v,x:null};setBox(false);const c=toW(VW/2,(VH-$('panel').offsetHeight+$('top').offsetHeight)/2);mode.x=Math.floor(c.x-d.s/2+.5);mode.y=Math.floor(c.y-d.s/2+.5);showPlace(true);if(v==='mur'){mode.sx=mode.x;mode.sy=mode.y;mode.n=0;toast('Touchez le début du mur, puis la fin, puis « Construire ici »')}else toast('Faites glisser le bâtiment avec le doigt, puis « Construire ici »')}
+ if(k==='build'){const d=B[v];if(bAge(v,0)>S.age[0])return toast(`Nécessite l'Âge ${['','I','II','III','IV'][bAge(v,0)]}`,1);if(!afford(0,d.cost))return beep('bad'),toast('Ressources insuffisantes',1);mode={t:v,x:null};setBox(false);const c=toW(VW/2,(VH-$('panel').offsetHeight+$('top').offsetHeight)/2);mode.x=Math.floor(c.x-d.s/2+.5);mode.y=Math.floor(c.y-d.s/2+.5);showPlace(true);if(v==='mur'){mode.sx=mode.x;mode.sy=mode.y;mode.n=0;toast('Touche le début du mur, puis la fin, puis « Construire ici »')}else toast('Faites glisser le bâtiment avec le doigt, puis « Construire ici »')}
  else if(k==='train'&&b){const u=U[v];if(uAge(v,0)>S.age[0])return toast(`Nécessite l'Âge ${['','I','II','III','IV'][uAge(v,0)]}`,1);if(b.q.length>=6)return toast('File pleine',1);if(!afford(0,u.cost))return toast('Ressources insuffisantes',1);pay(0,u.cost);b.q.push({k:'u',t:v,p:0});b.lt=v;if(b.loop&&b.loop!==v)b.loop=v;beep('tap')}
  else if(k==='tech'&&b){const s=techState(0,v);if(s==='lock')return toast('Pas encore disponible',1);if(s!=='ok')return;if(!afford(0,TECH[v].cost))return toast('Ressources insuffisantes',1);pay(0,TECH[v].cost);b.q.push({k:'t',t:v,p:0});toast(TECH[v].n+' : '+TECH[v].d)}
  else if(k==='cancel'&&b){const q=b.q[+v];if(!q)return;pay(0,q.k==='u'?U[q.t].cost:TECH[q.t].cost,-1);b.q.splice(+v,1)}
@@ -1177,11 +1190,11 @@ function act(a){const [k,v]=a.split(':'),b=sel.length===1?ents.get(sel[0]):null;
  else if(k==='explore'){let n=0;myUnits().forEach(u=>{if(!civil(u)){clr(u);u.st='exp';n++}});if(n)toast('Exploration en cours')}
  else if(k==='selall'){sel=live.filter(x=>x.o===0&&x.k==='u'&&x.t===v).map(x=>x.id);beep('tap')}
  else if(k==='army'){sel=live.filter(x=>x.o===0&&x.k==='u'&&!civil(x)).map(x=>x.id);beep('tap')}
- else if(k==='loop'&&b){if(b.loop){b.loop=null;toast('Production en boucle arrêtée')}else{const t=b.lt||(b.q.find(q=>q.k==='u')||{}).t;if(!t)return toast('Formez d\'abord une unité, puis activez la boucle',1);b.loop=t;toast(`${U[t].n} : production en boucle`)}}
+ else if(k==='loop'&&b){if(b.loop){b.loop=null;toast('Production en boucle arrêtée')}else{const t=b.lt||(b.q.find(q=>q.k==='u')||{}).t;if(!t)return toast('Forme d\'abord une unité, puis active la boucle',1);b.loop=t;toast(`${U[t].n} : production en boucle`)}}
  else if(k==='stop')myUnits().forEach(u=>{clr(u);u.st='idle'});
  panel(true)}
 $('pOk').onclick=()=>{if(!mode||mode.x==null)return;const t=mode.t;if(t==='mur'){const ts=wallTiles().filter(([x,y])=>canPlace('mur',x,y,0,0)),pl=[];for(const [x,y] of ts){if(!afford(0,B.mur.cost))break;pl.push(placeB('mur',0,x,y))}if(!pl.length)return toast(ts.length?'Ressources insuffisantes':'Emplacement impossible',1);if(pl.length<ts.length)toast(`${pl.length} pans de mur posés (ressources insuffisantes pour le reste)`,1);beep('ok');const vils=myUnits().filter(u=>u.t==='vil');vils.forEach((v,i)=>orderBuild(v,pl[Math.floor(i*pl.length/vils.length)]));mode=null;showPlace(false);panel(true);return}
- snapPlace();if(!okPlace(t,mode.x,mode.y))return toast(canPlace(t,mode.x,mode.y,0,0)?'Laissez une case de passage entre deux bâtiments':'Emplacement impossible',1);if(!afford(0,B[t].cost))return toast('Ressources insuffisantes',1);
+ snapPlace();if(!okPlace(t,mode.x,mode.y))return toast(canPlace(t,mode.x,mode.y,0,0)?'Laisse une case de passage entre deux bâtiments':'Emplacement impossible',1);if(!afford(0,B[t].cost))return toast('Ressources insuffisantes',1);
  const b=placeB(t,0,mode.x,mode.y);beep('ok');const vils=myUnits().filter(u=>u.t==='vil');vils.forEach(v=>orderBuild(v,b));mode=null;showPlace(false);panel(true)};
 $('pNo').onclick=()=>{mode=null;showPlace(false)};
 $('bBox').onclick=()=>setBox(!box);
@@ -1195,20 +1208,20 @@ $('bMenu').onclick=()=>openMenu();
 function enemyArmy(){let n=0;for(const e of live)if(e.o>=1&&e.k==='u'&&!civil(e))n++;return n}
 function warnTxt(){const wl=nextAI().next-S.time;if(S.over||S.time<90||wl>75||enemyArmy()<3)return'';return wl>0?`⚔ Attaque dans ${Math.floor(wl/60)}:${String(Math.floor(wl%60)).padStart(2,'0')}`:'⚔ Attaque imminente'}
 function tips(){const out=[],my=live.filter(e=>e.o===0),vils=my.filter(e=>e.t==='vil'),iv=vils.filter(v=>v.st==='idle').length,has=t=>my.some(e=>e.k==='b'&&e.t===t),tc=my.find(e=>e.t==='tc'&&e.k==='b'),R=S.res[0],army=my.filter(e=>e.k==='u'&&!civil(e)).length,wl=nextAI().next-S.time;
- if(wl<100&&wl>-30&&army<6&&enemyArmy()>=3)out.push(`Une armée ennemie arrive bientôt et vous n'avez que ${army} soldat(s) : formez des lanciers et des miliciens à la caserne. Au dernier moment, sonnez le tocsin au centre-ville.`);
+ if(wl<100&&wl>-30&&army<6&&enemyArmy()>=3)out.push(`Une armée ennemie arrive bientôt et tu n'as que ${army} soldat(s) : forme des lanciers et des miliciens à la caserne. Au dernier moment, sonne le tocsin au centre-ville.`);
  if(iv)out.push(`${iv} villageois ne font rien : le bouton en haut à gauche les retrouve un par un.`);
- if(capc[0]<120&&popc[0]>=capc[0]-1)out.push('Population presque pleine : construisez une maison (30 bois).');
- if(tc&&!tc.q.length&&R.f>=50&&vils.length<28)out.push('Votre centre-ville ne forme personne : lancez des villageois en continu, c\'est la clé de l\'économie. Touchez un arbre ou une mine avec le centre-ville sélectionné pour qu\'ils y aillent seuls.');
- if(S.age[0]===1&&techState(0,'age2')==='ok'&&R.f>=350)out.push('Vous approchez de l\'Âge du Bronze : réunissez 500 nourriture et lancez-le au centre-ville.');
- if(!has('bar')&&S.time>200)out.push('Pas encore de caserne : construisez-en une avant la première attaque ennemie.');
- if(tc&&live.some(e=>e.t==='deer'&&!e.dead&&dist(e,tc)<16&&S.exp[idx(e.tx,e.ty)])&&!vils.some(v=>(ents.get(v.tg)||{}).t==='deer'))out.push('Des cerfs paissent près du village : chassez-les, c\'est la nourriture la plus rapide.');
- if(!vils.some(v=>v.gt==='f'||v.gt==='farm')&&S.time>240)out.push('Personne ne récolte de nourriture : envoyez des villageois aux baies, aux cerfs ou construisez des fermes.');
- {let ex=0;for(let i=0;i<N;i++)if(S.exp[i])ex++;if(ex<N*.35&&S.time>120&&my.some(e=>e.t==='ecl'&&e.st!=='exp'))out.push('Une grande partie de la carte est inconnue : sélectionnez l\'éclaireur et touchez « Explorer seul ».')}
- if(has('mar'))for(const r of ['f','w','s'])if(R[r]>1400){out.push(`Vous avez beaucoup de ${RNAME[r]} : vendez-en au marché contre de l'or.`);break}
- if(S.age[0]>=2&&!has('mar')&&S.time>720)out.push('Un marché vous permettrait d\'échanger vos surplus et d\'envoyer des charrettes marchandes vers les comptoirs.');
- {const cm=live.find(b=>b.t==='camp'&&b.o!==0&&S.exp[idx(b.tx,b.ty)]);if(cm&&S.time>240&&army>=5)out.push('Un camp fortifié garde un gisement riche : sélectionnez 6 soldats ou plus et touchez le camp pour le capturer (+60 or par minute).')}
- if(S.ents.some(r=>r.t==='relic'&&!r.dead&&S.exp[idx(r.tx,r.ty)]))out.push('Une relique repose dans des ruines : touchez-la avec une unité sélectionnée pour la ramasser (+150 or puis +25 or/min).');
- if(!out.length)out.push('Tout va bien, Majesté. Pensez aux contres : lanciers contre cavaliers, cavaliers contre archers, archers contre fantassins.');return out}
+ if(capc[0]<120&&popc[0]>=capc[0]-1)out.push('Population presque pleine : construis une maison (30 bois).');
+ if(tc&&!tc.q.length&&R.f>=50&&vils.length<28)out.push('Ton centre-ville ne forme personne : lance des villageois en continu, c\'est la clé de l\'économie. Touche un arbre ou une mine avec le centre-ville sélectionné pour qu\'ils y aillent seuls.');
+ if(S.age[0]===1&&techState(0,'age2')==='ok'&&R.f>=350)out.push('Tu approches de l\'Âge du Bronze : réunis 500 nourriture et lance-le au centre-ville.');
+ if(!has('bar')&&S.time>200)out.push('Pas encore de caserne : construis-en une avant la première attaque ennemie.');
+ if(tc&&live.some(e=>e.t==='deer'&&!e.dead&&dist(e,tc)<16&&S.exp[idx(e.tx,e.ty)])&&!vils.some(v=>(ents.get(v.tg)||{}).t==='deer'))out.push('Des cerfs paissent près du village : chasse-les, c\'est la nourriture la plus rapide.');
+ if(!vils.some(v=>v.gt==='f'||v.gt==='farm')&&S.time>240)out.push('Personne ne récolte de nourriture : envoie des villageois aux baies, aux cerfs ou construis des fermes.');
+ {let ex=0;for(let i=0;i<N;i++)if(S.exp[i])ex++;if(ex<N*.35&&S.time>120&&my.some(e=>e.t==='ecl'&&e.st!=='exp'))out.push('Une grande partie de la carte est inconnue : sélectionne l\'éclaireur et touche « Explorer seul ».')}
+ if(has('mar'))for(const r of ['f','w','s'])if(R[r]>1400){out.push(`Tu as beaucoup de ${RNAME[r]} : vends-en au marché contre de l'or.`);break}
+ if(S.age[0]>=2&&!has('mar')&&S.time>720)out.push('Un marché te permettrait d\'échanger tes surplus et d\'envoyer des charrettes marchandes vers les comptoirs.');
+ {const cm=live.find(b=>b.t==='camp'&&b.o!==0&&S.exp[idx(b.tx,b.ty)]);if(cm&&S.time>240&&army>=5)out.push('Un camp fortifié garde un gisement riche : sélectionne 6 soldats ou plus et touche le camp pour le capturer (+60 or par minute).')}
+ if(S.ents.some(r=>r.t==='relic'&&!r.dead&&S.exp[idx(r.tx,r.ty)]))out.push('Une relique repose dans des ruines : touche-la avec une unité sélectionnée pour la ramasser (+150 or puis +25 or/min).');
+ if(!out.length)out.push('Tout va bien, Majesté. Pense aux contres : lanciers contre cavaliers, cavaliers contre archers, archers contre fantassins.');return out}
 function rivBar(){const el=$('riv');if(!el)return;if(!S||S.over){el.innerHTML='';return}el.style.top=($('top').offsetHeight+4)+'px';const mm=$('mini');if(mm)el.style.right=(VW-mm.getBoundingClientRect().left+6)+'px';let h='';for(let o=1;o<S.civ.length;o++){const A=AIS(o)||{};const at=A.lw!=null&&S.time-A.lw<50;h+=`<span class="${A.dead?'dead':''}" style="border-color:${TCOL[o]}"><i style="background:${TCOL[o]}"></i>${CIV[civ(o)].n} · ${A.dead?'vaincu':['','I','II','III','IV'][S.age[o]]}${at?' <b>⚔</b>':''}</span>`}if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 function topBar(){rivBar();const R=S.res[0];$('rs').innerHTML=['f','w','g','s'].map(k=>`<span class="r">${ICO[k]}${Math.floor(R[k])}</span>`).join('')+`<span class="r pop ${popc[0]>=capc[0]?'full':''}">${ICO.p}${popc[0]}/${capc[0]}</span>`;
  const m=Math.floor(S.time/60),s=Math.floor(S.time%60);const wo=live.find(e=>e.o===0&&e.t==='mer'&&e.k==='b'&&e.wt!=null);const wr=wo?Math.max(0,300-(S.time-wo.wt)):0;$('age').textContent=wo?`Merveille · ${Math.floor(wr/60)}:${String(Math.floor(wr%60)).padStart(2,'0')}`:warnTxt()||(S.q?(()=>{const r=Math.max(0,(S.x?480:600)-S.time);return`⏳ ${Math.floor(r/60)}:${String(Math.floor(r%60)).padStart(2,'0')} · ${score(0)}–${score(1)}`})():`${['','Âge I','Âge II','Âge III','Âge IV'][S.age[0]]} · ${m}:${String(s).padStart(2,'0')}`);$('age').classList.toggle('warn',!wo&&!!warnTxt());$('bAlert').classList.toggle('hide',!(S.alertP&&S.time-S.alertP.t<12));
@@ -1218,34 +1231,43 @@ let AC=null,snd=true;
 function beep(kind){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime;
  const seq={tap:[[660,.05,'triangle',.06]],ok:[[523,.08,'triangle',.08],[784,.12,'triangle',.08]],bad:[[180,.18,'sawtooth',.05]],done:[[392,.1,'triangle',.09],[523,.1,'triangle',.09],[659,.2,'triangle',.09]],
   alarm:[[220,.25,'square',.06],[196,.35,'square',.06]],age:[[392,.15,'triangle',.1],[523,.15,'triangle',.1],[659,.15,'triangle',.1],[784,.4,'triangle',.1]]}[kind]||[];
- let t=t0;for(const [f,d,w,v] of seq){const o=AC.createOscillator(),gn=AC.createGain();o.type=w;o.frequency.value=f;gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(gn).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8}}catch(e){}}
+ const warm=kind!=='tap'&&kind!=='bad',dt_=1+(Math.random()-.5)*.03;let t=t0;for(const [f,d,w,v] of seq){for(const [mul,vol,ty] of warm?[[1,v,w],[.5,v*.6,'sine']]:[[1,v,w]]){const o=AC.createOscillator(),gn=AC.createGain();o.type=ty;o.frequency.value=f*mul*dt_;gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(vol,t+.012);gn.gain.exponentialRampToValueAtTime(.001,t+d*(mul<1?1.6:1));o.connect(gn).connect(AC.destination);o.start(t);o.stop(t+d*1.7+.03)}t+=d*.8}}catch(e){}}
+function unlockAudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const b=AC.createBuffer(1,1,22050),sr=AC.createBufferSource();sr.buffer=b;sr.connect(AC.destination);sr.start(0)}catch(e){}}
+['touchend','pointerup'].forEach(ev=>document.addEventListener(ev,function ua(){unlockAudio();document.removeEventListener(ev,ua)},{passive:true}));
 let NB=null,sfxT={};function sfx(k){if(!snd)return;const now=performance.now();if(now-(sfxT[k]||0)<(k==='boom'?300:110))return;sfxT[k]=now;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
  if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.8,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
  const t0=AC.currentTime,src=AC.createBufferSource(),f=AC.createBiquadFilter(),gn=AC.createGain();src.buffer=NB;const P_={boom:['lowpass',380,.32,.75],hit:['bandpass',2400,.07,.09],arw:['highpass',3200,.035,.06]}[k];if(!P_)return;
  f.type=P_[0];f.frequency.value=P_[1];gn.gain.setValueAtTime(P_[2],t0);gn.gain.exponentialRampToValueAtTime(.001,t0+P_[3]);src.connect(f).connect(gn).connect(AC.destination);src.start(t0);src.stop(t0+P_[3]+.02);
  if(k==='boom'){const o=AC.createOscillator(),g2=AC.createGain();o.type='sine';o.frequency.setValueAtTime(90,t0);o.frequency.exponentialRampToValueAtTime(35,t0+.5);g2.gain.setValueAtTime(.25,t0);g2.gain.exponentialRampToValueAtTime(.001,t0+.55);o.connect(g2).connect(AC.destination);o.start(t0);o.stop(t0+.6)}}catch(e){}}
 const TUT=[
- {t:'Touchez un villageois (petit personnage au chapeau de paille).',ok:()=>sel.some(i=>{const e=ents.get(i);return e&&e.o===0&&e.t==='vil'})},
- {t:'Touchez maintenant un arbre : il va couper du bois.',ok:()=>live.some(e=>e.o===0&&e.t==='vil'&&e.gt==='w'&&(e.st==='gat'||e.st==='ret'))},
- {t:'Touchez le centre-ville, puis « Villageois » pour en former un.',ok:()=>S.st.vil>=1||live.some(e=>e.o===0&&e.t==='tc'&&e.q.length),hl:'train:vil'},
- {t:'Sélectionnez un villageois, choisissez « Maison », placez-la et validez.',ok:()=>live.some(e=>e.o===0&&e.t==='hou'),hl:'build:hou'},
- {t:'Envoyez un villageois cueillir des baies (buisson aux fruits rouges).',ok:()=>live.some(e=>e.o===0&&e.t==='vil'&&e.gt==='f'&&(e.st==='gat'||e.st==='ret'))},
- {t:'Construisez une caserne pour protéger le village.',ok:()=>live.some(e=>e.o===0&&e.t==='bar'&&e.bp>=1),hl:'build:bar'},
- {t:'Formez 3 soldats à la caserne (touchez-la, puis Milicien).',ok:()=>live.filter(e=>e.o===0&&e.k==='u'&&e.t!=='vil').length>=3,hl:'train:mil'},
- {t:'Réunissez 500 de nourriture et lancez l\'Âge du Bronze au centre-ville.',ok:()=>S.age[0]>=2||techState(0,'age2')==='pend',hl:'tech:age2'}];
+ {t:'Touche un villageois (petit personnage au chapeau de paille).',ok:()=>sel.some(i=>{const e=ents.get(i);return e&&e.o===0&&e.t==='vil'})},
+ {t:'Touche maintenant un arbre : il va couper du bois.',ok:()=>live.some(e=>e.o===0&&e.t==='vil'&&e.gt==='w'&&(e.st==='gat'||e.st==='ret'))},
+ {t:'Touche le centre-ville, puis « Villageois » pour en former un.',ok:()=>S.st.vil>=1||live.some(e=>e.o===0&&e.t==='tc'&&e.q.length),hl:'train:vil'},
+ {t:'Sélectionne un villageois, choisis « Maison », place-la et valide.',ok:()=>live.some(e=>e.o===0&&e.t==='hou'),hl:'build:hou'},
+ {t:'Envoie un villageois cueillir des baies (buisson aux fruits rouges).',ok:()=>live.some(e=>e.o===0&&e.t==='vil'&&e.gt==='f'&&(e.st==='gat'||e.st==='ret'))},
+ {t:'Construis une caserne pour protéger le village.',ok:()=>live.some(e=>e.o===0&&e.t==='bar'&&e.bp>=1),hl:'build:bar'},
+ {t:'Forme 3 soldats à la caserne (touche-la, puis Milicien).',ok:()=>live.filter(e=>e.o===0&&e.k==='u'&&e.t!=='vil').length>=3,hl:'train:mil'},
+ {t:'Réunis 500 de nourriture et lance l\'Âge du Bronze au centre-ville.',ok:()=>S.age[0]>=2||techState(0,'age2')==='pend',hl:'tech:age2'}];
 function tutUpdate(){const el=$('tut');if(!S||S.tut==null||S.tut<0||S.over){if(!el.classList.contains('hide')){el.classList.add('hide');layout()}return}
- while(S.tut<TUT.length&&TUT[S.tut].ok()){S.tut++;beep('ok');if(S.tut>=TUT.length){S.tut=-1;try{localStorage.setItem('tdc_tutdone','1')}catch(e){}toast('Tutoriel terminé : à vous de bâtir votre royaume !');{const p=prof(),f=[];unlock(p,'tut',f);saveProf(p);if(f.length)toast('Succès débloqué : '+f[0].n)}el.classList.add('hide');return}}
+ while(S.tut<TUT.length&&TUT[S.tut].ok()){S.tut++;beep('ok');if(S.tut>=TUT.length){S.tut=-1;try{localStorage.setItem('tdc_tutdone','1')}catch(e){}toast('Tutoriel terminé : à toi de bâtir ton royaume !');{const p=prof(),f=[];unlock(p,'tut',f);saveProf(p);if(f.length)toast('Succès débloqué : '+f[0].n)}el.classList.add('hide');return}}
  const wasH=el.classList.contains('hide');el.classList.remove('hide');if(wasH)layout();$('tutN').textContent=(S.tut+1)+'/'+TUT.length;$('tutT').textContent=TUT[S.tut].t;
  document.querySelectorAll('.pulse').forEach(b=>{if(b.dataset.a!==TUT[S.tut].hl)b.classList.remove('pulse')});const h=TUT[S.tut].hl&&document.querySelector(`[data-a="${TUT[S.tut].hl}"]`);if(h)h.classList.add('pulse')}
 $('tutX').onclick=()=>{S.tut=-1;try{localStorage.setItem('tdc_tutdone','1')}catch(e){}tutUpdate()};
-function toast(m,bad,dur){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.textContent=m;const c=$('toasts');c.appendChild(d);while(c.children.length>3)c.firstChild.remove();setTimeout(()=>d.remove(),dur||3200)}
+let TQ=[],TCUR=null,TTM=0;
+try{if(localStorage.getItem('tdc_mini')==='0')$('mini').classList.add('off')}catch(e){}
+$('miniT').onclick=()=>{const m=$('mini');m.classList.toggle('off');try{localStorage.setItem('tdc_mini',m.classList.contains('off')?'0':'1')}catch(e){}beep('tap');layout()};
+function actsMore(){const a=$('acts');a.classList.toggle('more',a.scrollWidth-a.scrollLeft-a.clientWidth>4)}
+$('acts').addEventListener('scroll',actsMore,{passive:true});
+function toast(m,bad,dur){if(TCUR&&TCUR.m===m)return;if(TQ.some(q=>q.m===m))return;TQ.push({m,bad,dur});if(TQ.length>4){const i=TQ.findIndex(q=>!q.bad);TQ.splice(i<0?0:i,1)}if(!TCUR)toastNext();else if(bad&&!TCUR.bad)toastNext()}
+function toastNext(){clearTimeout(TTM);const c=$('toasts');c.innerHTML='';TCUR=TQ.shift()||null;if(!TCUR)return;const d=document.createElement('div');d.className='toast'+(TCUR.bad?' bad':'');d.textContent=TCUR.m;d.onclick=toastNext;c.appendChild(d);
+ const base=TCUR.dur||Math.min(5200,1800+TCUR.m.length*32);TTM=setTimeout(toastNext,TQ.length>1?Math.min(base,2400):base)}
 
 /* ============ Menus ============ */
 const ACH=[
  {id:'first',n:'Première couronne',d:'Gagner une partie.'},{id:'hard',n:'Main de fer',d:'Gagner en Difficile.'},{id:'fast',n:'Éclair',d:'Gagner en moins de 20 minutes.'},
  {id:'wonder',n:'Bâtisseur de merveilles',d:'Gagner par la Merveille.'},{id:'allciv',n:'Cosmopolite',d:'Gagner avec les 4 civilisations.'},{id:'allmap',n:'Cartographe',d:'Gagner sur les 4 cartes.'},
  {id:'pop',n:'Grande cité',d:'Atteindre 60 de population.'},{id:'gath',n:'Grenier plein',d:'Récolter 10 000 ressources en une partie.'},{id:'kill',n:'Fléau des armées',d:'Abattre 60 ennemis en une partie.'},
- {id:'age3',n:'Couronné',d:'Atteindre l\'Âge de la Couronne.'},{id:'clean',n:'Sans pertes',d:'Gagner en perdant moins de 5 unités ou bâtiments.'},{id:'tut',n:'Apprenti',d:'Terminer le tutoriel.'},{id:'trade',n:'Marchand prospère',d:'Gagner 1 000 or par le commerce en une partie.'},{id:'eclair',n:'Contre la montre',d:'Gagner une partie rapide de 10 minutes.'},{id:'dyn',n:'Fondateur de dynastie',d:'Compter 3 souverains dans votre lignée.'}];
+ {id:'age3',n:'Couronné',d:'Atteindre l\'Âge de la Couronne.'},{id:'clean',n:'Sans pertes',d:'Gagner en perdant moins de 5 unités ou bâtiments.'},{id:'tut',n:'Apprenti',d:'Terminer le tutoriel.'},{id:'trade',n:'Marchand prospère',d:'Gagner 1 000 or par le commerce en une partie.'},{id:'eclair',n:'Contre la montre',d:'Gagner une partie rapide de 10 minutes.'},{id:'dyn',n:'Fondateur de dynastie',d:'Compter 3 souverains dans ta lignée.'}];
 const TITLES=[[0,'Chef de hameau'],[1,'Seigneur'],[3,'Baron'],[6,'Comte'],[10,'Duc'],[15,'Roi des Terres']];
 function prof(){try{return JSON.parse(localStorage.getItem('tdc_prof'))||{games:[],ach:{},wc:{},wm:{},wins:0}}catch(e){return{games:[],ach:{},wc:{},wm:{},wins:0}}}
 function saveProf(p){try{localStorage.setItem('tdc_prof',JSON.stringify(p))}catch(e){}}
@@ -1261,7 +1283,7 @@ function record(win){const p=prof(),fresh=[],st=S.st;p.games.unshift({w:win?1:0,
 function toRoman(n){return['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n-1]||String(n)}
 function profHTML(){const p=prof(),n=Object.keys(p.ach).length,l=p.lin||[];return`<p style="margin:2px 0 6px;font-size:15px"><b>${title(p)}</b> · ${p.wins} victoire${p.wins>1?'s':''} · succès ${n}/${ACH.length}</p>${l.length?`<p style="margin:0 0 6px;font-size:14px">👑 Dynastie : ${l.slice(-3).map(k=>k.n).join(', ')}${l.length>3?` (+${l.length-3})`:''}<br><small>Bonus de lignée : +${Math.min(5,l.length)*25} de chaque ressource au départ</small></p>`:''}`}
 function achHTML(){const p=prof();return`<details id="mAch"><summary>Succès et historique</summary><ul>${ACH.map(a=>`<li style="${p.ach[a.id]?'':'opacity:.5'}">${p.ach[a.id]?'★':'☆'} <b>${a.n}</b> : ${a.d}</li>`).join('')}</ul>
- <p style="margin:8px 0 2px"><b>Code de sauvegarde</b> : copiez-le dans vos notes, il protège titres, succès, dynastie et royaume si l'iPhone efface les données.</p><textarea class="code" id="mCode" readonly>${exportCode()}</textarea><button class="big alt" id="mImp" style="height:42px;font-size:15px">Restaurer un code</button>
+ <p style="margin:8px 0 2px"><b>Code de sauvegarde</b> : copie-le dans tes notes, il protège titres, succès, dynastie et royaume si l'iPhone efface les données.</p><textarea class="code" id="mCode" readonly>${exportCode()}</textarea><button class="big alt" id="mImp" style="height:42px;font-size:15px">Restaurer un code</button>
  ${p.games.length?`<p style="margin:6px 0 2px"><b>Dernières parties</b></p><ul>${p.games.map(g=>`<li>${g.w?'Victoire':'Défaite'} · ${CIV[g.c].n} · ${MAPS[g.m].n} · ${DIFF[g.d].n} · ${Math.floor(g.t/60)} min</li>`).join('')}</ul>`:''}</details>`}
 function exportCode(){try{const d=prof(),R_=getRealm();if(R_)d.realm=R_;return'TDC1-'+btoa(unescape(encodeURIComponent(JSON.stringify(d))))}catch(e){return''}}
 function importCode(c){try{const d=JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^TDC1-/,'')))));if(!d||!Array.isArray(d.games))throw 0;if(d.realm&&d.realm.v===1&&d.realm.P)setRealm(d.realm);delete d.realm;saveProf(d);return true}catch(e){return false}}
@@ -1270,19 +1292,19 @@ function save(){if(!S)return;try{localStorage.setItem(SAVE,JSON.stringify(S))}ca
 function load(d){if(d.v===1){d.v=2;d.civ=[0,1];d.map=0;d.tut=-1;d.ai.sty=0}d.mk=d.mk||{f:100,w:100,s:100};d.ch=d.ch||[];d.ev=d.ev||{next:d.time+120,n:0};d.hist=d.hist||[];d.evOpen=null;S=d;ents=new Map();for(const e of S.ents)ents.set(e.id,e);blk=null;grids();live=S.ents.filter(e=>e.k!=='r');sel=[];mode=null;fx=[];computeVis();buildTerrain();showPlace(false)}
 let showFps=false;try{showFps=localStorage.getItem('tdc_fps')==='1'}catch(e){}
 const SNDB=()=>`<div class="seg"><button id="mSnd" class="${snd?'on':''}">Son : ${snd?'activé':'coupé'}</button><button id="mFps" class="${showFps?'on':''}">Images/s : ${showFps?'affichées':'masquées'}</button></div>`;
-function NEWS(){try{if(localStorage.getItem('tdc_news')==='15')return''}catch(e){}return`<div style="background:#fff6dc;border:2px solid #c9a45a;border-radius:12px;padding:8px 12px;margin:6px 0 10px;text-align:left;font-size:14px"><b>Nouveautés · version 15 : le mode Royaume</b><ul style="margin:4px 0 0 18px;padding:0"><li><b>👑 Mon Royaume</b> : une carte de provinces qui s'agrandit sans fin. Chaque province se conquiert en 8 minutes et donne un bonus permanent.</li><li>Ta capitale grandit avec tes conquêtes : Seigneurie, Comté, Duché… jusqu'à l'Empire légendaire.</li><li>Après une conquête, envoie « Prends ma province ! » à un ami.</li><li><b>Jouer</b> lance un Siège express : 8 minutes, base déjà bâtie, Âge II d'entrée.</li><li><b>Défi du jour</b> : la même carte pour tout le monde, chaque jour.</li><li><b>Défier un ami</b> : en fin de partie, envoie un lien. Ton ami joue exactement la même partie et tente de battre tes points de couronne.</li><li><b>Image de victoire</b> à partager, nouveau logo, sauvegarde automatique.</li><li>Combats plus spectaculaires : effondrements, impacts, chiffres de dégâts.</li></ul></div>`}
+function NEWS(){try{if(localStorage.getItem('tdc_news')==='16')return''}catch(e){}return`<div style="background:#fff6dc;border:2px solid #c9a45a;border-radius:12px;padding:8px 12px;margin:6px 0 10px;text-align:left;font-size:14px"><b>Nouveautés · version 16 : grand polissage</b><ul style="margin:4px 0 0 18px;padding:0"><li>Un seul message à la fois (touche-le pour passer au suivant), accueil plus court, minicarte repliable.</li><li>Unités plus grandes avec un socle à la couleur de ton royaume.</li><li>Les armées ennemies se rassemblent avant d'attaquer : elles frappent d'un bloc.</li><li>Tout le jeu te tutoie, sons plus doux, conseils de fin adaptés au Siège express.</li></ul><b style="display:block;margin-top:6px">Version 15 : le mode Royaume</b><ul style="margin:4px 0 0 18px;padding:0"><li><b>👑 Mon Royaume</b> : une carte de provinces qui s'agrandit sans fin. Chaque province se conquiert en 8 minutes et donne un bonus permanent.</li><li>Ta capitale grandit avec tes conquêtes : Seigneurie, Comté, Duché… jusqu'à l'Empire légendaire.</li><li>Après une conquête, envoie « Prends ma province ! » à un ami.</li><li><b>Jouer</b> lance un Siège express : 8 minutes, base déjà bâtie, Âge II d'entrée.</li><li><b>Défi du jour</b> : la même carte pour tout le monde, chaque jour.</li><li><b>Défier un ami</b> : en fin de partie, envoie un lien. Ton ami joue exactement la même partie et tente de battre tes points de couronne.</li><li><b>Image de victoire</b> à partager, nouveau logo, sauvegarde automatique.</li><li>Combats plus spectaculaires : effondrements, impacts, chiffres de dégâts.</li></ul></div>`}
 const HELP=`<details><summary>Comment jouer</summary><ul>
 <li><b>Glisser</b> déplace la carte, <b>pincer</b> zoome. La minicarte est tactile.</li>
-<li><b>Touchez un villageois</b>, puis un arbre, une mine ou un buisson pour récolter. Il rapporte sa charge au centre-ville ou au dépôt.</li>
-<li>Villageois sélectionné : choisissez un bâtiment en bas, touchez la carte, puis <b>Construire ici</b>.</li>
-<li><b>Double-touchez</b> une unité pour sélectionner toutes celles du même type à l'écran, ou utilisez le cadre à gauche.</li>
-<li>Touchez un ennemi avec des soldats sélectionnés pour attaquer. Lanciers battent cavaliers, cavaliers battent archers, archers battent l'infanterie.</li>
-<li>Montez d'âge au centre-ville pour débloquer de nouvelles unités. Construisez des maisons pour la population.</li>
+<li><b>Touche un villageois</b>, puis un arbre, une mine ou un buisson pour récolter. Il rapporte sa charge au centre-ville ou au dépôt.</li>
+<li>Villageois sélectionné : choisis un bâtiment en bas, touche la carte, puis <b>Construire ici</b>.</li>
+<li><b>Double-touche</b> une unité pour sélectionner toutes celles du même type à l'écran, ou utilise le cadre à gauche.</li>
+<li>Touche un ennemi avec des soldats sélectionnés pour attaquer. Lanciers battent cavaliers, cavaliers battent archers, archers battent l'infanterie.</li>
+<li>Monte d'âge au centre-ville pour débloquer de nouvelles unités. Construis des maisons pour la population.</li>
 <li>Un villageois touché sur un bâtiment abîmé le <b>répare</b>.</li>
 <li><b>Victoire</b> : détruire tous les centres-villes ennemis (les béliers sont faits pour ça), ou bâtir une <b>Merveille</b> à l'Âge IV et la garder debout 5 minutes.</li>
 <li>Chaque civilisation a une <b>unité unique</b> dès l'Âge II, marquée d'un plumet doré.</li></ul></details>`;
 let civSel=0,mapSel=0,tutSel=true,qSel=0,naSel=2;try{tutSel=localStorage.getItem('tdc_tutdone')!=='1'}catch(e){}
-function setupHTML(){return`<label>Difficulté</label>${diffSeg()}<label>Votre civilisation</label><div class="civs">${CIV.map((c,i)=>`<button data-c="${i}" class="${i===civSel?'on':''}"><b>${c.n}</b><small>${c.d}</small></button>`).join('')}</div>
+function setupHTML(){return`<label>Difficulté</label>${diffSeg()}<label>Ta civilisation</label><div class="civs">${CIV.map((c,i)=>`<button data-c="${i}" class="${i===civSel?'on':''}"><b>${c.n}</b><small>${c.d}</small></button>`).join('')}</div>
  <label>Carte</label><div class="seg wrap">${MAPS.map((m,i)=>`<button data-m="${i}" class="${i===mapSel?'on':''}">${m.n}</button>`).join('')}</div>
  <label>Royaumes adverses</label><div class="seg">${[1,2,3].map(n=>`<button data-n="${n}" class="${n===naSel?'on':''}">${n}</button>`).join('')}</div><p style="font-size:12px;margin:2px 0 6px;opacity:.8">Plusieurs royaumes se font aussi la guerre entre eux.</p>
  <label>Durée</label><div class="seg"><button data-q="0" class="${qSel?'':'on'}">Normale</button><button data-q="1" class="${qSel?'on':''}">Rapide · 10 min</button></div>
@@ -1292,11 +1314,11 @@ function bindMenu(){const grp=(a,f)=>$('mBody').querySelectorAll(`[${a}]`).forEa
  grp('data-d',v=>diffSel=v);grp('data-c',v=>civSel=v);grp('data-m',v=>mapSel=v);grp('data-q',v=>qSel=v);grp('data-n',v=>naSel=v);
  const tb=$('mTut');if(tb)tb.onclick=()=>{tutSel=!tutSel;tb.classList.toggle('on',tutSel);tb.textContent='Tutoriel guidé : '+(tutSel?'oui':'non')};
  const rp=$('mRe');if(rp)rp.onclick=()=>{const o=S;newGame(o.diff,o.seed,{civ:o.civ[0],map:o.map||0,tut:false,q:o.q,x:o.x,fair:o.x||o.dfi||o.day?1:0,na:(o.civ||[0,1]).length-1});S.dfi=o.dfi;S.day=o.day;closeMenu();save()};
- bindHome();const n=$('mNew');if(n)n.onclick=()=>{newGame(diffSel,0,{civ:civSel,map:mapSel,tut:tutSel,q:qSel,na:naSel});closeMenu();toast(NAI()>1?`Vous dirigez ${CIV[civSel].n}. Vos rivaux : ${rivals()}.`:`Vous dirigez ${CIV[civSel].n}. Votre rival : ${CIV[S.civ[1]].n}.`);chToast();save()};
+ bindHome();const n=$('mNew');if(n)n.onclick=()=>{newGame(diffSel,0,{civ:civSel,map:mapSel,tut:tutSel,q:qSel,na:naSel});closeMenu();toast(NAI()>1?`Tu diriges ${CIV[civSel].n}. Tes rivaux : ${rivals()}.`:`Tu diriges ${CIV[civSel].n}. Ton rival : ${CIV[S.civ[1]].n}.`);chToast();save()};
  const fb=$('mFps');if(fb)fb.onclick=()=>{showFps=!showFps;fb.classList.toggle('on',showFps);fb.textContent='Images/s : '+(showFps?'affichées':'masquées');try{localStorage.setItem('tdc_fps',showFps?'1':'0')}catch(e){}};
  const sb=$('mSnd');if(sb)sb.onclick=()=>{snd=!snd;sb.classList.toggle('on',snd);sb.textContent='Son : '+(snd?'activé':'coupé');try{localStorage.setItem('tdc_snd',snd?'1':'0')}catch(e){}};
  const mc=$('mCode');if(mc)mc.onclick=()=>{mc.select();try{document.execCommand('copy');toast('Code copié')}catch(e){}};
- const mi=$('mImp');if(mi)mi.onclick=()=>{const c=prompt('Collez votre code de sauvegarde :');if(c==null)return;if(importCode(c)){toast('Sauvegarde restaurée');S&&!S.over?openMenu():endScreenRefresh()}else toast('Code invalide',1)};
+ const mi=$('mImp');if(mi)mi.onclick=()=>{const c=prompt('Colle ton code de sauvegarde :');if(c==null)return;if(importCode(c)){toast('Sauvegarde restaurée');S&&!S.over?openMenu():endScreenRefresh()}else toast('Code invalide',1)};
  const c=$('mCont');if(c)c.onclick=()=>{if(!S||S.over){const d=hasSave();if(d)load(d)}closeMenu()}}
 
 /* ============ Défis, Défi du jour, points de couronne ============ */
@@ -1310,7 +1332,7 @@ function dailyBest(){try{const d=JSON.parse(localStorage.getItem('tdc_daily')||'
 function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))))}
 let DFI=null;
-function cleanCfg(c){const n=v=>Number.isFinite(+v)?+v:0;return{s:Math.abs(n(c.s))%1e9|0||1,d:clamp(n(c.d)|0,0,2),m:clamp(n(c.m)|0,0,MAPS.length-1),n:clamp(n(c.n)|0,1,3),c:clamp(n(c.c)|0,0,CIV.length-1),q:c.q?1:0,x:c.x?1:0,day:n(c.day)|0,nm:String(c.nm||'Un seigneur').slice(0,18),rb:c.rb?cleanRB(c.rb):null,aib:clamp(+c.aib||0,0,4000),ch:Array.isArray(c.ch)?c.ch.filter(k=>CH[k]).slice(0,2):null,p:Math.max(0,n(c.p)|0),w:c.w?1:0,t:Math.max(0,n(c.t)|0)}}
+function cleanCfg(c){const n=v=>Number.isFinite(+v)?+v:0;return{s:Math.abs(n(c.s))%1e9|0||1,d:clamp(n(c.d)|0,0,2),m:clamp(n(c.m)|0,0,MAPS.length-1),n:clamp(n(c.n)|0,1,3),c:clamp(n(c.c)|0,0,CIV.length-1),q:c.q?1:0,x:c.x?1:0,day:n(c.day)|0,nm:String(c.nm||'Un seigneur').slice(0,18),v:+c.v||0,rb:c.rb?cleanRB(c.rb):null,aib:clamp(+c.aib||0,0,4000),ch:Array.isArray(c.ch)?c.ch.filter(k=>CH[k]).slice(0,2):null,p:Math.max(0,n(c.p)|0),w:c.w?1:0,t:Math.max(0,n(c.t)|0)}}
 function readHash(){try{const m=location.hash.match(/defi=([\w-]+)/);if(m){DFI=cleanCfg(b64d(m[1]));history.replaceState(null,'',location.href.split('#')[0])}}catch(e){DFI=null}}
 function baseURL(){try{if(/^https?:$/.test(location.protocol)&&/github\.io|githack|localhost/.test(location.host))return location.href.split('#')[0]}catch(e){}return HOMEURL}
 function myName(){const p=prof();if(!p.nm){let n=null;try{n=prompt('Ton nom de seigneur (vu par tes amis) :','')}catch(e){}p.nm=(n||'').trim().slice(0,18)||'Un seigneur';saveProf(p)}return p.nm}
@@ -1319,16 +1341,16 @@ function startCfg(c,extra){newGame(c.d,c.s,{civ:c.c,map:c.m,na:c.n,q:c.q,x:c.x,t
  toast(S.dfi?`Défi de ${S.dfi.nm} : bats ses ${fmtN(S.dfi.p)} points !`:S.day?'Défi du jour : même carte pour tout le monde aujourd\'hui.':`Siège express : 8 minutes, ta base est prête. Le meilleur score l'emporte !`,0,6000);chToast();save()}
 function shareDo(text,url){const full=text+'\n'+url;try{if(navigator.share){navigator.share({title:'Prends ma Couronne',text,url}).catch(()=>{});return}}catch(e){}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(()=>toast('Lien copié : colle-le dans ta conversation'),()=>prompt('Copie ce lien :',url));return}}catch(e){}try{prompt('Copie ce lien :',url)}catch(e){}}
-function shareGame(){const nm=myName(),o={rb:S.rb,aib:S.aib||0,ch:S.realm?S.ch:0,s:S.seed,d:S.diff,m:S.map||0,n:S.civ.length-1,c:S.civ[0],q:S.q,x:S.x||0,day:S.day||0,nm,p:S.pts||0,w:S.won?1:0,t:Math.round(S.time)};
+function shareGame(){const nm=myName(),o={v:16,rb:S.rb,aib:S.aib||0,ch:S.realm?S.ch:0,s:S.seed,d:S.diff,m:S.map||0,n:S.civ.length-1,c:S.civ[0],q:S.q,x:S.x||0,day:S.day||0,nm,p:S.pts||0,w:S.won?1:0,t:Math.round(S.time)};
  const url=baseURL()+'#defi='+b64e(o);
  const text=S.realm?`🏰 J'ai ${S.won?'conquis':'attaqué'} la province ${/^[aeiouyéèêh]/i.test(S.realm.nm)?'d\''+S.realm.nm:'de '+S.realm.nm} : ${fmtN(o.p)} points de couronne. Prends ma province si tu peux 👑`:S.day?`☀ Défi du jour : ${fmtN(o.p)} points de couronne ! Même carte pour tout le monde aujourd'hui. Prends ma couronne si tu peux 👑`:`${S.won?'Victoire':'Défaite'} en ${mmss(S.time)} : ${fmtN(o.p)} points de couronne. Même carte, mêmes ennemis : prends ma couronne si tu peux 👑`;
  shareDo(text,url)}
-function dfiHTML(){const c=DFI;return`<div class="dfi">⚔ <b>${esc(c.nm)}</b> te défie !<div class="vs">${fmtN(c.p)} points</div><div style="font-size:14px">${c.w?'Victoire':'Défaite'} en ${mmss(c.t)} · ${esc(CIV[c.c].n)} contre ${c.n} royaume${c.n>1?'s':''} · ${esc(MAPS[c.m].n)}${c.x?' · Siège express':''}${c.day?' · Défi du jour':''}</div><button class="big ch" id="mDfi">Relever le défi</button></div>`}
+function dfiHTML(){const c=DFI;return`<div class="dfi">⚔ <b>${esc(c.nm)}</b> te défie !<div class="vs">${fmtN(c.p)} points</div><div style="font-size:14px">${c.w?'Victoire':'Défaite'} en ${mmss(c.t)} · ${esc(CIV[c.c].n)} contre ${c.n} royaume${c.n>1?'s':''} · ${esc(MAPS[c.m].n)}${c.x?' · Siège express':''}${c.day?' · Défi du jour':''}</div>${c.v<16?'<div style="font-size:13px;opacity:.8">Lien d\'une version précédente : les ennemis ont changé, la partie peut différer un peu.</div>':''}<button class="big ch" id="mDfi">Relever le défi</button></div>`}
 function tutNeeded(){try{return localStorage.getItem('tdc_tutdone')!=='1'&&!prof().games.length}catch(e){return false}}
 function homeHTML(nw){const dc=dailyCfg(),db=dailyBest(),tn=tutNeeded();
- return(DFI?dfiHTML():'')+`<button class="big play" id="mPlay">⚔ Jouer</button><p class="hint">${tn?'Première partie : tutoriel guidé contre un royaume':'Siège express · 8 min · ta base est déjà bâtie'}</p>
+ return(DFI?dfiHTML():'')+`<button class="big play" id="mPlay">⚔ Jouer</button><p class="hint">${tn?'Première partie : tutoriel guidé contre un royaume':'Siège express · 8 min · ta base est déjà bâtie, au 2e âge'}</p>
  <button class="big daily" id="mDaily">☀ Défi du jour</button><p class="hint">${db?`Ton record aujourd'hui : <b>${fmtN(db)} points</b> · `:''}Même carte pour tous : ${esc(CIV[dc.c].n)}, ${esc(MAPS[dc.m].n)}</p>${(()=>{const R_=getRealm(),n=R_?realmN(R_):0;return`<button class="big realm" id="mRealm">👑 Mon Royaume</button><p class="hint">${R_?`${realmRank(n)} · ${n} province${n>1?'s':''} conquise${n>1?'s':''}`:'Conquiers des provinces une à une, sans fin, et fais grandir ta capitale'}</p>`})()}${nw||''}
- ${profHTML()}<details class="cust"><summary>Partie personnalisée</summary>${setupHTML()}<button class="big" id="mNew">Lancer la partie</button></details>${SNDB()}${HELP}${achHTML()}`}
+ <details class="more"><summary>☰ Plus : partie personnalisée, profil, options, aide</summary>${profHTML()}<details class="cust"><summary>Partie personnalisée</summary>${setupHTML()}<button class="big" id="mNew">Lancer la partie</button></details>${SNDB()}${HELP}${achHTML()}</details>`}
 function bindHome(){const pl=$('mPlay');if(pl)pl.onclick=()=>{if(tutNeeded()){newGame(0,0,{civ:civSel,map:0,tut:true,na:1});closeMenu();save();return}startCfg({d:diffSel,s:(Math.random()*1e9|0)+1,m:(Math.random()*MAPS.length)|0,n:naSel,c:civSel,q:1,x:1})};
  const dy=$('mDaily');if(dy)dy.onclick=()=>{const c=dailyCfg();startCfg(c,{day:c.day})};
  const df=$('mDfi');if(df)df.onclick=()=>{const c=DFI;DFI=null;startCfg(c,{dfi:{nm:c.nm,p:c.p,w:c.w,t:c.t},day:c.day&&c.day===DAY()?c.day:0})};
@@ -1418,27 +1440,27 @@ function drawRealm(){const c=$('rmap');if(!c)return;const R_=getRealm();if(!R_)r
   x.fillRect(px-s_*.5,py+s_*.05,s_,s_*.3);x.strokeRect(px-s_*.5,py+s_*.05,s_,s_*.3);x.font=`${Math.round(sz*.55)}px serif`;x.textAlign='center';x.fillText('👑',px,py-s_*.75)}
  c.onclick=ev=>{const b=c.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top;let best=null,bd=sz;for(let k=0;k<=MR;k++)for(const [q,r] of hring(k)){const [px,py]=pos(q,r),d=Math.hypot(px-mx,py-my);if(d<bd){bd=d;best=[q,r]}}if(best){realmSel=best;beep('tap');drawRealm();realmInfo()}}}
 function openRealm(){$('mSub').textContent='Ton royaume grandit province par province.';$('mBody').innerHTML=realmHTML();$('rBack').onclick=()=>openMenu();requestAnimationFrame(()=>{drawRealm();realmInfo();const h=$('mBody').querySelector('h2');if(h&&h.scrollIntoView)h.scrollIntoView({block:'start'})})}
-function chToast(){if(S.ch&&S.ch.length)setTimeout(()=>toast('📜 Charte du royaume : '+S.ch.map(k=>CH[k].n+' ('+CH[k].d+')').join(' · '),0,9000),400);if(S.q&&!S.x)setTimeout(()=>toast('Partie rapide : le meilleur score à 10 minutes l\'emporte (en haut : votre score – celui de l\'ennemi)',0,6000),900)}
+function chToast(){if(S.ch&&S.ch.length)setTimeout(()=>toast('📜 Charte du royaume : '+S.ch.map(k=>CH[k].n+' ('+CH[k].d+')').join(' · '),0,9000),400);if(S.q&&!S.x)setTimeout(()=>toast('Partie rapide : le meilleur score à 10 minutes l\'emporte (en haut : ton score – celui de l\'ennemi)',0,6000),900)}
 function openMenu(){paused=true;save();$('menu').classList.remove('hide');$('mSub').textContent='Bâtis. Conquiers. Défie tes amis.';
  const cont=S&&!S.over&&S.time>0;$('mBody').innerHTML=(cont?`<button class="big alt" id="mCont">Reprendre la partie</button><p style="font-size:14px;margin:8px 0 0">${CIV[civ(0)].n} contre ${rivals()} · ${MAPS[S.map||0].n}${S.q?' · partie rapide':''}${(S.ch||[]).length?`<br>📜 ${S.ch.map(k=>CH[k].n).join(' · ')}`:''}</p>`:'')+homeHTML(NEWS());bindMenu()}
 function endScreenRefresh(){const b=$('mAch');if(b)b.outerHTML=achHTML()}
-function closeMenu(){try{localStorage.setItem('tdc_news','15')}catch(e){}$('menu').classList.add('hide');paused=false;layout();panel(true)}
+function closeMenu(){try{localStorage.setItem('tdc_news','16')}catch(e){}$('menu').classList.add('hide');paused=false;layout();panel(true)}
 function chartSVG(){const h=S.hist||[];if(h.length<3)return'';const W_=300,H_=120,tm=h[h.length-1][0]||1;let mx=4;for(const r of h)mx=Math.max(mx,r[1],r[3]);
  const pl=(k,c,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="${dash?1.6:2.4}" ${dash?'stroke-dasharray="4 3"':''} points="${h.map(r=>(r[0]/tm*W_).toFixed(1)+','+(H_-r[k]/mx*(H_-8)).toFixed(1)).join(' ')}"/>`;
  let ki=-1,kd=0;for(let i=2;i<h.length;i++){const d=h[i-2][1]-h[i][1];if(d>kd){kd=d;ki=i}}
  const mk=ki>=0&&kd>=3?`<line x1="${(h[ki][0]/tm*W_).toFixed(1)}" x2="${(h[ki][0]/tm*W_).toFixed(1)}" y1="0" y2="${H_}" stroke="#8c2f22" stroke-width="1.2" stroke-dasharray="2 2"/>`:'';
  const mm=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
- let cross='';for(let i=1;i<h.length;i++)if(h[i-1][1]<h[i-1][3]&&h[i][1]>=h[i][3])cross=`Votre population a dépassé celle de l'ennemi à ${mm(h[i][0])}.`;
- const key=ki>=0&&kd>=3?`Moment clé à ${mm(h[ki][0])} : vous perdez ${h[ki-2][1]-h[ki][1]} habitants en 30 s.`:cross;
- return`<h2>Bilan de la partie</h2><svg class="chart" viewBox="0 0 ${W_} ${H_}">${mk}${pl(3,'#c0392b')}${pl(1,'#2a6fd1')}${pl(4,'#c0392b',1)}${pl(2,'#2a6fd1',1)}</svg><div class="leg"><span><i style="background:#2a6fd1"></i>Votre population</span><span><i style="background:#c0392b"></i>${S.civ.length>2?'Ennemis':'Ennemi'}</span><span>pointillés : armées</span></div>${key?`<p style="font-size:14px;margin:4px 0">${key}</p>`:''}`}
+ let cross='';for(let i=1;i<h.length;i++)if(h[i-1][1]<h[i-1][3]&&h[i][1]>=h[i][3])cross=`Ta population a dépassé celle de l'ennemi à ${mm(h[i][0])}.`;
+ const key=ki>=0&&kd>=3?`Moment clé à ${mm(h[ki][0])} : tu perds ${h[ki-2][1]-h[ki][1]} habitants en 30 s.`:cross;
+ return`<h2>Bilan de la partie</h2><svg class="chart" viewBox="0 0 ${W_} ${H_}">${mk}${pl(3,'#c0392b')}${pl(1,'#2a6fd1')}${pl(4,'#c0392b',1)}${pl(2,'#2a6fd1',1)}</svg><div class="leg"><span><i style="background:#2a6fd1"></i>Ta population</span><span><i style="background:#c0392b"></i>${S.civ.length>2?'Ennemis':'Ennemi'}</span><span>pointillés : armées</span></div>${key?`<p style="font-size:14px;margin:4px 0">${key}</p>`:''}`}
 function endScreen(win){$('evt').classList.add('hide');S.evOpen=null;paused=true;$('menu').classList.remove('hide');try{localStorage.removeItem(SAVE)}catch(e){}S.won=win;S.pts=crownPts(win);const RW=S.realm?realmWin():null;let rec=0;if(S.day){const b=dailyBest();if(S.pts>b){rec=1;try{localStorage.setItem('tdc_daily',JSON.stringify({d:DAY(),b:S.pts}))}catch(e){}}}const fresh=record(win),adv=win?[]:advice();
- const m=Math.floor(S.time/60);$('mSub').textContent=win?(S.st.wonder?'Votre Merveille a tenu cinq minutes : le monde entier s\'incline devant votre couronne.':'Le centre-ville ennemi est tombé. Votre couronne s\'étend sur ces terres.'):'Votre village a été rasé. Les terres appartiennent désormais à l\'ennemi.';
- if(S.st.qs)$('mSub').textContent=`Le temps est écoulé. Score : ${S.st.qs[0]} pour vous, ${S.st.qs[1]} pour l'ennemi.`;
- $('mBody').innerHTML=`<h2>${win?'Victoire !':'Défaite'}</h2><div class="pts">${fmtN(S.pts)}</div><p class="hint" style="margin-top:-4px">points de couronne${S.day?(rec?' · nouveau record du jour !':` · record du jour : ${fmtN(dailyBest())}`):''}</p>${S.dfi?`<div class="dfi"><div class="vs">Toi ${fmtN(S.pts)} · ${esc(S.dfi.nm)} ${fmtN(S.dfi.p)}</div>${S.pts>S.dfi.p?'👑 Tu lui as pris sa couronne ! Renvoie-lui le défi.':'Il garde sa couronne… pour l\'instant. Rejoue la même carte !'}</div>`:''}${RW?(RW.lost?`<div class="dfi">🏰 ${esc(S.realm.nm)} résiste… Ton royaume ne perd rien : retente la conquête !</div>`:`<div class="dfi">🏰 <b>${esc(RW.nm)}</b> rejoint ton royaume !<br>🎁 ${RW.b.n}, pour toutes tes prochaines batailles.</div>`)+'<button class="big realm" id="mRealm2">👑 Retour au royaume</button>':''}<button class="big ch" id="mShare">📤 Défier un ami</button><button class="big daily" id="mCard">🖼 Image ${win?'de victoire':'de la partie'}</button>${S.newKing?`<p style="font-size:16px;margin:2px 0 6px">👑 <b>${S.newKing}</b> rejoint votre dynastie.</p>`:''}<div class="stats"><div><b>${m} min</b>Durée</div><div><b>${S.st.gath}</b>Ressources récoltées</div><div><b>${S.st.vil+S.st.mil}</b>Unités formées</div><div><b>${S.st.kill}</b>Ennemis abattus</div></div><p style="font-size:14px">${CIV[S.civ[0]].n} contre ${rivals()}, IA au style ${STY[S.ai.sty||0].n}. Carte ${MAPS[S.map||0].n}, n° ${S.seed}.${(S.ch||[]).length?` Charte : ${S.ch.map(k=>CH[k].n).join(', ')}.`:''}</p>${chartSVG()}${fresh.length?`<h2>Succès débloqué${fresh.length>1?'s':''}</h2><ul style="text-align:left;margin:4px 0">${fresh.map(a=>`<li>★ <b>${a.n}</b> : ${a.d}</li>`).join('')}</ul>`:''}${adv.length?`<h2>Conseils du chambellan</h2><ul style="text-align:left;margin:4px 0;font-size:15px">${adv.map(a=>`<li>${a}</li>`).join('')}</ul>`:''}<button class="big alt" id="mRe">Rejouer cette carte</button><h2>Nouvelle partie</h2>`+homeHTML();bindMenu();if(fresh.length)beep('age')}
+ const m=Math.floor(S.time/60);$('mSub').textContent=win?(S.st.wonder?'Ta merveille a tenu cinq minutes : le monde entier s\'incline devant ta couronne.':'Le centre-ville ennemi est tombé. Ta couronne s\'étend sur ces terres.'):'Ton village a été rasé. Les terres appartiennent désormais à l\'ennemi.';
+ if(S.st.qs)$('mSub').textContent=`Le temps est écoulé. Score : ${S.st.qs[0]} pour toi, ${S.st.qs[1]} pour l'ennemi.`;
+ $('mBody').innerHTML=`<h2>${win?'Victoire !':'Défaite'}</h2><div class="pts">${fmtN(S.pts)}</div><p class="hint" style="margin-top:-4px">points de couronne${S.day?(rec?' · nouveau record du jour !':` · record du jour : ${fmtN(dailyBest())}`):''}</p>${S.dfi?`<div class="dfi"><div class="vs">Toi ${fmtN(S.pts)} · ${esc(S.dfi.nm)} ${fmtN(S.dfi.p)}</div>${S.pts>S.dfi.p?'👑 Tu lui as pris sa couronne ! Renvoie-lui le défi.':'Il garde sa couronne… pour l\'instant. Rejoue la même carte !'}</div>`:''}${RW?(RW.lost?`<div class="dfi">🏰 ${esc(S.realm.nm)} résiste… Ton royaume ne perd rien : retente la conquête !</div>`:`<div class="dfi">🏰 <b>${esc(RW.nm)}</b> rejoint ton royaume !<br>🎁 ${RW.b.n}, pour toutes tes prochaines batailles.</div>`)+'<button class="big realm" id="mRealm2">👑 Retour au royaume</button>':''}<button class="big ch" id="mShare">📤 Défier un ami</button><button class="big daily" id="mCard">🖼 Image ${win?'de victoire':'de la partie'}</button>${S.newKing?`<p style="font-size:16px;margin:2px 0 6px">👑 <b>${S.newKing}</b> rejoint ta dynastie.</p>`:''}<div class="stats"><div><b>${m} min</b>Durée</div><div><b>${S.st.gath}</b>Ressources récoltées</div><div><b>${S.st.vil+S.st.mil}</b>Unités formées</div><div><b>${S.st.kill}</b>Ennemis abattus</div></div><p style="font-size:14px">${CIV[S.civ[0]].n} contre ${rivals()}, IA au style ${STY[S.ai.sty||0].n}. Carte ${MAPS[S.map||0].n}, n° ${S.seed}.${(S.ch||[]).length?` Charte : ${S.ch.map(k=>CH[k].n).join(', ')}.`:''}</p>${chartSVG()}${fresh.length?`<h2>Succès débloqué${fresh.length>1?'s':''}</h2><ul style="text-align:left;margin:4px 0">${fresh.map(a=>`<li>★ <b>${a.n}</b> : ${a.d}</li>`).join('')}</ul>`:''}${adv.length?`<h2>Conseils du chambellan</h2><ul style="text-align:left;margin:4px 0;font-size:15px">${adv.map(a=>`<li>${a}</li>`).join('')}</ul>`:''}<button class="big alt" id="mRe">Rejouer cette carte</button><h2>Nouvelle partie</h2>`+homeHTML();bindMenu();if(fresh.length)beep('age')}
 
 /* ============ Démarrage ============ */
 let last=performance.now(),acc=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;shake=Math.max(0,shake-dt);
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(fx.length>160)fx.splice(0,fx.length-160);shake=Math.max(0,shake-dt);
  if(S&&!paused){ftEma=ftEma*.95+dt*1000*.05;if(!lowQ&&ftEma>30){if((slowT+=dt)>3){lowQ=1;resize()}}else slowT=0}
  if(fx.length>260){const keep=fx.filter(f=>f.t==='ag'||f.t==='rb'||f.t==='pg');fx=keep.concat(fx.filter(f=>!keep.includes(f)).slice(-200))}
  if(S&&!paused&&!S.over){acc+=dt*speed;let n=0;while(acc>=.05&&n++<8){tick(.05);acc-=.05}if(n>=8)acc=0}
