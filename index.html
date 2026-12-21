@@ -146,7 +146,7 @@ details li{margin:3px 0}
   <h1>Terres de Couronne</h1>
   <p id="mSub">Bâtissez un village, traversez trois âges et faites tomber le centre-ville rival.</p>
   <div id="mBody"></div>
-  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 13 · Murailles, boucles de production et confort</div>
+  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 13.1 · Murailles, boucles de production et confort (correctifs)</div>
  </div>
 </div>
 
@@ -285,7 +285,10 @@ function findPath(sx,sy,r,near){
  const out=[];let c=best;while(c!==i0&&c>=0){out.push([c%W+.5,((c/W)|0)+.5]);c=PF[c]}
  out.reverse();out.found=found;return out;
 }
-function go(u,r,near,pt){PO=u.o;u.path=findPath(u.x,u.y,r,near);PO=-9;u.rp=S.time;
+function pocket(u){const sx=clamp(Math.floor(u.x),0,W-1),sy=clamp(Math.floor(u.y),0,H-1),s0=idx(sx,sy),v=new Set([s0]),q=[s0];
+ for(let h=0;h<q.length;h++){const i=q[h],x=i%W,y=(i/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(!inb(nx,ny))continue;const j=idx(nx,ny);if(v.has(j)||PB(j))continue;if(dx&&dy&&(PB(idx(x+dx,y))||PB(idx(x,y+dy))))continue;v.add(j);q.push(j);if(q.length>40)return null}}
+ let best=null,bd=99;for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const nx=sx+dx,ny=sy+dy;if(!inb(nx,ny))continue;const j=idx(nx,ny);if(PB(j)||v.has(j))continue;const d=Math.hypot(dx,dy);if(d<bd){bd=d;best=[nx+.5,ny+.5]}}return best}
+function go(u,r,near,pt){PO=u.o;u.path=findPath(u.x,u.y,r,near);if(!u.path.found&&u.k==='u'){const f=pocket(u);if(f){u.x=f[0];u.y=f[1];u.path=findPath(u.x,u.y,r,near)}}PO=-9;u.wb=u.path.found?0:1;u.rp=S.time;
  if(!u.path.length&&u.path.found){const cx=Math.floor(u.x)+.5,cy=Math.floor(u.y)+.5;if(Math.hypot(cx-u.x,cy-u.y)>.05)u.path=[[cx,cy]]}
  if(pt&&u.path.length){const l=u.path[u.path.length-1];if(Math.floor(pt.x)===Math.floor(l[0])&&Math.floor(pt.y)===Math.floor(l[1]))l[0]=pt.x,l[1]=pt.y}
  else if(pt&&!u.path.length&&Math.floor(pt.x)===Math.floor(u.x)&&Math.floor(pt.y)===Math.floor(u.y))u.path=[[pt.x,pt.y]];
@@ -363,6 +366,13 @@ function newGame(diff,seed,opt){
    for(const [dx,dy] of [[0,0],[1,0],[0,1],[1,1]]){const xx=x+dx,yy=y+dy;if(!inb(xx,yy))continue;const i=idx(xx,yy);S.ter[i]=0;const r=ents.get(rg[i]);if(r){r.dead=1;ents.delete(r.id)}}}S.ents=S.ents.filter(e=>!e.dead);grids()};
   for(const c of CP)for(const p of P)carve(p,c);for(const c of CAMPS)for(const p of P)carve(p,c);for(const r of RELICS)carve(P[0],r);
   for(const c of CP)mkB('cpt',-1,Math.floor(c[0]-1.5),Math.floor(c[1]-1.5),1);for(const c of CAMPS){const b=mkB('camp',-1,Math.floor(c[0]-1),Math.floor(c[1]-1),1);b.hp=maxHp(b)}}
+{const reach=()=>{const v=new Uint8Array(N),q=[idx(Math.floor(P[0][0]),Math.floor(P[0][1]))];v[q[0]]=1;for(let h=0;h<q.length;h++){const i=q[h],x=i%W,y=(i/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(!inb(xx,yy))continue;const j=idx(xx,yy);if(!v[j]&&!blk[j]){v[j]=1;q.push(j)}}}return v};
+  const v=reach();let ch=0;
+  for(const e of S.ents){if(e.k!=='r'||e.dead||e.t==='tree')continue;let ok=0;for(let dy=-1;dy<=1&&!ok;dy++)for(let dx=-1;dx<=1;dx++){const xx=e.tx+dx,yy=e.ty+dy;if(inb(xx,yy)&&v[idx(xx,yy)]){ok=1;break}}if(ok)continue;
+   const pr=new Int32Array(N).fill(-1),s0=idx(e.tx,e.ty),q=[s0];pr[s0]=s0;let end=-1;
+   for(let h=0;h<q.length&&end<0;h++){const i=q[h],x=i%W,y=(i/W)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(!inb(xx,yy))continue;const j=idx(xx,yy);if(pr[j]>=0)continue;if(v[j]){pr[j]=i;end=j;break}const r=ents.get(rg[j]);if(blk[j]&&!(r&&r.t==='tree')&&!(S.ter[j]===1&&!r))continue;pr[j]=i;q.push(j)}}
+   if(end<0)continue;for(let j=pr[end];j!==s0;j=pr[j]){const r=ents.get(rg[j]);if(r&&r.t==='tree'){r.dead=1;ents.delete(r.id)}S.ter[j]=0;blk[j]=0;rg[j]=0;v[j]=1}ch=1}
+  if(ch){S.ents=S.ents.filter(e=>!e.dead);grids()}}
  P.forEach((p,o)=>{const tc=mkB('tc',o,Math.floor(p[0]-1.5),Math.floor(p[1]-1.5),1);const n=3+(o?D.vil:0),sx=p[0]<32?1:-1,sy=p[1]<32?1:-1;
   freeNear(p[0]+sx*2.5,p[1]+sy*2.5,n).forEach(([x,y])=>mkU('vil',o,x+.5,y+.5));const sc=freeNear(p[0]-sx*2.5,p[1]-sy*2.5,1)[0];if(sc)mkU('ecl',o,sc[0]+.5,sc[1]+.5)});
  for(let k=1;k<NP;k++)AIS(k).home={x:P[k][0],y:P[k][1]};
@@ -380,19 +390,19 @@ function computeVis(){vis.fill(0);for(const e of S.ents){if(e.o!==0||e.dead)cont
 function seen(e){if(e.o===0)return true;if(e.k==='u')return !!vis[idx(Math.floor(e.x),Math.floor(e.y))];return !!S.exp[idx(e.tx,e.ty)]}
 
 /* ============ Ordres ============ */
-function clr(u){u.tg=0;u.path=[];u.auto=0;u.am=null;u.home=null;u.fail=0}
-function orderMove(us,x,y,am){const tiles=freeNear(x,y,us.length);us.forEach((u,i)=>{const t=tiles[i]||[x|0,y|0];clr(u);u.st='move';if(am)u.am={x:t[0]+.5,y:t[1]+.5};
+function clr(u){u.tg=0;u.path=[];u.auto=0;u.am=null;u.home=null;u.fail=0;u.dst=null}
+function orderMove(us,x,y,am){const tiles=freeNear(x,y,us.length);us.forEach((u,i)=>{const t=tiles[i]||[x|0,y|0];clr(u);u.st='move';u.dst={x:t[0]+.5,y:t[1]+.5};if(am)u.am={x:t[0]+.5,y:t[1]+.5};
  go(u,[t[0],t[1],1,1],0,us.length===1&&!blk[idx(x|0,y|0)]?{x,y}:null)})}
 function attack(u,t,auto){u.st='atk';u.tg=t.id;u.path=[];u.rp=-9;u.auto=auto?1:0;if(auto&&!u.am)u.home=u.home||{x:u.x,y:u.y};else if(!auto)u.home=null}
 function orderAttack(us,t){us.forEach(u=>{if(u.t==='cha')return;if(u.t==='vil'&&t.k==='b'&&t.o!==0){clr(u);attack(u,t,false)}else{clr(u);attack(u,t,false)}})}
 function orderGather(u,t){if(u.t!=='vil')return;clr(u);u.st='gat';u.tg=t.id;u.gt=t.k==='b'?'farm':RT[t.t];u.lx=t.x;u.ly=t.y;if(t.k==='b')t.wk=u.id}
 function orderBuild(u,b){if(u.st==='gat'||u.st==='ret')u.pw={st:'gat',gt:u.gt,tg:u.tg,lx:u.lx,ly:u.ly};clr(u);u.st='bld';u.tg=b.id;u.rep=b.bp>=1?1:0}
 function farmBusy(f,me){const w=ents.get(f.wk);return w&&!w.dead&&w.st!=='idle'&&w.tg===f.id&&w!==me&&(w.st==='gat'||w.st==='ret')}
-function nearRes(p,ct,maxd,ex){let best=null,bd=maxd||999;for(const e of S.ents){if(e.k!=='r'||e.dead||!RT[e.t]||(ct&&RT[e.t]!==ct)||e.id===ex)continue;if(p.o===0&&!S.exp[idx(e.tx,e.ty)])continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;best=e}}return best}
+function nearRes(p,ct,maxd,ex){let best=null,bd=maxd||999;for(const e of S.ents){if(e.k!=='r'||e.dead||!RT[e.t]||(ct&&RT[e.t]!==ct)||e.id===ex)continue;if(e['ur'+p.o]&&S.time-e['ur'+p.o]<90)continue;if(p.o===0&&!S.exp[idx(e.tx,e.ty)])continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;best=e}}return best}
 function nearDrop(u){let best=null,bd=1e9;for(const e of live)if(e.o===u.o&&e.k==='b'&&e.bp>=1&&B[e.t].drop){const d=rdist(u.x,u.y,rect(e));if(d<bd){bd=d;best=e}}return best}
 function freeFarmNear(f,me){let best=null,bd=10;for(const e of live)if(e.o===f.o&&e.t==='farm'&&e.k==='b'&&e.bp>=1&&!farmBusy(e,me)&&!live.some(w=>w!==me&&w.t==='vil'&&w.tg===e.id&&(w.st==='gat'||w.st==='ret'))){const d=dist(e,f);if(d<bd){bd=d;best=e}}return best}
 function freeFarm(o,p){let best=null,bd=1e9;for(const e of live)if(e.o===o&&e.t==='farm'&&e.k==='b'&&e.bp>=1&&!farmBusy(e)){const d=dist(e,p);if(d<bd){bd=d;best=e}}return best}
-function nearEnemy(u,r){let best=null,bs=1e9;for(const e of live){if(e.o===u.o||e.o<0||e.dead)continue;if(u.o===0&&!seen(e))continue;if(e.t==='camp'&&u.k==='u'&&!u.am&&u.st!=='atk')continue;const d=rdist(u.x,u.y,rect(e));if(d>r)continue;
+function nearEnemy(u,r){let best=null,bs=1e9;for(const e of live){if(e.o===u.o||e.o<0||e.dead)continue;if((e.t==='mur'||e.t==='porte')&&!u.wb)continue;if(u.o===0&&!seen(e))continue;if(e.t==='camp'&&u.k==='u'&&!u.am&&u.st!=='atk')continue;const d=rdist(u.x,u.y,rect(e));if(d>r)continue;
  const s=d+(e.k==='b'?4:0)+(e.t==='vil'?1:0);if(s<bs){bs=s;best=e}}return best}
 
 /* ============ Combat ============ */
@@ -420,7 +430,7 @@ function kill(e,by){if(e.dead)return;e.dead=1;ents.delete(e.id);if(e.k!=='u')occ
  sel=sel.filter(i=>i!==e.id)}
 
 /* ============ Mise à jour unités ============ */
-function resume(u){const old=u.tg;u.tg=0;u.path=[];u.fail=0;if(!civil(u)&&u.auto){const e=nearEnemy(u,ust(u).los+1);if(e&&e.id!==old&&(!u.home||dist(e,u.home)<15)){const h=u.home;attack(u,e,true);if(h)u.home=h;return}}if(u.am){u.st='move';go(u,[Math.floor(u.am.x),Math.floor(u.am.y),1,1],0)}else if(u.home&&dist(u,u.home)>1.5){u.st='move';go(u,[Math.floor(u.home.x),Math.floor(u.home.y),1,1],0);u.home=null}else u.st='idle'}
+function resume(u){const old=u.tg;u.tg=0;u.wb=0;u.path=[];u.fail=0;if(!civil(u)&&u.auto){const e=nearEnemy(u,ust(u).los+1);if(e&&e.id!==old&&(!u.home||dist(e,u.home)<15)){const h=u.home;attack(u,e,true);if(h)u.home=h;return}}if(u.am||(u.dst&&old)){const g=u.am||u.dst;u.st='move';go(u,[Math.floor(g.x),Math.floor(g.y),1,1],0)}else if(u.home&&dist(u,u.home)>1.5){u.st='move';go(u,[Math.floor(u.home.x),Math.floor(u.home.y),1,1],0);u.home=null}else u.st='idle'}
 const GARC={tc:10,tour:5};
 function threatNear(u,r){for(const e of live){if(e.k!=='u'||e.o===u.o||e.o<0||e.dead||e.in||civil(e))continue;if(Math.abs(e.x-u.x)<r&&Math.abs(e.y-u.y)<r&&dist(e,u)<r)return e}return null}
 function refuge(u){let best=null,bd=1e9;for(const b of live)if(b.k==='b'&&b.o===u.o&&GARC[b.t]&&b.bp>=1&&!b.dead&&(b.gar||[]).length<GARC[b.t]){const d=dist(b,u);if(d<bd&&d<32){bd=d;best=b}}return best}
@@ -445,17 +455,17 @@ function explore(u,st,dt){if(u.o!==0){u.st='idle';return}
  if(!u.path.length){const foes=live.filter(b=>b.k==='b'&&((b.o>=1&&(b.t==='tc'||b.t==='tour'))||(b.t==='camp'&&b.o!==0))&&S.exp[idx(b.tx,b.ty)]);let best=null,bd=1e9;for(let y=1;y<H;y+=3)for(let x=1;x<W;x+=3){if(S.exp[idx(x,y)]||foes.some(b=>Math.hypot(b.x-x,b.y-y)<11))continue;const d=Math.hypot(x+.5-u.x,y+.5-u.y)+((x*7+y*13+u.id)%5);if(d<bd){bd=d;best=[x,y]}}
   if(!best){u.st='idle';toast('Carte entièrement explorée');return}go(u,[best[0],best[1],1,1],0);if(!u.path.length){S.exp[idx(best[0],best[1])]=1;return}}
  stepMove(u,st.spd,dt)}
-function upU(u,dt){const st=ust(u);u.cd=Math.max(0,u.cd-dt);u.mv=0;u.wk=0;
+function upU(u,dt){const st=ust(u);u.x=clamp(u.x,.1,W-.1);u.y=clamp(u.y,.1,H-.1);u.cd=Math.max(0,u.cd-dt);u.mv=0;u.wk=0;
  if(u.t==='vil'&&u.st!=='flee'&&u.st!=='atk'&&(u.fl=(u.fl||0)-dt)<=0){u.fl=.5;const e=threatNear(u,4.5);if(e)flee(u,e)}
  switch(u.st){
  case'idle':u.ret=0;if(!civil(u)&&!(S.time<(u.nacq||0))&&(u.acq=(u.acq||0)-dt)<=0){u.acq=.5;const e=nearEnemy(u,st.los);if(e)attack(u,e,true)}break;
  case'move':if(u.am&&!civil(u)&&(u.acq=(u.acq||0)-dt)<=0){u.acq=.4;const e=nearEnemy(u,st.los);if(e){attack(u,e,true);break}}
-  if(stepMove(u,st.spd,dt)){u.st='idle';u.am=null}break;
+  if(stepMove(u,st.spd,dt)){u.st='idle';u.am=null;if(!u.wb)u.dst=null}break;
  case'atk':{const t=ents.get(u.tg);if(!t||t.dead||t.o===u.o||(u.o===0&&!seen(t))){resume(u);break}
   if(u.auto&&u.home&&dist(t,u.home)>15&&dist(u,u.home)>12){u.nacq=S.time+4;u.tg=0;u.path=[];u.st='move';u.ret=1;go(u,[Math.floor(u.home.x),Math.floor(u.home.y),1,1],0);break}
   const r=rect(t),d=rdist(u.x,u.y,r);
   if(d<=st.rng+.2){u.path=[];u.f=t.x>u.x?1:-1;u.wk=1;if(u.cd<=0){u.cd=st.cd;u.sw=S.time;if(U[u.t].proj)fx.push({t:'ar',x:u.x,y:u.y-.3,x1:t.x,y1:t.y-.2,l:.3,m:.3});else if(u.t!=='vil'||t.k==='u')fx.push({t:'sp',x:(u.x+t.x)/2,y:(u.y+t.y)/2-.35,l:.22,m:.22});hit(u,t,st.atk)}}
-  else{if(!u.path.length||S.time-u.rp>(t.k==='u'?.8:3)){go(u,irect(t),Math.max(1,Math.floor(st.rng/1.42)));if(!u.path.length){u.fail=(u.fail||0)+1;if(u.fail>6){resume(u);break}}}stepMove(u,st.spd,dt)}break}
+  else{if(!u.path.length||S.time-u.rp>(t.k==='u'?.8:3)){go(u,irect(t),Math.max(1,Math.floor(st.rng/1.42)));if(!u.path.length&&u.path.found&&d<2&&t.k==='b'){const px=clamp(u.x,r[0],r[0]+r[2]),py=clamp(u.y,r[1],r[1]+r[3]),dd=Math.hypot(px-u.x,py-u.y)||1,md=Math.min(dd,st.spd*dt),nx=u.x+(px-u.x)/dd*md,ny=u.y+(py-u.y)/dd*md;if(!blk[idx(Math.floor(nx),Math.floor(ny))]){u.f=px>u.x?1:-1;u.x=nx;u.y=ny;u.mv=1;u.fail=0;break}}if(!u.path.length){u.fail=(u.fail||0)+1;if(u.fail>6){resume(u);break}}}stepMove(u,st.spd,dt)}break}
  case'gat':gather(u,st,dt);break;
  case'ret':retn(u,st,dt);break;
  case'bld':build(u,st,dt);break;
@@ -477,7 +487,7 @@ function gather(u,st,dt){let t=ents.get(u.tg);
   u.wk=1;u.f=t.x>=u.x?1:-1;u.lx=t.x;u.ly=t.y;if(farm)t.wk=u.id;
   const rate=(farm?.65:(t.t==='deer'||t.t==='sheep')?1.05:{w:.7,f:.8,g:.65,s:.6}[ct])*gmul(u.o,ct,farm);u.acc=(u.acc||0)+rate*dt;
   while(u.acc>=1&&!t.dead){u.acc-=1;u.carry++;if(farm){t.food--;if(t.food<=0){if(S.res[u.o].w>=60){S.res[u.o].w-=60;t.food=farmFood(u.o);if(u.o===0)toast('Ferme replantée (−60 bois)')}else{kill(t);if(u.o===0)toast('Ferme épuisée : il faut 60 bois pour la replanter',1)}}}else{t.amt--;if(t.amt<=0)kill(t)}if(u.carry>=cap)break}}
- else{if(!u.path.length||S.time-u.rp>4){go(u,r,farm?0:1);if(farm&&u.path.length)u.path.push([t.x,t.y]);if(!u.path.length){u.fail=(u.fail||0)+1;if(u.fail>3){const n=farm?null:nearRes(u,ct,9,t.id);u.fail=0;if(n){u.tg=n.id}else{u.st='idle';return}}}}stepMove(u,st.spd,dt)}}
+ else{if(!u.path.length||S.time-u.rp>4){go(u,r,farm?0:1);if(farm&&u.path.length)u.path.push([t.x,t.y]);if(!u.path.length){u.fail=(u.fail||0)+1;if(u.fail>3){t['ur'+u.o]=S.time;const n=farm?null:nearRes(u,ct,9,t.id);u.fail=0;if(n){u.tg=n.id}else{u.st='idle';return}}}}stepMove(u,st.spd,dt)}}
 function retn(u,st,dt){let d=ents.get(u.dp);if(!d||d.dead||d.bp<1||d.o!==u.o){d=nearDrop(u);if(!d){u.st='idle';return}u.dp=d.id;u.path=[]}
  const r=rect(d);if(rdist(u.x,u.y,r)<=1){S.res[u.o][u.ct]+=u.carry;if(u.o===0){S.st.gath+=u.carry;if(u.carry)fx.push({t:'tx',x:u.x,y:u.y-.6,s:'+'+u.carry,c:{f:'#ff9a7a',w:'#f0c08a',g:'#ffd84a',s:'#dfe5ea'}[u.ct],l:1.3,m:1.3})}u.carry=0;u.path=[];u.st='gat'}
  else{if(!u.path.length||S.time-u.rp>4)go(u,r,1);stepMove(u,st.spd,dt)}}
@@ -622,7 +632,7 @@ function pTarget(p,f=0){let best=null,bd=1e9;for(const e of live)if(e.o===f&&(e.
 function aiBuild(o,t){if(!afford(o,B[t].cost))return null;const tc=live.find(e=>e.o===o&&e.t==='tc'&&e.k==='b');if(!tc)return null;let c={x:tc.x,y:tc.y};
  if(t==='dep'){const r=nearRes({x:tc.x,y:tc.y,o},S.res[o].w<S.res[o].g*2||rnd()<.6?'w':'g',22);if(r)c={x:r.x,y:r.y}}
  const s=B[t].s;for(let k=0;k<160;k++){const rr=(t==='dep'?1.5:t==='farm'?2.5:3.5)+rnd()*(3+k/18),a=rnd()*P2;const x=Math.round(c.x+Math.cos(a)*rr-s/2),y=Math.round(c.y+Math.sin(a)*rr-s/2);
-  if(canPlace(t,x,y,o,t==='farm'?0:1)){const b=placeB(t,o,x,y);return b}}return null}
+  if(canPlace(t,x,y,o,t==='farm'?0:1)){const st=freeNear(tc.x,tc.y+2,1)[0];if(st){PO=o;const fp=findPath(st[0]+.5,st[1]+.5,[x,y,s,s],1);PO=-9;if(!fp.found)continue}const b=placeB(t,o,x,y);return b}}return null}
 
 /* ============ Boucle ============ */
 function tick(dt){S.time+=dt;live=S.ents.filter(e=>e.k!=='r'&&!e.dead);popc=S.civ.map((_,o)=>popOf(o));capc=S.civ.map((_,o)=>capOf(o));
