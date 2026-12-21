@@ -88,6 +88,7 @@ h1 span{font-size:1.22em;color:#8c2f22;letter-spacing:.02em}
 @keyframes pulse{0%,100%{transform:none}50%{transform:scale(1.025)}}
 .big.daily{background:linear-gradient(#e9b949,#b07c14);color:#2a1608}
 .big.ch{background:linear-gradient(#3d7be0,#1d4596)}
+.big.realm{background:linear-gradient(#3f6b2b,#24451a);height:58px;font-size:21px}
 .hint{font-size:13px;margin:3px 0 2px;color:#4a3420}
 .dfi{background:linear-gradient(135deg,#1d4596,#8a1f14);color:#fff4cf;border-radius:14px;padding:12px;margin:0 0 10px;border:2px solid #2a1608;box-shadow:inset 0 0 0 2px #f0bf3c88}
 .dfi b{color:#ffe08a}.dfi .vs{font-family:Cinzel,serif;font-weight:800;font-size:22px;margin:4px 0}
@@ -170,7 +171,7 @@ details li{margin:3px 0}
   <h1>Prends ma<br><span>Couronne</span></h1>
   <p id="mSub">Bâtis. Conquiers. Défie tes amis.</p>
   <div id="mBody"></div>
-  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 14 · Prends ma Couronne : défis entre amis, Défi du jour, Siège express</div>
+  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 15 · Mode Royaume : conquiers des provinces sans fin</div>
  </div>
 </div>
 
@@ -340,7 +341,7 @@ function newGame(diff,seed,opt){
  S={v:2,civ:civs,map:opt.map||0,tut:opt.tut?0:-1,seed,diff,time:0,nid:1,ents:[],res:civs.map((_,o)=>o?{f:200+D.bonus,w:200+D.bonus,g:100+D.bonus,s:150}:{f:200,w:200,g:100,s:150}),age:civs.map(()=>1),tech:civs.map(()=>({})),ter:new Array(N).fill(0),exp:new Array(N).fill(0),cam:{x:0,y:0,z:1},ai:{next:D.wave,wave:0,home:null,sty:(rnd()*3)|0},mk:{f:100,w:100,s:100},alertT:-99,over:0,st:{vil:0,mil:0,kill:0,lost:0,gath:0,bld:0}};
  S.ai.next=D.wave*STY[S.ai.sty].wave*(1+rnd()*.35)+(opt.tut?180:0);
  for(let k=2;k<NP;k++){const sty=(rnd()*3)|0;S['ai'+k]={wave:0,home:null,sty,next:D.wave*STY[sty].wave*(1.05+rnd()*.4)+(k-1)*(60+rnd()*90)}}
- {const ks=Object.keys(CH),a=ks[(rnd()*ks.length)|0];let b=a;while(b===a)b=ks[(rnd()*ks.length)|0];S.ch=opt.tut?[]:[a,b]}
+ {const ks=Object.keys(CH),a=ks[(rnd()*ks.length)|0];let b=a;while(b===a)b=ks[(rnd()*ks.length)|0];S.ch=opt.tut?[]:(opt.ch||[a,b])}
  S.x=opt.x?1:0;if(S.x)opt.q=1;S.q=opt.q?1:0;S.ev={next:S.q?150:240,n:0};S.hist=[];
  if(S.q){for(let k=1;k<NP;k++)AIS(k).next*=.5;for(let o=0;o<NP;o++){const r=S.res[o];r.f+=400;r.w+=350;r.g+=250;r.s+=100}}
  if(chr('treve'))for(let k=1;k<NP;k++)AIS(k).next+=S.q?120:240;if(chr('riche'))for(let o=0;o<NP;o++)for(const k in S.res[o])S.res[o][k]+=150;
@@ -1260,16 +1261,16 @@ function record(win){const p=prof(),fresh=[],st=S.st;p.games.unshift({w:win?1:0,
 function toRoman(n){return['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n-1]||String(n)}
 function profHTML(){const p=prof(),n=Object.keys(p.ach).length,l=p.lin||[];return`<p style="margin:2px 0 6px;font-size:15px"><b>${title(p)}</b> · ${p.wins} victoire${p.wins>1?'s':''} · succès ${n}/${ACH.length}</p>${l.length?`<p style="margin:0 0 6px;font-size:14px">👑 Dynastie : ${l.slice(-3).map(k=>k.n).join(', ')}${l.length>3?` (+${l.length-3})`:''}<br><small>Bonus de lignée : +${Math.min(5,l.length)*25} de chaque ressource au départ</small></p>`:''}`}
 function achHTML(){const p=prof();return`<details id="mAch"><summary>Succès et historique</summary><ul>${ACH.map(a=>`<li style="${p.ach[a.id]?'':'opacity:.5'}">${p.ach[a.id]?'★':'☆'} <b>${a.n}</b> : ${a.d}</li>`).join('')}</ul>
- <p style="margin:8px 0 2px"><b>Code de sauvegarde</b> : copiez-le dans vos notes, il protège titres, succès et dynastie si l'iPhone efface les données.</p><textarea class="code" id="mCode" readonly>${exportCode()}</textarea><button class="big alt" id="mImp" style="height:42px;font-size:15px">Restaurer un code</button>
+ <p style="margin:8px 0 2px"><b>Code de sauvegarde</b> : copiez-le dans vos notes, il protège titres, succès, dynastie et royaume si l'iPhone efface les données.</p><textarea class="code" id="mCode" readonly>${exportCode()}</textarea><button class="big alt" id="mImp" style="height:42px;font-size:15px">Restaurer un code</button>
  ${p.games.length?`<p style="margin:6px 0 2px"><b>Dernières parties</b></p><ul>${p.games.map(g=>`<li>${g.w?'Victoire':'Défaite'} · ${CIV[g.c].n} · ${MAPS[g.m].n} · ${DIFF[g.d].n} · ${Math.floor(g.t/60)} min</li>`).join('')}</ul>`:''}</details>`}
-function exportCode(){try{return'TDC1-'+btoa(unescape(encodeURIComponent(JSON.stringify(prof()))))}catch(e){return''}}
-function importCode(c){try{const d=JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^TDC1-/,'')))));if(!d||!Array.isArray(d.games))throw 0;saveProf(d);return true}catch(e){return false}}
+function exportCode(){try{const d=prof(),R_=getRealm();if(R_)d.realm=R_;return'TDC1-'+btoa(unescape(encodeURIComponent(JSON.stringify(d))))}catch(e){return''}}
+function importCode(c){try{const d=JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^TDC1-/,'')))));if(!d||!Array.isArray(d.games))throw 0;if(d.realm&&d.realm.v===1&&d.realm.P)setRealm(d.realm);delete d.realm;saveProf(d);return true}catch(e){return false}}
 function hasSave(){try{const s=localStorage.getItem(SAVE);if(!s)return null;const d=JSON.parse(s);return d&&(d.v===1||d.v===2)&&!d.over?d:null}catch(e){return null}}
 function save(){if(!S)return;try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 function load(d){if(d.v===1){d.v=2;d.civ=[0,1];d.map=0;d.tut=-1;d.ai.sty=0}d.mk=d.mk||{f:100,w:100,s:100};d.ch=d.ch||[];d.ev=d.ev||{next:d.time+120,n:0};d.hist=d.hist||[];d.evOpen=null;S=d;ents=new Map();for(const e of S.ents)ents.set(e.id,e);blk=null;grids();live=S.ents.filter(e=>e.k!=='r');sel=[];mode=null;fx=[];computeVis();buildTerrain();showPlace(false)}
 let showFps=false;try{showFps=localStorage.getItem('tdc_fps')==='1'}catch(e){}
 const SNDB=()=>`<div class="seg"><button id="mSnd" class="${snd?'on':''}">Son : ${snd?'activé':'coupé'}</button><button id="mFps" class="${showFps?'on':''}">Images/s : ${showFps?'affichées':'masquées'}</button></div>`;
-function NEWS(){try{if(localStorage.getItem('tdc_news')==='14')return''}catch(e){}return`<div style="background:#fff6dc;border:2px solid #c9a45a;border-radius:12px;padding:8px 12px;margin:6px 0 10px;text-align:left;font-size:14px"><b>Nouveautés · version 14 : « Prends ma Couronne »</b><ul style="margin:4px 0 0 18px;padding:0"><li><b>Jouer</b> lance un Siège express : 8 minutes, base déjà bâtie, Âge II d'entrée.</li><li><b>Défi du jour</b> : la même carte pour tout le monde, chaque jour.</li><li><b>Défier un ami</b> : en fin de partie, envoie un lien. Ton ami joue exactement la même partie et tente de battre tes points de couronne.</li><li><b>Image de victoire</b> à partager, nouveau logo, sauvegarde automatique.</li><li>Combats plus spectaculaires : effondrements, impacts, chiffres de dégâts.</li></ul></div>`}
+function NEWS(){try{if(localStorage.getItem('tdc_news')==='15')return''}catch(e){}return`<div style="background:#fff6dc;border:2px solid #c9a45a;border-radius:12px;padding:8px 12px;margin:6px 0 10px;text-align:left;font-size:14px"><b>Nouveautés · version 15 : le mode Royaume</b><ul style="margin:4px 0 0 18px;padding:0"><li><b>👑 Mon Royaume</b> : une carte de provinces qui s'agrandit sans fin. Chaque province se conquiert en 8 minutes et donne un bonus permanent.</li><li>Ta capitale grandit avec tes conquêtes : Seigneurie, Comté, Duché… jusqu'à l'Empire légendaire.</li><li>Après une conquête, envoie « Prends ma province ! » à un ami.</li><li><b>Jouer</b> lance un Siège express : 8 minutes, base déjà bâtie, Âge II d'entrée.</li><li><b>Défi du jour</b> : la même carte pour tout le monde, chaque jour.</li><li><b>Défier un ami</b> : en fin de partie, envoie un lien. Ton ami joue exactement la même partie et tente de battre tes points de couronne.</li><li><b>Image de victoire</b> à partager, nouveau logo, sauvegarde automatique.</li><li>Combats plus spectaculaires : effondrements, impacts, chiffres de dégâts.</li></ul></div>`}
 const HELP=`<details><summary>Comment jouer</summary><ul>
 <li><b>Glisser</b> déplace la carte, <b>pincer</b> zoome. La minicarte est tactile.</li>
 <li><b>Touchez un villageois</b>, puis un arbre, une mine ou un buisson pour récolter. Il rapporte sa charge au centre-ville ou au dépôt.</li>
@@ -1309,29 +1310,29 @@ function dailyBest(){try{const d=JSON.parse(localStorage.getItem('tdc_daily')||'
 function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))))}
 let DFI=null;
-function cleanCfg(c){const n=v=>Number.isFinite(+v)?+v:0;return{s:Math.abs(n(c.s))%1e9|0||1,d:clamp(n(c.d)|0,0,2),m:clamp(n(c.m)|0,0,MAPS.length-1),n:clamp(n(c.n)|0,1,3),c:clamp(n(c.c)|0,0,CIV.length-1),q:c.q?1:0,x:c.x?1:0,day:n(c.day)|0,nm:String(c.nm||'Un seigneur').slice(0,18),p:Math.max(0,n(c.p)|0),w:c.w?1:0,t:Math.max(0,n(c.t)|0)}}
+function cleanCfg(c){const n=v=>Number.isFinite(+v)?+v:0;return{s:Math.abs(n(c.s))%1e9|0||1,d:clamp(n(c.d)|0,0,2),m:clamp(n(c.m)|0,0,MAPS.length-1),n:clamp(n(c.n)|0,1,3),c:clamp(n(c.c)|0,0,CIV.length-1),q:c.q?1:0,x:c.x?1:0,day:n(c.day)|0,nm:String(c.nm||'Un seigneur').slice(0,18),rb:c.rb?cleanRB(c.rb):null,aib:clamp(+c.aib||0,0,4000),ch:Array.isArray(c.ch)?c.ch.filter(k=>CH[k]).slice(0,2):null,p:Math.max(0,n(c.p)|0),w:c.w?1:0,t:Math.max(0,n(c.t)|0)}}
 function readHash(){try{const m=location.hash.match(/defi=([\w-]+)/);if(m){DFI=cleanCfg(b64d(m[1]));history.replaceState(null,'',location.href.split('#')[0])}}catch(e){DFI=null}}
 function baseURL(){try{if(/^https?:$/.test(location.protocol)&&/github\.io|githack|localhost/.test(location.host))return location.href.split('#')[0]}catch(e){}return HOMEURL}
 function myName(){const p=prof();if(!p.nm){let n=null;try{n=prompt('Ton nom de seigneur (vu par tes amis) :','')}catch(e){}p.nm=(n||'').trim().slice(0,18)||'Un seigneur';saveProf(p)}return p.nm}
 function crownPts(win){return Math.max(0,Math.round(score(0)+S.st.kill*15+(win?3000+Math.max(0,(S.x?480:2400)-S.time)*2:0)))}
-function startCfg(c,extra){newGame(c.d,c.s,{civ:c.c,map:c.m,na:c.n,q:c.q,x:c.x,tut:false,fair:1});Object.assign(S,extra||{});closeMenu();
+function startCfg(c,extra){newGame(c.d,c.s,{civ:c.c,map:c.m,na:c.n,q:c.q,x:c.x,tut:false,fair:1,ch:c.ch&&c.ch.length?c.ch:undefined});if(c.rb||c.aib)rbApply(c.rb,c.aib);Object.assign(S,extra||{});closeMenu();
  toast(S.dfi?`Défi de ${S.dfi.nm} : bats ses ${fmtN(S.dfi.p)} points !`:S.day?'Défi du jour : même carte pour tout le monde aujourd\'hui.':`Siège express : 8 minutes, ta base est prête. Le meilleur score l'emporte !`,0,6000);chToast();save()}
 function shareDo(text,url){const full=text+'\n'+url;try{if(navigator.share){navigator.share({title:'Prends ma Couronne',text,url}).catch(()=>{});return}}catch(e){}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(()=>toast('Lien copié : colle-le dans ta conversation'),()=>prompt('Copie ce lien :',url));return}}catch(e){}try{prompt('Copie ce lien :',url)}catch(e){}}
-function shareGame(){const nm=myName(),o={s:S.seed,d:S.diff,m:S.map||0,n:S.civ.length-1,c:S.civ[0],q:S.q,x:S.x||0,day:S.day||0,nm,p:S.pts||0,w:S.won?1:0,t:Math.round(S.time)};
+function shareGame(){const nm=myName(),o={rb:S.rb,aib:S.aib||0,ch:S.realm?S.ch:0,s:S.seed,d:S.diff,m:S.map||0,n:S.civ.length-1,c:S.civ[0],q:S.q,x:S.x||0,day:S.day||0,nm,p:S.pts||0,w:S.won?1:0,t:Math.round(S.time)};
  const url=baseURL()+'#defi='+b64e(o);
- const text=S.day?`☀ Défi du jour : ${fmtN(o.p)} points de couronne ! Même carte pour tout le monde aujourd'hui. Prends ma couronne si tu peux 👑`:`${S.won?'Victoire':'Défaite'} en ${mmss(S.time)} : ${fmtN(o.p)} points de couronne. Même carte, mêmes ennemis : prends ma couronne si tu peux 👑`;
+ const text=S.realm?`🏰 J'ai ${S.won?'conquis':'attaqué'} la province ${/^[aeiouyéèêh]/i.test(S.realm.nm)?'d\''+S.realm.nm:'de '+S.realm.nm} : ${fmtN(o.p)} points de couronne. Prends ma province si tu peux 👑`:S.day?`☀ Défi du jour : ${fmtN(o.p)} points de couronne ! Même carte pour tout le monde aujourd'hui. Prends ma couronne si tu peux 👑`:`${S.won?'Victoire':'Défaite'} en ${mmss(S.time)} : ${fmtN(o.p)} points de couronne. Même carte, mêmes ennemis : prends ma couronne si tu peux 👑`;
  shareDo(text,url)}
 function dfiHTML(){const c=DFI;return`<div class="dfi">⚔ <b>${esc(c.nm)}</b> te défie !<div class="vs">${fmtN(c.p)} points</div><div style="font-size:14px">${c.w?'Victoire':'Défaite'} en ${mmss(c.t)} · ${esc(CIV[c.c].n)} contre ${c.n} royaume${c.n>1?'s':''} · ${esc(MAPS[c.m].n)}${c.x?' · Siège express':''}${c.day?' · Défi du jour':''}</div><button class="big ch" id="mDfi">Relever le défi</button></div>`}
 function tutNeeded(){try{return localStorage.getItem('tdc_tutdone')!=='1'&&!prof().games.length}catch(e){return false}}
 function homeHTML(nw){const dc=dailyCfg(),db=dailyBest(),tn=tutNeeded();
  return(DFI?dfiHTML():'')+`<button class="big play" id="mPlay">⚔ Jouer</button><p class="hint">${tn?'Première partie : tutoriel guidé contre un royaume':'Siège express · 8 min · ta base est déjà bâtie'}</p>
- <button class="big daily" id="mDaily">☀ Défi du jour</button><p class="hint">${db?`Ton record aujourd'hui : <b>${fmtN(db)} points</b> · `:''}Même carte pour tous : ${esc(CIV[dc.c].n)}, ${esc(MAPS[dc.m].n)}</p>${nw||''}
+ <button class="big daily" id="mDaily">☀ Défi du jour</button><p class="hint">${db?`Ton record aujourd'hui : <b>${fmtN(db)} points</b> · `:''}Même carte pour tous : ${esc(CIV[dc.c].n)}, ${esc(MAPS[dc.m].n)}</p>${(()=>{const R_=getRealm(),n=R_?realmN(R_):0;return`<button class="big realm" id="mRealm">👑 Mon Royaume</button><p class="hint">${R_?`${realmRank(n)} · ${n} province${n>1?'s':''} conquise${n>1?'s':''}`:'Conquiers des provinces une à une, sans fin, et fais grandir ta capitale'}</p>`})()}${nw||''}
  ${profHTML()}<details class="cust"><summary>Partie personnalisée</summary>${setupHTML()}<button class="big" id="mNew">Lancer la partie</button></details>${SNDB()}${HELP}${achHTML()}`}
 function bindHome(){const pl=$('mPlay');if(pl)pl.onclick=()=>{if(tutNeeded()){newGame(0,0,{civ:civSel,map:0,tut:true,na:1});closeMenu();save();return}startCfg({d:diffSel,s:(Math.random()*1e9|0)+1,m:(Math.random()*MAPS.length)|0,n:naSel,c:civSel,q:1,x:1})};
  const dy=$('mDaily');if(dy)dy.onclick=()=>{const c=dailyCfg();startCfg(c,{day:c.day})};
  const df=$('mDfi');if(df)df.onclick=()=>{const c=DFI;DFI=null;startCfg(c,{dfi:{nm:c.nm,p:c.p,w:c.w,t:c.t},day:c.day&&c.day===DAY()?c.day:0})};
- const sh=$('mShare');if(sh)sh.onclick=shareGame;const cd=$('mCard');if(cd)cd.onclick=()=>shotCard()}
+ const rl=$('mRealm');if(rl)rl.onclick=openRealm;const rl2=$('mRealm2');if(rl2)rl2.onclick=openRealm;const sh=$('mShare');if(sh)sh.onclick=shareGame;const cd=$('mCard');if(cd)cd.onclick=()=>shotCard()}
 /* ---- logo sur canvas et image de victoire ---- */
 function drawLogo(c,x,y,sz){const k=sz/100;c.save();c.translate(x-50*k,y);c.scale(k,k);const P=d=>new Path2D(d);const gold=c.createLinearGradient(0,20,0,80);gold.addColorStop(0,'#ffe9a0');gold.addColorStop(.45,'#f0bf3c');gold.addColorStop(1,'#a8740f');
  const bl=c.createLinearGradient(0,6,0,106);bl.addColorStop(0,'#4f8ef0');bl.addColorStop(1,'#1d4596');const rd=c.createLinearGradient(0,6,0,106);rd.addColorStop(0,'#e2513f');rd.addColorStop(1,'#8a1f14');
@@ -1356,11 +1357,72 @@ function shotCard(){let c;try{c=cardCanvas()}catch(e){toast('Image impossible su
  const show=u=>{let d=$('shot');if(!d){d=document.createElement('div');d.id='shot';document.body.appendChild(d)}d.innerHTML=`<div><img src="${u}" alt="Image de la partie"><p>Appui long sur l'image pour l'enregistrer ou l'envoyer.</p><button class="big" id="shotX">Fermer</button></div>`;$('shotX').onclick=()=>d.remove()};
  const fallback=()=>show(c.toDataURL('image/png'));
  try{if(c.toBlob&&navigator.canShare&&window.File)c.toBlob(b=>{try{const f=new File([b],'prends-ma-couronne.png',{type:'image/png'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Prends ma Couronne',text:'Bats-moi si tu peux 👑'}).catch(()=>fallback());return}}catch(e){}fallback()},'image/png');else fallback()}catch(e){fallback()}}
-function chToast(){if(S.ch&&S.ch.length)setTimeout(()=>toast('📜 Charte du royaume : '+S.ch.map(k=>CH[k].n+' ('+CH[k].d+')').join(' · '),0,9000),400);if(S.q)setTimeout(()=>toast('Partie rapide : le meilleur score à 10 minutes l\'emporte (en haut : votre score – celui de l\'ennemi)',0,6000),900)}
+
+/* ============ Mode Royaume ============ */
+const RLM='tdc_realm';
+const PSYL=['Val','Mont','Bois','Roche','Clair','Haut','Bel','Fer','Or','Pré','Gué','Lune','Ronce','Saule','Givre','Corbeau'],PSUF=['mont','val','court','lande','fort','marche','rive','combe','vaux','bruyère','sel','dun'];
+const PTYPE=[{n:'Plaines',m:0,c:'#b7c26e'},{n:'Forêts',m:1,c:'#5d8a43'},{n:'Lacs',m:2,c:'#79a9c0'},{n:'Collines riches',m:3,c:'#c2a56b'}];
+const PBON=[{k:'f',n:'+60 nourriture au départ'},{k:'w',n:'+60 bois au départ'},{k:'g',n:'+50 or au départ'},{k:'s',n:'+50 pierre au départ'},{k:'vil',n:'+1 villageois au départ'},{k:'mil',n:'+1 milicien au départ'}];
+const RANKS=[[0,'Seigneurie'],[3,'Comté'],[7,'Duché'],[13,'Royaume'],[22,'Grand royaume'],[35,'Empire'],[60,'Empire légendaire']];
+const HD=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const hdist=(q,r)=>(Math.abs(q)+Math.abs(r)+Math.abs(q+r))/2;
+function hring(k){if(!k)return[[0,0]];const out=[];let q=-k,r=k;for(let i=0;i<6;i++)for(let j=0;j<k;j++){out.push([q,r]);q+=HD[i][0];r+=HD[i][1]}return out}
+function hsh(a,b,c){let h=(a^0x9e3779b9)>>>0;for(const v of [b,c]){h=Math.imul(h^(v+1000),2654435761)>>>0;h^=h>>>15}return h>>>0}
+function getRealm(){try{const d=JSON.parse(localStorage.getItem(RLM)||'null');return d&&d.v===1?d:null}catch(e){return null}}
+function setRealm(R_){try{localStorage.setItem(RLM,JSON.stringify(R_))}catch(e){}}
+function newRealm(){const R_={v:1,seed:(Math.random()*1e9|0)+1,civ:civSel,P:{'0,0':1},t:Date.now()};setRealm(R_);return R_}
+function provInfo(R_,q,r){const k=hdist(q,r),h=hsh(R_.seed,q,r),CHK=Object.keys(CH);return{q,r,k,nm:PSYL[h%16]+PSUF[(h>>>4)%12],ty:PTYPE[(h>>>8)%4],b:PBON[(h>>>10)%6],ch:CHK[(h>>>13)%CHK.length],d:k<=1?0:k<=3?1:2,n:Math.min(3,1+Math.floor((k-1)/2)),aib:Math.max(0,k-4)*80,s:(h%999983)+17}}
+const pkey=(q,r)=>q+','+r;
+function pState(R_,q,r){if(R_.P[pkey(q,r)])return 2;for(const d of HD)if(R_.P[pkey(q+d[0],r+d[1])])return 1;return 0}
+function realmN(R_){return Object.keys(R_.P).length-1}
+function realmRank(n){let r=RANKS[0];for(const x of RANKS)if(n>=x[0])r=x;return r[1]}
+function realmMaxR(R_){let m=0;for(const k in R_.P){const [q,r]=k.split(',').map(Number);m=Math.max(m,hdist(q,r))}return m+1}
+function realmBonus(R_){const b={f:0,w:0,g:0,s:0,vil:0,mil:0};for(const k in R_.P){if(k==='0,0')continue;const [q,r]=k.split(',').map(Number);b[provInfo(R_,q,r).b.k]++}return{f:Math.min(600,b.f*60),w:Math.min(600,b.w*60),g:Math.min(500,b.g*50),s:Math.min(500,b.s*50),vil:Math.min(6,b.vil),mil:Math.min(6,b.mil)}}
+function bonusTxt(b){const t=[];if(b.f)t.push(`+${b.f} nourriture`);if(b.w)t.push(`+${b.w} bois`);if(b.g)t.push(`+${b.g} or`);if(b.s)t.push(`+${b.s} pierre`);if(b.vil)t.push(`+${b.vil} villageois`);if(b.mil)t.push(`+${b.mil} milicien${b.mil>1?'s':''}`);return t.join(' · ')||'aucun pour l\'instant'}
+function cleanRB(b){b=b||{};const n=(v,m)=>clamp(Math.abs(+v|0)||0,0,m);return{f:n(b.f,600),w:n(b.w,600),g:n(b.g,500),s:n(b.s,500),vil:n(b.vil,6),mil:n(b.mil,6)}}
+function rbApply(rb,aib){rb=cleanRB(rb);const r=S.res[0];r.f+=rb.f;r.w+=rb.w;r.g+=rb.g;r.s+=rb.s;const tc=S.ents.find(e=>e.o===0&&e.t==='tc');
+ if(tc){const sp=freeNear(tc.x-2.5,tc.y+2.5,rb.vil+rb.mil);sp.forEach(([x,y],i)=>{const u=mkU(i<rb.vil?'vil':'mil',0,x+.5,y+.5);if(u.t==='vil'){const rs=nearRes({x:u.x,y:u.y,o:-1},'w',20);if(rs)orderGather(u,rs)}})}
+ aib=clamp(+aib||0,0,4000);if(aib)for(let o=1;o<S.civ.length;o++)for(const k in S.res[o])S.res[o][k]+=aib;S.rb=rb;S.aib=aib}
+let realmSel=null;
+function realmHTML(){const R_=getRealm()||newRealm(),n=realmN(R_),rb=realmBonus(R_);
+ return`<h2>👑 ${realmRank(n)} de ${esc(CIV[R_.civ].n)}</h2><p class="hint">${n} province${n>1?'s':''} conquise${n>1?'s':''} · la carte s'étend à chaque conquête</p><canvas id="rmap" style="width:100%;aspect-ratio:1/1;display:block;margin:6px 0;border-radius:12px;background:#21170f;touch-action:manipulation"></canvas><div id="rinfo"></div><p class="hint" style="margin-top:8px">Bonus de royaume à chaque bataille : <b>${bonusTxt(rb)}</b></p><button class="big alt" id="rBack">Retour</button>`}
+function realmInfo(){const R_=getRealm();if(!R_)return;if(!realmSel){let best=null;for(let k=1;k<=realmMaxR(R_)&&!best;k++)for(const [q,r] of hring(k))if(pState(R_,q,r)===1){best=[q,r];break}realmSel=best||[0,0]}
+ const [q,r]=realmSel,st=pState(R_,q,r),el=$('rinfo');if(!el)return;
+ if(!q&&!r){el.innerHTML=`<div class="dfi"><b>Ta capitale</b><br>Elle grandit à chaque province conquise. Touche une province voisine (épée) pour l'attaquer.</div>`;return}
+ const P_=provInfo(R_,q,r);
+ el.innerHTML=`<div class="dfi" style="text-align:left"><div class="vs" style="font-size:20px">${esc(P_.nm)}</div>${P_.ty.n} · anneau ${P_.k}<br>Ennemis : ${P_.n} royaume${P_.n>1?'s':''} · ${DIFF[P_.d].n}${P_.aib?` · renforcés (+${P_.aib} de chaque ressource)`:''}<br>📜 ${esc(CH[P_.ch].n)} : ${esc(CH[P_.ch].d)}<br>🎁 Récompense : <b>${P_.b.n}</b> pour toujours</div>`+
+ (st===1?`<button class="big" id="rGo">⚔ Conquérir ${esc(P_.nm)}</button><p class="hint">Siège express de 8 minutes : termine en tête pour gagner la province.</p>`:st===2?`<p class="hint">🏰 Province conquise.</p>`:`<p class="hint">🔒 Conquiers d'abord une province voisine.</p>`);
+ const g_=$('rGo');if(g_)g_.onclick=()=>startProv(q,r)}
+function startProv(q,r){const R_=getRealm();if(!R_||pState(R_,q,r)!==1)return;const P_=provInfo(R_,q,r);
+ newGame(P_.d,P_.s,{civ:R_.civ,map:P_.ty.m,na:P_.n,q:1,x:1,tut:false,fair:1,ch:[P_.ch]});rbApply(realmBonus(R_),P_.aib);S.realm={q,r,nm:P_.nm};closeMenu();
+ toast(`Conquête de ${P_.nm} : termine en tête dans 8 minutes pour gagner la province !`,0,6000);chToast();save()}
+function realmWin(){const R_=getRealm();if(!R_||!S.realm||S.realmDone)return null;S.realmDone=1;const {q,r}=S.realm;if(!S.won)return{lost:1};R_.P[pkey(q,r)]=1;setRealm(R_);realmSel=null;return provInfo(R_,q,r)}
+function drawRealm(){const c=$('rmap');if(!c)return;const R_=getRealm();if(!R_)return;const dpr=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth||300;c.width=w*dpr;c.height=w*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ const MR=realmMaxR(R_),sz=Math.max(8,w/2/((MR+.8)*1.75)),cx=w/2,cy=w/2,n=realmN(R_);c._sz=sz;
+ const pos=(q,r)=>[cx+sz*Math.sqrt(3)*(q+r/2),cy+sz*1.5*r];
+ const hex=(px,py,s_)=>{x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);x.lineTo(px+s_*Math.cos(a),py+s_*Math.sin(a))}x.closePath()};
+ const bg=x.createRadialGradient(cx,cy,10,cx,cy,w*.7);bg.addColorStop(0,'#3a6a8a');bg.addColorStop(1,'#16283a');x.fillStyle=bg;x.fillRect(0,0,w,w);
+ for(let k=0;k<=MR;k++)for(const [q,r] of hring(k)){const st=k?pState(R_,q,r):2,[px,py]=pos(q,r),P_=k?provInfo(R_,q,r):null;
+  hex(px,py,sz*.97);x.fillStyle=!k?'#e9d6a6':P_.ty.c;x.fill();
+  if(P_&&sz>11){x.save();x.globalAlpha=.55;const t=P_.ty.m;if(t===1)for(let i=0;i<3;i++){x.fillStyle='#2f5a24';x.beginPath();const bx=px+(i-1)*sz*.3,by=py+sz*.12;x.moveTo(bx,by-sz*.32);x.lineTo(bx-sz*.14,by);x.lineTo(bx+sz*.14,by);x.fill()}
+   else if(t===2){x.strokeStyle='#e8f4ff';x.lineWidth=1.2;for(let i=0;i<2;i++){x.beginPath();x.arc(px-sz*.15+i*sz*.3,py+sz*.05,sz*.13,Math.PI*1.1,Math.PI*1.9);x.stroke()}}
+   else if(t===3){x.fillStyle='#7d6646';x.beginPath();x.moveTo(px-sz*.4,py+sz*.2);x.lineTo(px-sz*.1,py-sz*.3);x.lineTo(px+sz*.15,py+sz*.2);x.fill();x.beginPath();x.moveTo(px,py+sz*.2);x.lineTo(px+sz*.2,py-sz*.1);x.lineTo(px+sz*.42,py+sz*.2);x.fill()}
+   else{x.fillStyle='#e7d36a';for(let i=0;i<4;i++)x.fillRect(px-sz*.35+i*sz*.2,py+sz*.05,sz*.06,sz*.18)}x.restore()}
+  if(st===0){hex(px,py,sz*.97);x.fillStyle='rgba(12,10,8,.62)';x.fill()}
+  if(st===2&&k){hex(px,py,sz*.97);x.fillStyle='rgba(61,123,224,.38)';x.fill();x.fillStyle='#f3e3c0';x.fillRect(px-sz*.2,py-sz*.05,sz*.4,sz*.28);x.fillStyle='#8c2f22';x.beginPath();x.moveTo(px-sz*.26,py-sz*.05);x.lineTo(px,py-sz*.3);x.lineTo(px+sz*.26,py-sz*.05);x.fill();x.strokeStyle='#2a1608';x.lineWidth=1;x.beginPath();x.moveTo(px+sz*.3,py+sz*.23);x.lineTo(px+sz*.3,py-sz*.45);x.stroke();x.fillStyle='#3d7be0';x.fillRect(px+sz*.3,py-sz*.45,sz*.25,sz*.15)}
+  if(st===1){x.strokeStyle='#ffe08a';x.lineWidth=2;hex(px,py,sz*.88);x.stroke();x.font=`${Math.round(sz*.7)}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('⚔',px,py+1)}
+  hex(px,py,sz*.97);x.strokeStyle='rgba(30,20,10,.55)';x.lineWidth=1;x.stroke();
+  if(realmSel&&realmSel[0]===q&&realmSel[1]===r){hex(px,py,sz*1.02);x.strokeStyle='#fff';x.lineWidth=3;x.stroke()}}
+ {const [px,py]=pos(0,0),lv=RANKS.filter(r=>n>=r[0]).length,s_=sz*.9;x.fillStyle='#d8c39a';x.strokeStyle='#2a1608';x.lineWidth=1.3;
+  const tw=Math.min(5,1+lv);for(let i=0;i<tw;i++){const tx=px+(i-(tw-1)/2)*s_*.36,th=s_*(.55+(i===(tw-1)/2|0?.25:0)+(lv>4?.1:0));x.fillRect(tx-s_*.13,py+s_*.35-th,s_*.26,th);x.strokeRect(tx-s_*.13,py+s_*.35-th,s_*.26,th);x.fillStyle='#8c2f22';x.beginPath();x.moveTo(tx-s_*.17,py+s_*.35-th);x.lineTo(tx,py+s_*.35-th-s_*.25);x.lineTo(tx+s_*.17,py+s_*.35-th);x.fill();x.fillStyle='#d8c39a'}
+  x.fillRect(px-s_*.5,py+s_*.05,s_,s_*.3);x.strokeRect(px-s_*.5,py+s_*.05,s_,s_*.3);x.font=`${Math.round(sz*.55)}px serif`;x.textAlign='center';x.fillText('👑',px,py-s_*.75)}
+ c.onclick=ev=>{const b=c.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top;let best=null,bd=sz;for(let k=0;k<=MR;k++)for(const [q,r] of hring(k)){const [px,py]=pos(q,r),d=Math.hypot(px-mx,py-my);if(d<bd){bd=d;best=[q,r]}}if(best){realmSel=best;beep('tap');drawRealm();realmInfo()}}}
+function openRealm(){$('mSub').textContent='Ton royaume grandit province par province.';$('mBody').innerHTML=realmHTML();$('rBack').onclick=()=>openMenu();requestAnimationFrame(()=>{drawRealm();realmInfo();const h=$('mBody').querySelector('h2');if(h&&h.scrollIntoView)h.scrollIntoView({block:'start'})})}
+function chToast(){if(S.ch&&S.ch.length)setTimeout(()=>toast('📜 Charte du royaume : '+S.ch.map(k=>CH[k].n+' ('+CH[k].d+')').join(' · '),0,9000),400);if(S.q&&!S.x)setTimeout(()=>toast('Partie rapide : le meilleur score à 10 minutes l\'emporte (en haut : votre score – celui de l\'ennemi)',0,6000),900)}
 function openMenu(){paused=true;save();$('menu').classList.remove('hide');$('mSub').textContent='Bâtis. Conquiers. Défie tes amis.';
  const cont=S&&!S.over&&S.time>0;$('mBody').innerHTML=(cont?`<button class="big alt" id="mCont">Reprendre la partie</button><p style="font-size:14px;margin:8px 0 0">${CIV[civ(0)].n} contre ${rivals()} · ${MAPS[S.map||0].n}${S.q?' · partie rapide':''}${(S.ch||[]).length?`<br>📜 ${S.ch.map(k=>CH[k].n).join(' · ')}`:''}</p>`:'')+homeHTML(NEWS());bindMenu()}
 function endScreenRefresh(){const b=$('mAch');if(b)b.outerHTML=achHTML()}
-function closeMenu(){try{localStorage.setItem('tdc_news','14')}catch(e){}$('menu').classList.add('hide');paused=false;layout();panel(true)}
+function closeMenu(){try{localStorage.setItem('tdc_news','15')}catch(e){}$('menu').classList.add('hide');paused=false;layout();panel(true)}
 function chartSVG(){const h=S.hist||[];if(h.length<3)return'';const W_=300,H_=120,tm=h[h.length-1][0]||1;let mx=4;for(const r of h)mx=Math.max(mx,r[1],r[3]);
  const pl=(k,c,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="${dash?1.6:2.4}" ${dash?'stroke-dasharray="4 3"':''} points="${h.map(r=>(r[0]/tm*W_).toFixed(1)+','+(H_-r[k]/mx*(H_-8)).toFixed(1)).join(' ')}"/>`;
  let ki=-1,kd=0;for(let i=2;i<h.length;i++){const d=h[i-2][1]-h[i][1];if(d>kd){kd=d;ki=i}}
@@ -1369,10 +1431,10 @@ function chartSVG(){const h=S.hist||[];if(h.length<3)return'';const W_=300,H_=12
  let cross='';for(let i=1;i<h.length;i++)if(h[i-1][1]<h[i-1][3]&&h[i][1]>=h[i][3])cross=`Votre population a dépassé celle de l'ennemi à ${mm(h[i][0])}.`;
  const key=ki>=0&&kd>=3?`Moment clé à ${mm(h[ki][0])} : vous perdez ${h[ki-2][1]-h[ki][1]} habitants en 30 s.`:cross;
  return`<h2>Bilan de la partie</h2><svg class="chart" viewBox="0 0 ${W_} ${H_}">${mk}${pl(3,'#c0392b')}${pl(1,'#2a6fd1')}${pl(4,'#c0392b',1)}${pl(2,'#2a6fd1',1)}</svg><div class="leg"><span><i style="background:#2a6fd1"></i>Votre population</span><span><i style="background:#c0392b"></i>${S.civ.length>2?'Ennemis':'Ennemi'}</span><span>pointillés : armées</span></div>${key?`<p style="font-size:14px;margin:4px 0">${key}</p>`:''}`}
-function endScreen(win){$('evt').classList.add('hide');S.evOpen=null;paused=true;$('menu').classList.remove('hide');try{localStorage.removeItem(SAVE)}catch(e){}S.won=win;S.pts=crownPts(win);let rec=0;if(S.day){const b=dailyBest();if(S.pts>b){rec=1;try{localStorage.setItem('tdc_daily',JSON.stringify({d:DAY(),b:S.pts}))}catch(e){}}}const fresh=record(win),adv=win?[]:advice();
+function endScreen(win){$('evt').classList.add('hide');S.evOpen=null;paused=true;$('menu').classList.remove('hide');try{localStorage.removeItem(SAVE)}catch(e){}S.won=win;S.pts=crownPts(win);const RW=S.realm?realmWin():null;let rec=0;if(S.day){const b=dailyBest();if(S.pts>b){rec=1;try{localStorage.setItem('tdc_daily',JSON.stringify({d:DAY(),b:S.pts}))}catch(e){}}}const fresh=record(win),adv=win?[]:advice();
  const m=Math.floor(S.time/60);$('mSub').textContent=win?(S.st.wonder?'Votre Merveille a tenu cinq minutes : le monde entier s\'incline devant votre couronne.':'Le centre-ville ennemi est tombé. Votre couronne s\'étend sur ces terres.'):'Votre village a été rasé. Les terres appartiennent désormais à l\'ennemi.';
  if(S.st.qs)$('mSub').textContent=`Le temps est écoulé. Score : ${S.st.qs[0]} pour vous, ${S.st.qs[1]} pour l'ennemi.`;
- $('mBody').innerHTML=`<h2>${win?'Victoire !':'Défaite'}</h2><div class="pts">${fmtN(S.pts)}</div><p class="hint" style="margin-top:-4px">points de couronne${S.day?(rec?' · nouveau record du jour !':` · record du jour : ${fmtN(dailyBest())}`):''}</p>${S.dfi?`<div class="dfi"><div class="vs">Toi ${fmtN(S.pts)} · ${esc(S.dfi.nm)} ${fmtN(S.dfi.p)}</div>${S.pts>S.dfi.p?'👑 Tu lui as pris sa couronne ! Renvoie-lui le défi.':'Il garde sa couronne… pour l\'instant. Rejoue la même carte !'}</div>`:''}<button class="big ch" id="mShare">📤 Défier un ami</button><button class="big daily" id="mCard">🖼 Image ${win?'de victoire':'de la partie'}</button>${S.newKing?`<p style="font-size:16px;margin:2px 0 6px">👑 <b>${S.newKing}</b> rejoint votre dynastie.</p>`:''}<div class="stats"><div><b>${m} min</b>Durée</div><div><b>${S.st.gath}</b>Ressources récoltées</div><div><b>${S.st.vil+S.st.mil}</b>Unités formées</div><div><b>${S.st.kill}</b>Ennemis abattus</div></div><p style="font-size:14px">${CIV[S.civ[0]].n} contre ${rivals()}, IA au style ${STY[S.ai.sty||0].n}. Carte ${MAPS[S.map||0].n}, n° ${S.seed}.${(S.ch||[]).length?` Charte : ${S.ch.map(k=>CH[k].n).join(', ')}.`:''}</p>${chartSVG()}${fresh.length?`<h2>Succès débloqué${fresh.length>1?'s':''}</h2><ul style="text-align:left;margin:4px 0">${fresh.map(a=>`<li>★ <b>${a.n}</b> : ${a.d}</li>`).join('')}</ul>`:''}${adv.length?`<h2>Conseils du chambellan</h2><ul style="text-align:left;margin:4px 0;font-size:15px">${adv.map(a=>`<li>${a}</li>`).join('')}</ul>`:''}<button class="big alt" id="mRe">Rejouer cette carte</button><h2>Nouvelle partie</h2>`+homeHTML();bindMenu();if(fresh.length)beep('age')}
+ $('mBody').innerHTML=`<h2>${win?'Victoire !':'Défaite'}</h2><div class="pts">${fmtN(S.pts)}</div><p class="hint" style="margin-top:-4px">points de couronne${S.day?(rec?' · nouveau record du jour !':` · record du jour : ${fmtN(dailyBest())}`):''}</p>${S.dfi?`<div class="dfi"><div class="vs">Toi ${fmtN(S.pts)} · ${esc(S.dfi.nm)} ${fmtN(S.dfi.p)}</div>${S.pts>S.dfi.p?'👑 Tu lui as pris sa couronne ! Renvoie-lui le défi.':'Il garde sa couronne… pour l\'instant. Rejoue la même carte !'}</div>`:''}${RW?(RW.lost?`<div class="dfi">🏰 ${esc(S.realm.nm)} résiste… Ton royaume ne perd rien : retente la conquête !</div>`:`<div class="dfi">🏰 <b>${esc(RW.nm)}</b> rejoint ton royaume !<br>🎁 ${RW.b.n}, pour toutes tes prochaines batailles.</div>`)+'<button class="big realm" id="mRealm2">👑 Retour au royaume</button>':''}<button class="big ch" id="mShare">📤 Défier un ami</button><button class="big daily" id="mCard">🖼 Image ${win?'de victoire':'de la partie'}</button>${S.newKing?`<p style="font-size:16px;margin:2px 0 6px">👑 <b>${S.newKing}</b> rejoint votre dynastie.</p>`:''}<div class="stats"><div><b>${m} min</b>Durée</div><div><b>${S.st.gath}</b>Ressources récoltées</div><div><b>${S.st.vil+S.st.mil}</b>Unités formées</div><div><b>${S.st.kill}</b>Ennemis abattus</div></div><p style="font-size:14px">${CIV[S.civ[0]].n} contre ${rivals()}, IA au style ${STY[S.ai.sty||0].n}. Carte ${MAPS[S.map||0].n}, n° ${S.seed}.${(S.ch||[]).length?` Charte : ${S.ch.map(k=>CH[k].n).join(', ')}.`:''}</p>${chartSVG()}${fresh.length?`<h2>Succès débloqué${fresh.length>1?'s':''}</h2><ul style="text-align:left;margin:4px 0">${fresh.map(a=>`<li>★ <b>${a.n}</b> : ${a.d}</li>`).join('')}</ul>`:''}${adv.length?`<h2>Conseils du chambellan</h2><ul style="text-align:left;margin:4px 0;font-size:15px">${adv.map(a=>`<li>${a}</li>`).join('')}</ul>`:''}<button class="big alt" id="mRe">Rejouer cette carte</button><h2>Nouvelle partie</h2>`+homeHTML();bindMenu();if(fresh.length)beep('age')}
 
 /* ============ Démarrage ============ */
 let last=performance.now(),acc=0;
