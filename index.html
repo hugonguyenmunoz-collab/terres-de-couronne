@@ -144,7 +144,7 @@ details li{margin:3px 0}
   <h1>Terres de Couronne</h1>
   <p id="mSub">Bâtissez un village, traversez trois âges et faites tomber le centre-ville rival.</p>
   <div id="mBody"></div>
-  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 12 · Royaumes rivaux et Âge Impérial</div>
+  <div style="margin-top:10px;font:600 12px 'Alegreya Sans',sans-serif;color:#a89070;text-align:center">Version 12.1 · Royaumes rivaux et Âge Impérial</div>
  </div>
 </div>
 
@@ -302,7 +302,7 @@ function capOf(o){let n=0;for(const e of live)if(e.o===o&&e.k==='b'&&e.bp>=1&&B[
 /* ============ Carte ============ */
 function newGame(diff,seed,opt){
  opt=opt||{};seed=seed||((Math.random()*1e9)|0);rnd=mul(seed);
- const D=DIFF[diff],M=MAPS[opt.map||0],pc=opt.civ||0;const NA=opt.tut?1:clamp(opt.na||1,1,3),NP=NA+1,pool=[0,1,2,3].filter(c=>c!==pc),civs=[pc];for(let k=0;k<NA;k++)civs.push(pool.splice((Math.random()*pool.length)|0,1)[0]);
+ const D=DIFF[diff],M=MAPS[opt.map||0],pc=opt.civ||0;const NA=clamp(opt.na||1,1,3),NP=NA+1,pool=[0,1,2,3].filter(c=>c!==pc),civs=[pc];for(let k=0;k<NA;k++)civs.push(pool.splice((Math.random()*pool.length)|0,1)[0]);
  S={v:2,civ:civs,map:opt.map||0,tut:opt.tut?0:-1,seed,diff,time:0,nid:1,ents:[],res:civs.map((_,o)=>o?{f:200+D.bonus,w:200+D.bonus,g:100+D.bonus,s:150}:{f:200,w:200,g:100,s:150}),age:civs.map(()=>1),tech:civs.map(()=>({})),ter:new Array(N).fill(0),exp:new Array(N).fill(0),cam:{x:0,y:0,z:1},ai:{next:D.wave,wave:0,home:null,sty:(Math.random()*3)|0},mk:{f:100,w:100,s:100},alertT:-99,over:0,st:{vil:0,mil:0,kill:0,lost:0,gath:0,bld:0}};
  S.ai.next=D.wave*STY[S.ai.sty].wave*(1+rnd()*.35)+(opt.tut?180:0);
  for(let k=2;k<NP;k++){const sty=(Math.random()*3)|0;S['ai'+k]={wave:0,home:null,sty,next:D.wave*STY[sty].wave*(1.05+Math.random()*.4)+(k-1)*(60+Math.random()*90)}}
@@ -474,9 +474,9 @@ function retn(u,st,dt){let d=ents.get(u.dp);if(!d||d.dead||d.bp<1||d.o!==u.o){d=
  const r=rect(d);if(rdist(u.x,u.y,r)<=1){S.res[u.o][u.ct]+=u.carry;if(u.o===0){S.st.gath+=u.carry;if(u.carry)fx.push({t:'tx',x:u.x,y:u.y-.6,s:'+'+u.carry,c:{f:'#ff9a7a',w:'#f0c08a',g:'#ffd84a',s:'#dfe5ea'}[u.ct],l:1.3,m:1.3})}u.carry=0;u.path=[];u.st='gat'}
  else{if(!u.path.length||S.time-u.rp>4)go(u,r,1);stepMove(u,st.spd,dt)}}
 function build(u,st,dt){const b=ents.get(u.tg);if(!b||b.dead){u.st='idle';return}
- if(b.bp>=1&&u.rep&&b.hp<maxHp(b)){const r=rect(b);if(rdist(u.x,u.y,r)<=1){u.path=[];u.wk=1;u.f=b.x>=u.x?1:-1;b.hp=Math.min(maxHp(b),b.hp+maxHp(b)*dt/(B[b.t].time*1.5));if(b.hp>=maxHp(b)){u.rep=0;if(u.o===0)toast(B[b.t].n+' réparé(e)')}}else{if(!u.path.length||S.time-u.rp>4)go(u,r,1);stepMove(u,st.spd,dt)}return}
+ if(b.bp>=1&&u.rep&&b.hp<maxHp(b)){const r=rect(b);if(rdist(u.x,u.y,r)<=1.45){u.path=[];u.wk=1;u.f=b.x>=u.x?1:-1;b.hp=Math.min(maxHp(b),b.hp+maxHp(b)*dt/(B[b.t].time*1.5));if(b.hp>=maxHp(b)){u.rep=0;if(u.o===0)toast(B[b.t].n+' réparé(e)')}}else{if(!u.path.length||S.time-u.rp>4)go(u,r,1);stepMove(u,st.spd,dt)}return}
  if(b.bp>=1){u.st='idle';u.rep=0;if(b.t==='farm'&&!farmBusy(b,u))orderGather(u,b);else{const nb=live.find(e=>e.o===u.o&&e.k==='b'&&e.bp<1&&dist(e,u)<8);if(nb)orderBuild(u,nb);else if(B[b.t].drop&&b.t!=='tc'){const r=nearRes(u,null,7);if(r&&r.t!=='berry'||r)orderGather(u,r)}else if(u.pw)resumeWork(u)}return}
- const r=rect(b);if(rdist(u.x,u.y,r)<=1){u.path=[];u.wk=1;u.f=b.x>=u.x?1:-1;const bd=B[b.t],inc=dt/bd.time,mh=maxHp(b);b.bp=Math.min(1,b.bp+inc);b.hp=Math.min(mh,b.hp+mh*inc);if(b.bp>=1)done(b)}
+ const r=rect(b);if(rdist(u.x,u.y,r)<=1.45){u.path=[];u.wk=1;u.f=b.x>=u.x?1:-1;const bd=B[b.t],inc=dt/bd.time,mh=maxHp(b);b.bp=Math.min(1,b.bp+inc);b.hp=Math.min(mh,b.hp+mh*inc);if(b.bp>=1)done(b)}
  else{if(!u.path.length||S.time-u.rp>4){go(u,r,1);if(!u.path.length){u.fail=(u.fail||0)+1;if(u.fail>4){u.st='idle';return}}}stepMove(u,st.spd,dt)}}
 function done(b){if(b.t==='mer'){b.wt=S.time;if(b.o===0){toast('Merveille achevée ! Tenez-la 5 minutes pour gagner.');for(let k=1;k<S.civ.length;k++){const A=AIS(k);if(A)A.next=Math.min(A.next,S.time+20)}}}
  fx.push({t:'dd',x:b.x,y:b.y+.3,l:1,m:1,s:B[b.t].s*.7});if(b.o===0){beep('done');toast(B[b.t].n+' terminé(e)');S.st.bld++}}
@@ -523,6 +523,9 @@ function research(o,t){S.tech[o][t]=1;const d=TECH[t];if(d.to){S.age[o]=d.to;if(
 function techState(o,t){if(S.tech[o][t])return'done';for(const e of live)if(e.o===o&&e.k==='b'&&e.q.some(q=>q.k==='t'&&q.t===t))return'pend';if(t==='age3'&&S.age[o]<2)return'lock';if((TECH[t].age||1)>S.age[o])return'lock';if(TECH[t].to&&S.age[o]>=TECH[t].to)return'done';return'ok'}
 function canPlace(t,x,y,o,m){const s=B[t].s;for(let yy=y-m;yy<y+s+m;yy++)for(let xx=x-m;xx<x+s+m;xx++){const inF=xx>=x&&yy>=y&&xx<x+s&&yy<y+s;
  if(!inb(xx,yy)){if(inF)return false;continue}const i=idx(xx,yy);if(inF){if(blk[i]||bg[i]||rg[i])return false;if(o===0&&!S.exp[i])return false}else if(bg[i])return false}return true}
+function gapOK(t,x,y){if(B[t].walk)return true;const s=B[t].s;for(let yy=y-1;yy<y+s+1;yy++)for(let xx=x-1;xx<x+s+1;xx++){if(xx>=x&&yy>=y&&xx<x+s&&yy<y+s)continue;if(!inb(xx,yy))continue;const id=bg[idx(xx,yy)];if(id){const e=ents.get(id);if(e&&!B[e.t].walk)return false}}return true}
+function okPlace(t,x,y){return canPlace(t,x,y,0,0)&&gapOK(t,x,y)}
+function snapPlace(){if(!mode||mode.x==null||okPlace(mode.t,mode.x,mode.y))return;let best=null,bd=9;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const d=Math.hypot(dx,dy);if(d<bd&&okPlace(mode.t,mode.x+dx,mode.y+dy)){bd=d;best=[dx,dy]}}if(best){mode.x+=best[0];mode.y+=best[1]}}
 function placeB(t,o,x,y){const b=mkB(t,o,x,y,0);pay(o,B[t].cost);
  for(const u of live)if(u.k==='u'&&u.x>=x&&u.x<x+B[t].s&&u.y>=y&&u.y<y+B[t].s){const f=freeNear(u.x,u.y,1)[0];if(f){u.x=f[0]+.5;u.y=f[1]+.5;u.path=[]}}
  return b}
@@ -592,15 +595,18 @@ function aiTick(o){const A=AIS(o);if(!A||A.dead)return;const R=S.res[o],D=DIFF[S
  if(!threat.length&&S.time>[480,360,270][S.diff]*(S.q?.5:1)&&S.time-(A.cqT||0)>(S.diff===0?90:50)&&!A.attacking){const idle=army.filter(a=>a.st==='idle');if(idle.length>=5){
   const cand=live.filter(e=>e.t==='camp'&&e.o!==o).concat(S.ents.filter(e=>e.t==='relic'&&!e.dead)).sort((a,b)=>dist(a,tc)-dist(b,tc))[0];
   if(cand&&dist(cand,tc)<45){A.cqT=S.time;idle.forEach(u=>u.cq=1);if(cand.k==='r')orderMove(idle,cand.x,cand.y+1);else idle.forEach(u=>{clr(u);u.cq=1;attack(u,cand,false)})}}}
+ // harcèlement entre deux vagues
+ if(!threat.length&&S.time>[520,380,300][S.diff]*(S.q?.5:1)&&S.time>(A.hr||0)&&A.next-S.time>50&&live.some(e=>e.o===0&&e.t==='tc'&&e.k==='b')){const idle=army.filter(a=>a.st==='idle'&&!a.cq).sort((a,b)=>U[b.t].spd-U[a.t].spd);
+  if(idle.length>=4){const g=idle.slice(0,2+((rnd()*3)|0)),t=pRaid(0,o);if(t){orderMove(g,t.x,t.y,true);S.alertP={x:t.x,y:t.y,t:S.time};toast(`Une bande de ${CIV[civ(o)].n} harcèle vos récolteurs !`,1);beep('alarm')}}A.hr=S.time+(S.diff===0?200:130)+rnd()*90}
  // vagues
  if(S.time>=A.next){if(!A.need){A.need=Math.max(3,Math.round(Math.min(maxA,3+A.wave*2)*(.65+rnd()*.75)));A.raid=A.wave>0&&rnd()<.3?1:0;A.foe=pickFoe(o,tc)}const need=A.need,foe=A.foe||0;const ready=army.filter(a=>a.st==='idle'||a.st==='move');
   if(ready.length>=Math.min(need,4+A.wave)||S.time>A.next+120){const raid=A.raid,grp=raid?[...new Set(ready.filter(a=>U[a.t].c==='cav'||U[a.t].spd>=2).concat(ready))].slice(0,Math.max(3,Math.ceil(ready.length*.5))):ready,tgt=raid?pRaid(foe,o):pTargetR(tc,foe);
-   if(!tgt)A.need=0;else if(grp.length){orderMove(grp,tgt.x,tgt.y,true);A.wave++;A.need=0;A.next=S.time+D.int*STY[A.sty||0].wave*(S.q?.6:1)*(1.15+rnd()*.6)*(NAI()>1?1.15:1);const nm=CIV[civ(o)].n;
+   if(!tgt)A.need=0;else if(grp.length){orderMove(grp,tgt.x,tgt.y,true);A.wave++;A.need=0;A.next=S.time+D.int*STY[A.sty||0].wave*(S.q?.6:1)*(.85+rnd()*.45);const nm=CIV[civ(o)].n;
     if(foe===0){if(raid){toast(`Des cavaliers de ${nm} harcèlent vos récolteurs !`,1);S.alertP={x:tgt.x,y:tgt.y,t:S.time}}if(S.st.armyW1==null)S.st.armyW1=live.filter(e=>e.o===0&&e.k==='u'&&!civil(e)).length;beep('alarm');if(!raid)toast(NAI()>1?`L'armée de ${nm} marche sur votre village !`:'Une armée ennemie marche sur votre village !',1);fx.push({t:'pg',x:tc.x,y:tc.y,l:5,m:5})}
     else if(rnd()<.6)toast(`${nm} lance une attaque contre ${CIV[civ(foe)].n}`)}}}
  for(const a of army)if(a.st==='idle'&&a.cq){a.cq=0;orderMove([a],tc.x+(a.id%5)-2,tc.y+3)}else if(a.st==='idle'&&dist(a,tc)>16){const tgt=pTarget(a,A.foe||0);if(tgt){a.am={x:tgt.x,y:tgt.y};a.st='move';go(a,irect(tgt),1)}}
 }
-function pickFoe(o,tc){const al=[];for(let k=1;k<S.civ.length;k++)if(k!==o&&live.some(e=>e.o===k&&e.t==='tc'&&e.k==='b'))al.push(k);if(!al.length||rnd()<(al.length>1?.55:.62))return 0;al.sort((a,b)=>dist(AIS(a).home||tc,tc)-dist(AIS(b).home||tc,tc));return rnd()<.75?al[0]:al[al.length-1]}
+function pickFoe(o,tc){const al=[];for(let k=1;k<S.civ.length;k++)if(k!==o&&live.some(e=>e.o===k&&e.t==='tc'&&e.k==='b'))al.push(k);if(!al.length||rnd()<(al.length>1?.7:.75))return 0;al.sort((a,b)=>dist(AIS(a).home||tc,tc)-dist(AIS(b).home||tc,tc));return rnd()<.75?al[0]:al[al.length-1]}
 function pTargetR(p,f=0){const c=live.filter(e=>e.o===f&&e.k==='b').sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,4);return c.length?c[(rnd()*c.length)|0]:pTarget(p,f)}
 function pRaid(f=0,o=1){const tc=live.find(e=>e.o===f&&e.t==='tc'&&e.k==='b');const v=live.filter(e=>e.o===f&&e.t==='vil'&&(e.st==='gat'||e.st==='ret'));if(!v.length||!tc)return pTarget(AIS(o).home,f);v.sort((a,b)=>dist(b,tc)-dist(a,tc));return v[(rnd()*Math.min(3,v.length))|0]}
 function pTarget(p,f=0){let best=null,bd=1e9;for(const e of live)if(e.o===f&&(e.k==='b'||e.k==='u')){const d=dist(e,p)+(e.k==='u'?6:0);if(d<bd){bd=d;best=e}}return best}
@@ -618,7 +624,7 @@ function tick(dt){S.time+=dt;live=S.ents.filter(e=>e.k!=='r'&&!e.dead);popc=S.ci
   for(const a of us){const cx=a.x|0,cy=a.y|0;for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){const L=gr.get(cx+ox+((cy+oy)<<7));if(!L)continue;
    for(const b of L){if(b.id<=a.id)continue;const dx=b.x-a.x,dy=b.y-a.y;if(dx>RS||dx<-RS||dy>RS||dy<-RS)continue;let d=Math.hypot(dx,dy),nx,ny;
     if(d<.02){const an=(a.id*2.39+b.id)%P2;nx=Math.cos(an);ny=Math.sin(an);d=.02}else{nx=dx/d;ny=dy/d}if(d>=RS)continue;
-    const p=(RS-d)*.35,wa=a.wk?.2:a.mv?.45:1,wb=b.wk?.2:b.mv?.45:1,ax=a.x-nx*p*wa,ay=a.y-ny*p*wa,bx=b.x+nx*p*wb,by=b.y+ny*p*wb;
+    const p=(RS-d)*.35,wa=a.wk?(b.wk?.08:0):a.mv?.45:1,wb=b.wk?(a.wk?.08:0):b.mv?.45:1,ax=a.x-nx*p*wa,ay=a.y-ny*p*wa,bx=b.x+nx*p*wb,by=b.y+ny*p*wb;
     if(mvok(a,ax,ay)){a.x=ax;a.y=ay}if(mvok(b,bx,by)){b.x=bx;b.y=by}}}}}
  if(S.ents.some(e=>e.dead))S.ents=S.ents.filter(e=>!e.dead);
  for(const f of fx)f.l-=dt;fx=fx.filter(f=>f.l>0);
@@ -974,7 +980,7 @@ function render(){if(!S||!terr)return;TT=performance.now()/1000;const z=S.cam.z;
  // brouillard
  g.imageSmoothingEnabled=true;g.drawImage(fogCv,-.5,-.5,W+1,H+1,-T*.5,-T*.5,(W+1)*T,(H+1)*T);
  // fantôme de construction
- if(mode&&mode.x!=null){const t=mode.t,s=B[t].s,ok=canPlace(t,mode.x,mode.y,0,0);g.globalAlpha=.6;dBld({t,o:0,tx:mode.x,ty:mode.y,bp:1,food:300,id:0},true);g.globalAlpha=1;
+ if(mode&&mode.x!=null){const t=mode.t,s=B[t].s,ok=okPlace(t,mode.x,mode.y);g.globalAlpha=.6;dBld({t,o:0,tx:mode.x,ty:mode.y,bp:1,food:300,id:0},true);g.globalAlpha=1;
   for(let yy=0;yy<s;yy++)for(let xx=0;xx<s;xx++)rc((mode.x+xx)*T+1,(mode.y+yy)*T+1,T-2,T-2,ok?'rgba(80,220,90,.28)':'rgba(230,60,50,.35)')}
  if(!lowQ){for(let k=0;k<3;k++){const ph=(TT*.035+k*.37)%1,bx=S.cam.x-80+ph*(VW/z+160),by=S.cam.y+VH/z*(.2+k*.17)+Math.sin(TT*.7+k)*20;for(let j=0;j<3;j++){const wx=bx-j*14,wy=by+(j%2)*10+j*4,fl=Math.sin(TT*9+j+k)*3;g.strokeStyle='rgba(30,25,20,.7)';g.lineWidth=1.4;g.beginPath();g.moveTo(wx-5,wy-fl);g.lineTo(wx,wy);g.lineTo(wx+5,wy-fl);g.stroke()}}}
  g.setTransform(DPR,0,0,DPR,0,0);
@@ -1006,7 +1012,7 @@ cv.addEventListener('pointerdown',e=>{if(!S||paused)return;cv.setPointerCapture(
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;
  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;S.cam.z=clamp(pinch.z*d/pinch.d,.3,2.2);S.cam.x=pinch.w.x*T-mx/S.cam.z;S.cam.y=pinch.w.y*T-my/S.cam.z;return}
  if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>9)drag.moved=true;
- if(drag.moved&&drag.gh&&mode){const w=toW(e.clientX,e.clientY),nx=Math.floor(w.x-drag.gh.ox+.5),ny=Math.floor(w.y-drag.gh.oy+.5);if(nx!==mode.x||ny!==mode.y){mode.x=nx;mode.y=ny;showPlace(true)}
+ if(drag.moved&&drag.gh&&mode){const w=toW(e.clientX,e.clientY),nx=Math.floor(w.x-drag.gh.ox+.5),ny=Math.floor(w.y-drag.gh.oy+.5);if(nx!==mode.x||ny!==mode.y){mode.x=nx;mode.y=ny;snapPlace();showPlace(true)}
   const ed=46,ph=$('panel').offsetHeight,th=$('top').offsetHeight;let px=0,py=0;if(e.clientX<ed)px=-8;else if(e.clientX>VW-ed)px=8;if(e.clientY<th+ed)py=-8;else if(e.clientY>VH-ph-ed)py=8;if(px||py){S.cam.x+=px/S.cam.z;S.cam.y+=py/S.cam.z}
   drag.lx=e.clientX;drag.ly=e.clientY;return}
  if(drag.moved){if(drag.box){drag.r=[Math.min(drag.sx,e.clientX),Math.min(drag.sy,e.clientY),Math.abs(e.clientX-drag.sx),Math.abs(e.clientY-drag.sy)]}
@@ -1024,7 +1030,7 @@ function pick(w){const rad=Math.max(.5,20/(T*S.cam.z));let best=null,bd=rad;
 const myUnits=()=>sel.map(i=>ents.get(i)).filter(e=>e&&!e.dead&&e.o===0&&e.k==='u');
 function mark(x,y,c){fx.push({t:'mk',x,y,l:.6,m:.6,c})}
 function tap(sx,sy){const w=toW(sx,sy);
- if(mode){const s=B[mode.t].s;mode.x=Math.floor(w.x-s/2+.5);mode.y=Math.floor(w.y-s/2+.5);showPlace(true);return}
+ if(mode){const s=B[mode.t].s;mode.x=Math.floor(w.x-s/2+.5);mode.y=Math.floor(w.y-s/2+.5);snapPlace();showPlace(true);return}
  const e=pick(w),mine=myUnits(),vils=mine.filter(u=>u.t==='vil'),mil=mine.filter(u=>u.t!=='vil'),now=performance.now();
  if(e){
   const carts=mine.filter(u=>u.t==='cha');
@@ -1106,7 +1112,7 @@ function act(a){const [k,v]=a.split(':'),b=sel.length===1?ents.get(sel[0]):null;
  else if(k==='explore'){let n=0;myUnits().forEach(u=>{if(!civil(u)){clr(u);u.st='exp';n++}});if(n)toast('Exploration en cours')}
  else if(k==='stop')myUnits().forEach(u=>{clr(u);u.st='idle'});
  panel(true)}
-$('pOk').onclick=()=>{if(!mode||mode.x==null)return;const t=mode.t;if(!canPlace(t,mode.x,mode.y,0,0))return toast('Emplacement impossible',1);if(!afford(0,B[t].cost))return toast('Ressources insuffisantes',1);
+$('pOk').onclick=()=>{if(!mode||mode.x==null)return;const t=mode.t;snapPlace();if(!okPlace(t,mode.x,mode.y))return toast(canPlace(t,mode.x,mode.y,0,0)?'Laissez une case de passage entre deux bâtiments':'Emplacement impossible',1);if(!afford(0,B[t].cost))return toast('Ressources insuffisantes',1);
  const b=placeB(t,0,mode.x,mode.y);beep('ok');const vils=myUnits().filter(u=>u.t==='vil');vils.forEach(v=>orderBuild(v,b));mode=null;showPlace(false);panel(true)};
 $('pNo').onclick=()=>{mode=null;showPlace(false)};
 $('bBox').onclick=()=>setBox(!box);
@@ -1201,14 +1207,14 @@ const HELP=`<details><summary>Comment jouer</summary><ul>
 let civSel=0,mapSel=0,tutSel=true,qSel=0,naSel=2;try{tutSel=localStorage.getItem('tdc_tutdone')!=='1'}catch(e){}
 function setupHTML(){return`<label>Difficulté</label>${diffSeg()}<label>Votre civilisation</label><div class="civs">${CIV.map((c,i)=>`<button data-c="${i}" class="${i===civSel?'on':''}"><b>${c.n}</b><small>${c.d}</small></button>`).join('')}</div>
  <label>Carte</label><div class="seg wrap">${MAPS.map((m,i)=>`<button data-m="${i}" class="${i===mapSel?'on':''}">${m.n}</button>`).join('')}</div>
- <label>Royaumes adverses</label><div class="seg">${[1,2,3].map(n=>`<button data-n="${n}" class="${n===naSel?'on':''}">${n}</button>`).join('')}</div><p style="font-size:12px;margin:2px 0 6px;opacity:.8">Plusieurs royaumes se font aussi la guerre entre eux. Le tutoriel se joue contre un seul.</p>
+ <label>Royaumes adverses</label><div class="seg">${[1,2,3].map(n=>`<button data-n="${n}" class="${n===naSel?'on':''}">${n}</button>`).join('')}</div><p style="font-size:12px;margin:2px 0 6px;opacity:.8">Plusieurs royaumes se font aussi la guerre entre eux.</p>
  <label>Durée</label><div class="seg"><button data-q="0" class="${qSel?'':'on'}">Normale</button><button data-q="1" class="${qSel?'on':''}">Rapide · 10 min</button></div>
  <div class="seg"><button id="mTut" class="${tutSel?'on':''}">Tutoriel guidé : ${tutSel?'oui':'non'}</button></div>`}
 function diffSeg(){return`<div class="seg">${DIFF.map((d,i)=>`<button data-d="${i}" class="${i===diffSel?'on':''}">${d.n}</button>`).join('')}</div>`}
 function bindMenu(){const grp=(a,f)=>$('mBody').querySelectorAll(`[${a}]`).forEach(b=>b.onclick=()=>{f(+b.getAttribute(a));$('mBody').querySelectorAll(`[${a}]`).forEach(x=>x.classList.toggle('on',x===b))});
  grp('data-d',v=>diffSel=v);grp('data-c',v=>civSel=v);grp('data-m',v=>mapSel=v);grp('data-q',v=>qSel=v);grp('data-n',v=>naSel=v);
  const tb=$('mTut');if(tb)tb.onclick=()=>{tutSel=!tutSel;tb.classList.toggle('on',tutSel);tb.textContent='Tutoriel guidé : '+(tutSel?'oui':'non')};
- const rp=$('mRe');if(rp)rp.onclick=()=>{const o=S;newGame(o.diff,o.seed,{civ:o.civ[0],map:o.map||0,tut:false,q:o.q});closeMenu();save()};
+ const rp=$('mRe');if(rp)rp.onclick=()=>{const o=S;newGame(o.diff,o.seed,{civ:o.civ[0],map:o.map||0,tut:false,q:o.q,na:(o.civ||[0,1]).length-1});closeMenu();save()};
  const n=$('mNew');if(n)n.onclick=()=>{newGame(diffSel,0,{civ:civSel,map:mapSel,tut:tutSel,q:qSel,na:naSel});closeMenu();toast(NAI()>1?`Vous dirigez ${CIV[civSel].n}. Vos rivaux : ${rivals()}.`:`Vous dirigez ${CIV[civSel].n}. Votre rival : ${CIV[S.civ[1]].n}.`);chToast();save()};
  const sb=$('mSnd');if(sb)sb.onclick=()=>{snd=!snd;sb.classList.toggle('on',snd);sb.textContent='Son : '+(snd?'activé':'coupé');try{localStorage.setItem('tdc_snd',snd?'1':'0')}catch(e){}};
  const mc=$('mCode');if(mc)mc.onclick=()=>{mc.select();try{document.execCommand('copy');toast('Code copié')}catch(e){}};
